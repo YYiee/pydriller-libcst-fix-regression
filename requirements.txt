@@ -1,0 +1,6 @@
+# 运行依赖（建议 Python 3.11；3.13 暂无 pydriller 可用版本）
+pydriller>=2.12
+pandas>=2.0
+
+# 仅 tools/extract_doc.py（解析学校 .doc 论文模板）需要
+olefile>=0.46

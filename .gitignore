@@ -1,0 +1,22 @@
+# 本地克隆的待分析仓库（体积大，不入库；用 scripts/clone_repos.sh 重新获取）
+repos/
+
+# 离线依赖目录（pip install --target 生成）
+.deps/
+
+# Python 缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# 临时日志
+logs/
+ps_*.txt
+tools/template_text.txt
+
+# 虚拟环境
+.venv/
+
+# 助手工作区记忆
+.workbuddy/

@@ -1,0 +1,83 @@
+{
+  "generated_at_utc": "2026-12-20T08:10:10Z",
+  "tool": "fixreg.mining (PyDriller + git batch numstat)",
+  "projects": [
+    {
+      "project": "pytest",
+      "repo_url": "https://github.com/pytest-dev/pytest.git",
+      "description": "Python 事实标准的单元测试框架",
+      "head_hash": "8b0f186316f578f82ccc844a5202e94817b1a5ae",
+      "head_date": "2026-12-18T11:55:36+01:00",
+      "total_commits": 18027,
+      "merge_commits": 4661,
+      "non_merge_commits": 13366,
+      "mined_commits": 13366,
+      "py_change_rows": 44281,
+      "snapshot_utc": "2026-12-18T12:44:18Z"
+    },
+    {
+      "project": "requests",
+      "repo_url": "https://github.com/psf/requests.git",
+      "description": "Python 最常用的 HTTP 客户端库",
+      "head_hash": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "head_date": "2026-12-03T15:56:05-07:00",
+      "total_commits": 6497,
+      "merge_commits": 1612,
+      "non_merge_commits": 4885,
+      "mined_commits": 4885,
+      "py_change_rows": 8043,
+      "snapshot_utc": "2026-12-18T12:44:22Z"
+    },
+    {
+      "project": "attrs",
+      "repo_url": "https://github.com/python-attrs/attrs.git",
+      "description": "基于类装饰器的属性定义库",
+      "head_hash": "89350d09c3756e115917cf5c472cdb1313a239fd",
+      "head_date": "2026-12-16T12:57:40+01:00",
+      "total_commits": 1878,
+      "merge_commits": 15,
+      "non_merge_commits": 1863,
+      "mined_commits": 1863,
+      "py_change_rows": 5050,
+      "snapshot_utc": "2026-12-18T12:44:26Z"
+    }
+  ],
+  "files": {
+    "commits.csv": {
+      "sha256": "4c80562837afe8fd5f10541c560436f67c44abfa0d8851004bd916958c16a6bf",
+      "bytes": 6461658
+    },
+    "file_changes.csv": {
+      "sha256": "eb4c9da0be003f8a1259af7a562f73e2aa7be94da661f0c2518e616160b86e3b",
+      "bytes": 5285924
+    },
+    "projects_meta.csv": {
+      "sha256": "dd0ab9fa4e7c49737125a2a748e3b80dc13dbff310dad2bef7c3336f497f44ba",
+      "bytes": 739
+    },
+    "commits_pytest.csv": {
+      "sha256": "64a977354318f48f617f99a8e9a7eaa3559f33a87d2f0bc55e540068b6abf0f5",
+      "bytes": 4635474
+    },
+    "commits_requests.csv": {
+      "sha256": "b227f7ae0424a3c66078b197548b77203d74ea41398d72e3acc35062280f2979",
+      "bytes": 1257799
+    },
+    "commits_attrs.csv": {
+      "sha256": "e67df5caad4335257e0a49614cc932d43a8e553319df2194ef71722c86f6e1dc",
+      "bytes": 568857
+    },
+    "file_changes_pytest.csv": {
+      "sha256": "ef2cb33e50eb27b1438d50787509d7f31f84678d76ecb886f8aee87cf6ecc115",
+      "bytes": 4117470
+    },
+    "file_changes_requests.csv": {
+      "sha256": "61300df56add8cabe02b5fb6fc53174fcd05698c339a43a2f5b0c89c485f6f70",
+      "bytes": 733954
+    },
+    "file_changes_attrs.csv": {
+      "sha256": "2bb1dc2753fd096b5c27212839fdde4c5d11448eaf75886c293d56c6b58e2583",
+      "bytes": 434668
+    }
+  }
+}

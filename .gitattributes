@@ -1,0 +1,3 @@
+# 冻结快照按原始字节入库，禁止 Git 做换行转换（保证 MANIFEST.json 的 SHA-256 可复核）
+data/raw/*.csv -text
+data/raw/*.json -text
