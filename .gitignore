@@ -20,3 +20,9 @@ tools/template_text.txt
 
 # 助手工作区记忆
 .workbuddy/
+
+# B：盲标对照 key 在五人的初始标签锁定前仅本地保存，禁止提前推送
+data/labels/*_key.csv
+
+# B：自测临时文件（仅保留目录占位）
+tests/_tmp/*
