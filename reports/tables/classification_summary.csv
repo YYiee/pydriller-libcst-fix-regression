@@ -1,0 +1,16 @@
+project,is_fix,fix_confidence,n
+attrs,0,high,1057
+attrs,0,low,30
+attrs,0,medium,687
+attrs,1,high,9
+attrs,1,medium,80
+pytest,0,high,6346
+pytest,0,low,598
+pytest,0,medium,4945
+pytest,1,high,223
+pytest,1,medium,1254
+requests,0,high,1854
+requests,0,low,181
+requests,0,medium,2453
+requests,1,high,54
+requests,1,medium,343
