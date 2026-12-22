@@ -1,4 +1,4 @@
-# B 部分运行说明（分类、抽样、人工验证）
+# B 部分运行说明（分类、抽样、参考标签对照）
 
 > 适用：Windows PowerShell / 一般 Python 环境；B 模块只用标准库，无需安装 PyDriller、pandas、LibCST 即可运行分类与标注工具。建议 Python ≥ 3.10（A 的整体采集环境另按 A 的说明）。
 
@@ -30,7 +30,7 @@ python -m fixreg.commit_classifier `
 classifier=b-rules-1.0.0 rows=20114 is_fix=1=1963 (9.76%)
 ```
 
-这只是**预测计数**，不是人工准确率或论文实证结论。`fix_score` 可小于 0；`fix_confidence` 为 `high/medium/low` 的规则把握分级。
+这只是**预测计数**，不是分类准确率或论文实证结论。`fix_score` 可小于 0；`fix_confidence` 为 `high/medium/low` 的规则把握分级。
 
 ## 3. 重新生成盲标材料和空白模板
 
@@ -51,8 +51,8 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 导入器校验冻结表哈希与分配，生成初标草稿，再按 sample_id 读取 adjudication_log.csv。重复裁决、初标冲突或裁决字段缺失会触发报错。日志作为复现输入保留在组内。
 
-初标去重后有 518 条数值标签，7 条待议。按裁决工作表补入 4 条修复、3 条非修复后，525 条样本中有 111 条修复、414 条非修复，待议 0 条。test3 共 300 条，TP 19、FP 11、FN 21、TN 249。与裁决后标签对照的准确率为 89.33%，精确率为 63.33%，召回率为 47.50%，F1 为 0.5429。validation_status.csv 和 agreement_pilot.csv 仅描述裁决前状态。
+初标去重后有 518 条数值标签，7 条待议。按裁决工作表补入 4 条修复、3 条非修复后，525 条样本中有 111 条修复、414 条非修复，待议 0 条。test3 共 300 条，TP 19、FP 11、FN 21、TN 249。与裁决后标签对照的准确率为 89.33%，精确率为 63.33%，召回率为 47.50%，F1 为 0.5429。validation_status.csv 仅描述裁决前状态。
 
-## 5. 独立验证与交接
+## 5. 交接
 
-如需另行独立标注，应在新目录按 labeling_guide.md 组织，保留本轮冻结来源和结果。收齐独立初标后再运行 agreement，记录争议项裁决并运行 evaluate。C 的输入约定见 handoff_B_to_C.md。
+分类结果及字段说明见 handoff_B_to_C.md。标注来源见 methodology.md 第 4.4 节。

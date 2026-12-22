@@ -1,8 +1,8 @@
-# 缺陷修复提交人工标注规范（B 组使用）
+# 缺陷修复提交标注规范（B 组使用）
 
 > 版本：`codebook-1.0`（对应规则分类器 `b-rules-1.0.0`，种子 `20261221`）
 > 适用对象：pytest、requests、attrs 默认分支的非合并历史提交。  
-> 本规范只定义人工标签；不替成员 C 判定测试/断言变化，不替成员 D 下统计结论。
+> 本规范只定义参考标签；不替成员 C 判定测试/断言变化，不替成员 D 下统计结论。
 
 ## 1. 一句话判定
 
@@ -69,59 +69,8 @@
 
 规则分类器是辅助抽样工具，**不是标注依据的替代品**。不要为了让分类器得分高而按它的预测填标签；人工判断产品意图，与分类器不一致正是后面误判分析要用的信息。
 
-## 5. 五人如何独立完成
+## 5. 标签汇总和裁决
 
-### 5.1 分发
+五份任务表合计 705 行，按 sample_id 去重。初始标签使用 1、0 或 uncertain。对 uncertain 记录说明理由，依据 adjudication_log.csv 补入裁决结果。保留初标，避免把待议项直接当成负类。
 
-- `pilot_blind.csv` 45 条：五人都要独立填写各自 `manual_labels_rater_i.csv` 的 pilot 45 行。
-- `dev_blind.csv`、`test1_blind.csv`、`test2_blind.csv`：每集合 60 条，每人分到 12 条；`test3_blind.csv` 300 条，每人 60 条。每人总计 **141 条**，五人均摊，不设例外。
-- 每次按 `assignment_rater_i.csv` 的 `sample_id` 找对应盲标行；盲标文件中的 `project/hash/date/message` 是阅读材料，不要把规则对照写入盲标表。
-- 如需查本地 diff，仅查看产品代码 hunk 来判断行为错误；不要查看 C 的结果或把“是否新增测试/断言”当作证据。仓库快照可能在本机 `repos/<project>`，具体以 A 的采集说明为准。
-
-### 5.2 填写格式
-
-只编辑自己的 `manual_labels_rater_i.csv`：
-
-```csv
-sample_id,set,annotator_id,manual_label,label_note,needs_discussion
-P-001,pilot,rater_1,1,Fix crash on startup; runtime bug,no
-P-002,pilot,rater_1,0,docs typo only,no
-P-003,pilot,rater_1,uncertain,vague title; need product diff,yes
-```
-
-- `manual_label` 首轮只填 `1`、`0`、`uncertain`；不要填 `yes/no`、中文、空格或公式。
-- `label_note` 对所有 `uncertain` 必填；对 `0/1` 建议写不超过一句的证据，例如“文档拼写，非产品行为”“运行时崩溃，正类”。
-- `needs_discussion` 填 `yes` 或 `no`；不确定/有争议填 `yes`。
-- 不要改动 `sample_id`、`set`、`annotator_id`，不要删除别人的行，不要修改 `*_key.csv`。提交前保存为 UTF-8 CSV，可用任意表格软件，但不要把公式或合并单元格写进 CSV。
-
-### 5.3 独立性、锁定与一致性
-
-1. **首轮独立**：五人在未看 key、未互相讨论的情况下各自完成全部初始标签。`rater_1`…`rater_5` 是匿名编号，组内私下记录对应真实成员，不改变工作量。
-2. **提交锁定**：五人提交自己的 CSV 后，B 记录文件 SHA-256/提交时间（可放 `data/labels/submission_hashes.csv`）；锁定前不进行组内共识讨论。`*_key.csv` 在锁定前保持私有（`.gitignore` 已阻止误提交；若需上传远程仓库，先确认 key 未进入提交历史）。
-3. **一致性**：只在 `pilot` 的 45 条公共样本上，用**独立初标、未裁决前**的数值标签计算观察一致率和 Fleiss’ κ。`uncertain` 或空白的样本按预先规则整项排除，并报告排除数；不要先把少数服从多数改成共识再算一致性，否则人为抬高。
-4. **裁决**：`pilot` 非一致/有 uncertain 的样本逐条讨论并写 `adjudication_log.csv`；其余集合唯一标注者的 `uncertain` 或 `needs_discussion=yes` 交第二名成员复核。最后由 B（或组内约定负责人）把最终二值标签写入 `manual_labels.csv`，`label_note` 保留原因；裁决修改的一律有记录，不改别人的原始初标文件。
-5. **封存 test3**：`test3` 的初始标签与 key 在 v1.0.0 规则冻结之后才可打开分析。B 只可先看 `pilot/dev` 的标签来修规范/规则；不得据 `test3` 调整规则、阈值、提示词或挑样本。若规则有变，旧 `test3` 作废，重新抽取并记录新版本。
-
-## 6. 工具与文件约定
-
-在项目根目录（本项目实际根）运行，确保 `src` 可导入，如 PowerShell：
-
-```powershell
-$env:PYTHONPATH = "$PWD\src"
-python -m fixreg.labeling status --labels-dir data/labels --out reports/tables/validation_status.csv
-python -m fixreg.labeling agreement --labels-dir data/labels --set pilot --out reports/tables/agreement_pilot.csv
-python -m fixreg.labeling consensus --labels-dir data/labels
-python -m fixreg.labeling evaluate --labels data/labels/manual_labels.csv --key data/labels/test3_key.csv --out reports/tables/validation_test3_metrics.csv
-```
-
-- 文件：`data/labels/<set>_blind.csv`（给标注者）、`<set>_key.csv`（B 保管）、`manual_labels_rater_i.csv`（每人原始初标）、`manual_labels.csv`（裁决后最终共识）、`manual_labels_draft.csv`（脚本草稿，非最终）、`adjudication_queue.csv`（待裁决队列）、`adjudication_log.csv`（裁决记录）、`sampling_manifest.json`（抽样参数与角色）。
-- `consensus` 只自动接受：pilot 五人数值标签全一致；其余集合唯一评分者的数值标签。混合/不确定/不一致不会被脚本自动决定，必须人工写入最终共识表。
-- 空白标签由 evaluate 排除并报告缺失数。当前 525 条样本均已完成标注与裁决，验证口径见 methodology.md 第 4.4 节。
-
-## 7. 快速自检问题
-
-- 我判的是“是否修产品错误”，还是误把“含有 fix 词/提到 error/有测试”当成证据？
-- 我是否看了分类器的 `*_key.csv` 或别人的标签才填？
-- 这个提交若只是重构/加功能/改文档/改测试，是否应判 `0`？
-- 标题含糊时，我是否按规范填 `uncertain` 并说明理由，而不是猜？
-- 我是否只改了自己 rater 的 `manual_label/label_note/needs_discussion`，且没有在 test3 上调规则？
+使用 python tools/import_reviewed_annotations.py 重建汇总与指标。标注来源见 methodology.md 第 4.4 节。

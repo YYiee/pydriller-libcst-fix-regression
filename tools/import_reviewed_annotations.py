@@ -80,12 +80,6 @@ def rebuild(root: Path) -> None:
                    ["sample_id", "set", "initial_labels", "queue_reason", "project",
                     "message", "commit_url", "review_by"], queue)
 
-        pilot = [row for row in draft if row["set"] == "pilot"]
-        summary = dict(set="pilot", n_assigned=len(pilot),
-                       n_items=sum(bool(row["manual_label"]) for row in pilot),
-                       n_with_uncertain=sum(not row["manual_label"] for row in pilot),
-                       percent_agreement="", fleiss_kappa="", status="shared_labels")
-        _write_csv(tables / "agreement_pilot.csv", list(summary), [summary])
         metrics = evaluate_files(work / "manual_labels.csv", labels / "test3_key.csv",
                                  tables / "validation_test3_metrics.csv")
         metrics["reference"] = "shared_review"
