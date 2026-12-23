@@ -1,0 +1,2 @@
+n_labeled,tp,fp,fn,tn,precision,recall,f1,accuracy,set,n_missing_or_nonbinary,classifier_version,reference
+300,19,11,21,249,0.6333333333333333,0.475,0.5428571428571427,0.8933333333333333,test3,0,b-rules-1.0.0,shared_review
