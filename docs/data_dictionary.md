@@ -2,8 +2,7 @@
 
 > 本文件说明原始数据快照 `data/raw/` 中每张表的字段含义、取值口径和生成方式。
 > 所有文本编码为 UTF-8，字段类型按 CSV 内容标注。
-> 本文档覆盖采集阶段的原始表；缺陷修复提交判定、LibCST 测试/断言识别、统计指标等字段
-> 由对应模块的方法文档说明。
+> 本文档覆盖采集阶段的原始表与 B/C 的处理结果表（§3）；统计指标字段由 D 的统计说明给出。
 
 ## 1. 原始数据快照 `data/raw/`
 
@@ -93,3 +92,59 @@
 
 > 下游衔接：缺陷修复提交识别与标注使用 `commits.csv` / `file_changes.csv`（见 `docs/handoff_A_to_B.md`）；
 > LibCST 测试变更识别用 `gitutils.get_files_at` 批量读取历史版本文件内容；统计口径与图表另见统计说明文档。
+
+---
+
+## 3. 处理结果表（B、C）
+
+### 3.1 `data/processed/commits_classified.csv`（B）
+
+原始 18 列后追加：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `is_fix` | int | 0/1，规则分类器预测的缺陷修复候选 |
+| `fix_score` | int | 规则分，可小于 0，不是校准概率 |
+| `fix_confidence` | string | high / medium / low，规则证据强度 |
+| `fix_evidence` | JSON 数组 | 正向规则证据 `{rule_id, field, span}` |
+| `noise_evidence` | JSON 数组 | 否决/噪声证据，字段同上 |
+| `classifier_version` | string | 当前为 `b-rules-1.0.0` |
+
+完整规则与抽样见 `docs/methodology.md`、`docs/run_guide_classification.md`。
+
+### 3.2 `data/processed/fix_test_analysis.csv`（C）
+
+默认只含 B 的 `is_fix=1` 候选；加 `--scope all` 可对分类表中的全部提交生成。表按 B 的输入顺序输出，字段如下：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `project` | string | 项目名 |
+| `hash` | string | 完整 40 位提交哈希 |
+| `is_fix` | int | 原样保留 B 的 0/1 预测标签 |
+| `fix_confidence` | string | 原样保留 B 的规则置信层，用于敏感性分析 |
+| `classifier_version` | string | B 的分类器版本 |
+| `has_test_changes` | int | 是否改动了测试文件，等价于 `n_test_files_changed > 0` |
+| `n_test_files_changed` | int | 测试文件改动条目数，应与 A 的 `test_files_changed` 一致 |
+| `n_test_files_analyzed` | int | 成功比较的测试文件改动条目数；不完整时小于上一列 |
+| `has_new_test_function` | int | 是否新增测试函数 |
+| `new_test_functions` | int | 新增测试函数数 |
+| `new_test_function_details` | JSON 数组 | `[{name, file, line}]`，新增测试函数证据 |
+| `removed_test_functions` | int | 删除的测试函数数 |
+| `removed_test_function_details` | JSON 数组 | 同上，删除测试函数证据 |
+| `has_new_assertion` | int | 是否新增断言 |
+| `added_assertions` | int | 新增断言条数（多重集差分） |
+| `assertion_types_added` | JSON 对象 | 七类断言到新增条数；只列非零类型 |
+| `removed_assertions` | int | 删除断言条数 |
+| `added_assertion_details` | JSON 数组 | `[{type, code, file, line, function}]`，新增断言证据 |
+| `removed_assertion_details` | JSON 数组 | 同上，删除断言证据 |
+| `has_regression_test` | int | `has_test_changes and (has_new_test_function or has_new_assertion)` |
+| `parse_fallback_files` | JSON 数组 | LibCST 解析失败、改用逐行正则的文件路径 |
+| `parse_fallback_details` | JSON 数组 | `[{file, side, error}]`，回退原因；`side` 为 before/after |
+| `parse_error_files` | JSON 数组 | 无法读取或无法得到分析结果的文件路径 |
+| `analysis_errors` | JSON 数组 | `[{file, side, error}]`，读取/分析错误明细 |
+| `analysis_complete` | int | 1 表示无读取/分析错误；0 表示该提交应按排除处理 |
+| `analyzer_version` | string | 当前为 `c-libcst-1.0.0` |
+
+断言的七类键为 `assert`、`pytest.raises`、`pytest.warns`、`unittest`（`assertXxx`）、`mock`（`assert_called*` / `assert_awaited*`）、`numpy.testing`（`assert_*`）、`fail`（`pytest.fail` 与 `self.fail` 合为一类）。`code` 是去掉注释和空白后的 token 序列；`assert` 语句只取测试表达式，消息文本不参与比较。修改断言期望值会同时产生 1 条新增与 1 条删除。测试函数按函数名集合比较，包含 `async def`。
+
+`has_regression_test` 是 C 的合成特征，不是“提交是否属于缺陷修复”的判定；D 必须在 `is_fix=1` 的行上使用它。解析回退文件仍需参与差分，但不完整条目的 `has_regression_test` 只能作为部分结果，不能直接当作 0。字段、限制与交接说明见 `docs/handoff_C_to_D.md`。

@@ -2,5 +2,9 @@
 pydriller>=2.12
 pandas>=2.0
 
+# C：LibCST 测试/断言识别；交付数据由 1.5.1 生成，锁定该版本保证复现
+# （1.10 起在部分平台需要 Rust 编译，1.5.1 在 Python 3.11/3.12 有二进制 wheel）
+libcst==1.5.1
+
 # 仅 tools/extract_doc.py（解析学校 .doc 论文模板）需要
 olefile>=0.46
