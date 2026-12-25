@@ -10,9 +10,15 @@ A 的 20,114 条提交经 b-rules-1.0.0 分类，1,963 条标为修复候选，�
 
 test3 共 300 条，TP 19、FP 11、FN 21、TN 249。与裁决后标签对照的准确率为 89.33%，精确率为 63.33%，召回率为 47.50%，F1 为 0.5429。标注来源与方法限制见 docs/methodology.md 第 4.4 节。
 
+## B → D / E 冻结确认
+
+正式版本 B-1.0 见 [冻结清单](../data/labels/freeze_manifest.json)。清单记录冻结时间和 SHA-256，覆盖 26 份标注材料及 D 的参考表。五份来源表使用 AI 辅助生成的共享初判，分配编号仅用于记录任务份额。
+
+B 确认 [d_test3_reference.csv](../data/processed/d_test3_reference.csv) 为本轮正式参考表。按 sample_id 对齐后，项目、提交哈希、抽样层、规则预测和裁决后标签全部匹配。共 300 个唯一提交，40 条修复、260 条非修复。T3-077 经裁决为 1。D 原表内容未变，可继续使用既有统计结果。
+
 ## 复现
 
-在项目根目录执行以下命令。分类与重新抽样的独立步骤见 [运行说明](../docs/run_guide_classification.md)。
+在项目根目录执行以下命令。仅核验时可直接运行 verify_b_delivery.py。两个脚本均在临时目录按冻结分类结果和原抽样方案重建 key，无需发布私有 key。分类与重新抽样的独立步骤见 [运行说明](../docs/run_guide_classification.md)。
 
 ```powershell
 python tools/import_reviewed_annotations.py

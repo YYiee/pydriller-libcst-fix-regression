@@ -1,0 +1,167 @@
+sample_id,project,hash,date,message
+D-001,attrs,1499c77e79315ef8c5c98c088dc3ef99bdba72b4,2021-02-18,"Fix issue with get_type_hints(cls.__init__) and refactor (#760)
+
+* Fix issue with get_type_hints(cls.__init__)
+
+* Refactor
+
+* Improve coverage"
+D-002,requests,55dea233ce52457ff35654b9a01f188e0e695304,2016-11-18,fixed some error
+D-003,requests,8081d7b15cf893435c19ea1c0d5e4392a60fe18f,2012-09-02,"Fixes #817.
+
+Use dicts and lists where necessary but accept both dicts and lists of
+2-tuples everywhere."
+D-004,attrs,7c44cfb3c196f547d351af44e411b43f65819714,2023-04-26,Fix intersphinx (#1130)
+D-005,requests,94331723d18083dea9ee9d198c5aba1905fcf41c,2017-05-27,try again
+D-006,pytest,9f81afdd9749e735b3e165821272e8b37218e778,2008-09-02,"[svn r57755] regen setup, readme for trunk.
+
+--HG--
+branch : trunk"
+D-007,requests,bda7f0171f8bba17989d3a2c28dfa9a9261b1b65,2022-06-29,Fixed warnings message to suggest using secure protocol. (#6188)
+D-008,attrs,1cb58a5536e3ba2591aa49988c5f525850d9b7e5,2024-03-12,"Fixed make_class example. (#1258)
+
+The example only makes sense if `C2` is the class examined, as that's the one we dynamically created."
+D-009,attrs,a6041144388e5306d0d3c93ff6e154d4b9dbf7d4,2022-09-06,[pre-commit.ci] pre-commit autoupdate (#1022)
+D-010,pytest,4e58c9a7d010be4b9f67f89495d1e7c2ae9062d0,2016-09-01,"Fix use of deprecated getfuncargvalue method in the internal doctest plugin
+
+Fix #1898"
+D-011,attrs,bcda3e17ba1c30d14117df26e6f32460dabac574,2024-07-31,docs: don't assume people use pip anymore
+D-012,pytest,678750c8f873f32a9a09987463805fe59c829e54,2016-08-21,Fix importer call
+D-013,attrs,a686f74d9441c53088fef6b847cd1e7404960c29,2019-06-04,"Fix closure cell rewriting on 3.8 (#539)
+
+* Fix closure cell rewriting on 3.8
+
+* Enable py38
+
+* Don't use CodeType.replace() -- it was added in 3.8.0b1, but CI still uses 3.8.0a4"
+D-014,pytest,71527072801b6d83db168996529be1e76ce96bc4,2018-02-06,"Update changelog entry to ""trivial"" as it is a temporary workaround
+
+I think this is a more appropriate category given that the underlying problem still exists"
+D-015,attrs,09161fc9181bf94aa3bbc5509c663d736a9553dc,2024-08-03,"Fix crash when __pre_init__, kw_only, and defaults come together (#1319)
+
+* Fix crash when __pre_init__, kw_only, and defaults come together
+
+Fixes #1284
+
+* Add news fragment
+
+* Improve test"
+D-016,attrs,473c0012865bd8b12e6bde4c86a66d5d7318f8e2,2025-01-25,give up
+D-017,pytest,4e3d14162d68dadd20eb49a5423d2f62031d088b,2008-10-10,"[svn r58888] Catch all possible find_source errors
+
+--HG--
+branch : trunk"
+D-018,attrs,2f447ca3e54838e941c72373958e91de2dbb9d92,2022-09-28,Fix version syntax
+D-019,attrs,2d77d83d4e3ceadbf4414da5963623a20564c415,2021-12-27,Fix dataclass_transform links
+D-020,pytest,2127a2378ad92bf0483f7659524027ab3c49ab15,2017-06-06,"Fix internal error with recursive tracebacks with that frames contain objects that can't be compared
+
+Fix #2459"
+D-021,pytest,1e94d900f2cb1bfdcb6ec161d0e62574f06be268,2012-12-09,"fixed versioning, thanks Arfrever"
+D-022,requests,53d60cac4f8d53181843bc55847b8a4dd427a239,2012-05-02,"Revert ""Update Makefile and travis configuration to run all (non-external) tests""
+
+This reverts commit a453a78c7c94aa220aa099dd62a36ec5b5232571."
+D-023,pytest,bddc88f09e26051784712a9948af938517ef0546,2015-05-06,"adapt to pluggy naming, rename pytest.hookspec_opts to pytest.hookspec,s ame with hookimpl_opts
+
+--HG--
+branch : pluggy1"
+D-024,pytest,d01fb4a18eb3a173893233e73e3af05b07d82da1,2007-02-12,"[svn r38559] Give info about tests in case of failure/interruption
+
+--HG--
+branch : trunk"
+D-025,attrs,3f5a8790de030cdb4777c7ebf358a8ab55330ed2,2019-05-31,fix double name
+D-026,attrs,a24860bf30ed57c473413644a4653a702698cdb5,2021-11-23,Run pre-commit autoupdate only monthly
+D-027,attrs,5b866d34cb97e75323bb54f87ca45334847596b7,2018-08-29,"Fix note in stubs (#440)
+
+Fixes #415"
+D-028,attrs,1d21609c1444edfe8f6365190c3f7ba7cb2dfb37,2016-03-16,Fix reprs.
+D-029,requests,963c78853f0125eb21f3483628f34ab322d65b34,2017-08-09,Fixes issue #3863
+D-030,attrs,9727008fd1e40bc55cdc6aee71e0f61553f33127,2022-01-10,fix type annotation in init.rst example (#905)
+D-031,requests,839c8cf150be3ebe80cbcb6e67f955405665c9e2,2011-02-25,postbin tests were broken
+D-032,requests,16e5119b2ad8be05673b5f8762cd71edaa0cd882,2011-02-14,fixed gevent problem
+D-033,pytest,03254410991b2c623bd98a99ad297cb6f28d7209,2010-11-18,add some missing files
+D-034,pytest,8bb3977cb6f8d422dd0d469d9d3c8dbb87704d4f,2021-01-26,"Doc: Move the module declaration to index.rst
+
+When the declaration stays in reference.rst, it creates duplicated
+""pytest"" symbols such as `pytest.pytest.mark.filterwarnings`."
+D-035,requests,747f882b0e99f7d70e08acef78e517df93085c58,2011-07-23,"structures: CaseInsensitiveDict.__delitem__ missing ""value"" fix"
+D-036,requests,bf24b7d8d17da34be720c19e5978b2d3bf94a53b,2024-05-12,Use an invalid URI that will not cause httpbin to throw 500
+D-037,requests,264f5bd5e1a74b44fadc6a29cdaeb6e5e1b77936,2016-11-20,adding unicode_is_ascii utility function
+D-038,pytest,c14a23d4e46810e613401ec095803debcf3b4af5,2018-10-10,Fix #4093: multiple string literals on a line
+D-039,pytest,4e8b9fab3c769b511f0e6305ba2df36883df88b5,2011-07-05,insure moving pyc files around is atomic
+D-040,requests,da246958b41f6548914fb185d7d91094cabd1157,2022-09-07,"Fix CURL_CA_BUNDLE override example
+
+Promote REQUESTS_CA_BUNDLE as it is looked at first"
+D-041,requests,8339b60fd5bbe0ef9dae1764b3964f515364a54f,2014-10-10,Made more better
+D-042,requests,162b751f6db97c1c3ae4fea4af4d75f89b2ec698,2011-06-21,"Timeouts are normal errors now.
+
+--
+BREAK ALL TEH TESTS!"
+D-043,pytest,56c1391a16b99017bf07224b8ce7354bc80b6070,2009-11-27,"fix keyword calling
+
+--HG--
+branch : trunk"
+D-044,requests,617bc8cc1c1b34b11954cf9e4caec3a25a07167b,2013-12-03,"Add README to requests/packages
+
+- Hopefully people will read this before making changes to vendored libraries"
+D-045,requests,0d183c41a9ea3afd22e789932d43c7c111eb8ef5,2012-12-17,epic redirect generator is epic
+D-046,pytest,c4c966683c082aedb461f94b49e1ef73e4346037,2013-06-28,fix issue323 - parametrize() of many module-scoped params
+D-047,requests,e355d6ac6cbc8278ec5935986216e32541b80dd1,2012-12-17,Fix issue 1027. Always persist cookies.
+D-048,pytest,05fbd490da2a3a9110c01ec0643c3a5aab713875,2013-11-21,"addresses issue246: add a test for module/function scope that shows that
+finalizer ordering is wrong."
+D-049,pytest,f70ed8347986301c579670a5675e03681bc597b8,2016-03-20,"Fix 'test grouping by fixture instances' doc example
+
+The fin() function was never added as a finalizer and did therefore not print
+anything in the captured output.
+
+In general improve the output by making it more verbose/explicit and extend the
+final explanation."
+D-050,attrs,6f64cd6d1928c834f840f592eadb8efd1d31cedb,2024-07-11,"Cooperate on making CodSpeed work in tox (#1300)
+
+* Cooperate on making CodSpeed work in tox
+
+* Make CodSpeed an own job
+
+* Install tox
+
+* Limit benchmarks
+
+7 Minutes are a bit long
+
+* Still too many"
+D-051,pytest,fe27b0d5932a2c341701252dffb7c8a94b3f7b48,2026-11-19,"Add changelog entry
+
+Co-authored-by: Claude <noreply@anthropic.com>"
+D-052,pytest,ec69514eb2be687f751e3a7a18d96e3e29d44c16,2016-11-12,"Only install pypy on AppVeyor for ""pypy"" tox-env"
+D-053,pytest,b706a2c04840a8057610f41071fbcf3da1290eb5,2021-04-05,"Fix error with --import-mode=importlib and modules containing dataclasses or pickle (#7870)
+
+Co-authored-by: Bruno Oliveira <nicoddemus@gmail.com>
+
+Fixes #7856, fixes #7859"
+D-054,requests,a0e9b21c9da518d757bb5bd7510b50e6095de85c,2011-10-13,blargh
+D-055,attrs,abe8284315d55d68b5d23d83736a182562620f50,2025-10-06,Fix Mars link
+D-056,requests,9cb3d6444d7c2e2787267874f59c271cd2bcf1be,2013-05-11,Fixing the call to init_poolmanagers to correctly unpickle the adapter.
+D-057,attrs,150c7c3723ca09b611d5901abde3c3aef1b1d954,2021-03-22,"Don't cancel all builds if one fails (#783)
+
+* Don't cancel all builds if one fails
+
+* Try disabling fast failing
+
+continue-on-error will show failed builds as green
+
+* fix yaml fail"
+D-058,attrs,46053d703d99a6e7419fd291cbf546340690d69d,2023-01-12,Fix @frozen typing to work on PEP-681 checkers (#1084)
+D-059,attrs,7373d88f9bef8a2ff70972f81e8d8b9dfb7c5653,2024-08-06,"Restore basic functionality on 3.14[sic] (#1329)
+
+* Restore basic functionality on 3.14[sic]
+
+Essentially switch to PEP 649 / 749 for annotations. Some tests need to
+be skipped for now, but the rest is working.
+
+Fixes #1326
+
+* Add news fragment
+
+* We have not 3.14 CI yet
+
+* Use imprerative xfails instead of skips"
+D-060,requests,d240b1fe15d373b37c5939db52835816d88f0aab,2012-05-02,PEP8 Cleanup

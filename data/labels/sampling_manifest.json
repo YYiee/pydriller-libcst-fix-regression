@@ -1,0 +1,109 @@
+{
+  "seed": "20261221",
+  "population_n": 20114,
+  "final_test_n": 300,
+  "classifier_version": "b-rules-1.0.0",
+  "rater_ids": [
+    "rater_1",
+    "rater_2",
+    "rater_3",
+    "rater_4",
+    "rater_5"
+  ],
+  "sets": {
+    "pilot": {
+      "n": 45,
+      "prefix": "P",
+      "per_project": {
+        "attrs": 15,
+        "pytest": 15,
+        "requests": 15
+      },
+      "classifier_strata": {
+        "boundary": 12,
+        "neg_other": 15,
+        "pos_high": 9,
+        "pos_other": 9
+      },
+      "role": "试标与一致性校准，不进入最终准确率"
+    },
+    "dev": {
+      "n": 60,
+      "prefix": "D",
+      "per_project": {
+        "attrs": 20,
+        "pytest": 20,
+        "requests": 20
+      },
+      "classifier_strata": {
+        "boundary": 12,
+        "neg_other": 24,
+        "pos_high": 6,
+        "pos_other": 18
+      },
+      "role": "类别富集的诊断集，不用于外推总体准确率"
+    },
+    "test1": {
+      "n": 60,
+      "prefix": "T1",
+      "per_project": {
+        "attrs": 20,
+        "pytest": 20,
+        "requests": 20
+      },
+      "classifier_strata": {
+        "boundary": 12,
+        "neg_other": 24,
+        "pos_high": 6,
+        "pos_other": 18
+      },
+      "role": "类别富集的诊断集，不用于外推总体准确率"
+    },
+    "test2": {
+      "n": 60,
+      "prefix": "T2",
+      "per_project": {
+        "attrs": 20,
+        "pytest": 20,
+        "requests": 20
+      },
+      "classifier_strata": {
+        "boundary": 12,
+        "neg_other": 24,
+        "pos_high": 6,
+        "pos_other": 18
+      },
+      "role": "类别富集的诊断集，不用于外推总体准确率"
+    },
+    "test3": {
+      "n": 300,
+      "prefix": "T3",
+      "per_project": {
+        "attrs": 27,
+        "pytest": 200,
+        "requests": 73
+      },
+      "classifier_strata": {
+        "boundary": 12,
+        "neg_other": 258,
+        "pos_high": 6,
+        "pos_other": 24
+      },
+      "role": "按项目比例的分层随机最终测试集；规则冻结后不得据其调参"
+    }
+  },
+  "total_unique": 525,
+  "judgments_per_rater": {
+    "rater_1": 141,
+    "rater_2": 141,
+    "rater_3": 141,
+    "rater_4": 141,
+    "rater_5": 141
+  },
+  "notes": [
+    "pilot 由五人全部标注；其余集合按 sample_id 的集合内随机顺序等量分配。",
+    "所有 *_key.csv 在五人的初始标签全部提交并锁定前不得给标注者查看。",
+    "最终准确率主表只使用 test3 共识标签；dev/test1/test2 仅用于透明的误差分析。",
+    "若 test3 生成后修改了分类规则，必须将旧 test3 标记为退役并用新版本重新抽样。"
+  ]
+}

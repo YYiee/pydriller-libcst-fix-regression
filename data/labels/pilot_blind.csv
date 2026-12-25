@@ -1,0 +1,205 @@
+sample_id,project,hash,date,message
+P-001,attrs,07810aec7b98198944a98d26fe7e809dbcfb0068,2020-03-13,"Fix issue 589 (#590)
+
+* from parsyfiles development (https://github.com/smarie/python-simple-file-collection-parsing-framework):
+* added new 'chain' validator to allow users to chain their custom validators with, for example, 'instance_of'
+* added utility methods to get the declared attribute type (by inspecting its validators) and to check if it is optional
+
+* from parsyfiles development (https://github.com/smarie/python-simple-file-collection-parsing-framework):
+* added tests
+* fixed bug with optional validator to pass tests :)
+
+* from parsyfiles development (https://github.com/smarie/python-simple-file-collection-parsing-framework):
+* completed doc api.rst
+* small mod in tests
+
+* Fixed issue with empty cell in closure when slots are used. Fixed #589
+
+* Removed api.rst mods erroneously injected from another branch.
+
+* Removed api.rst mods erroneously injected from another branch.
+
+* noqa so that flake8 is happy
+
+* Fixed lint error
+
+* Added towncrier changelog entry
+
+* Attempt to fix linter error
+
+* Update tests/test_slots.py
+
+* Last lint fix
+
+* Update changelog.d/590.change.rst
+
+Co-Authored-By: Hynek Schlawack <hs@ox.cx>
+
+* Added extensive doc in the new test
+
+* Update tests/test_slots.py
+
+* last lint error
+
+Co-authored-by: Sylvain MARIE <sylvain.marie@se.com>
+Co-authored-by: Hynek Schlawack <hs@ox.cx>"
+P-002,requests,dee3693ea004e2f859e4fba4cfedb376e4d0bb2b,2012-07-30,"Use BytesIO for bytes.
+
+This fixes a TypeError on Python 3 that ocurred when passing
+bytes as the values for files."
+P-003,pytest,a20731b111a0347ae0062a38cc59b3793f896c08,2008-08-18,"[svn r57440] various fixes for python2.6
+
+--HG--
+branch : trunk"
+P-004,requests,20c930e48e31916481d6d45bcbb079f7c4670b18,2011-10-12,"Fix errors introduced by merging an outdated pull request.
+
+Don't do that anymore, OK?"
+P-005,attrs,93a3d6a3d8f56b0bd517ed725bed4e338e3d3753,2015-02-21,Fix PEP links
+P-006,requests,c32b046243dcbf0dceb952da1317261109ac45c4,2023-11-15,Fix missing space in error message
+P-007,attrs,d9ed5937fe0c2621c53e53e8c7a5ff4bd559de65,2024-03-16,"Deprecate attr.s's repr_ns (#1263)
+
+* Deprecate attr.s's repr_ns
+
+It's pointless in Python 3. define et al never had it.
+
+* Add news fragment
+
+* Fix typo"
+P-008,requests,c64c0ab1215168adf2384888f3d52bd99217d723,2013-09-24,prototype for new urllib3 timeouts
+P-009,pytest,7803bca335646df1e4155fa9e5464e193d16b466,2013-05-09,Implemented a test for xml control character fail.
+P-010,attrs,c860e9dd2548e634c83f8e425ced3aede15d316a,2022-08-27,"Use enum for typing NOTHING (#983)
+
+* Use enum for typing NOTHING.
+
+This will allow those extending attrs
+to type NOTHING as Literal[NOTHING].
+
+* Make test_dunders test `NOTHING` directly
+
+* Reflect NOTHING enum typing in __init__.pyi
+
+* Fix docs for NOTHING
+
+* Add changelog entry
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>
+Co-authored-by: Tin Tvrtković <tinchester@gmail.com>
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+P-011,requests,4c82dbab6fc3ad4b66babb1b01d21a26db602579,2015-11-24,Fix 'Transfer-Encoding: chunked' change
+P-012,attrs,88e2896ca9351cd48711bd320571a832ae122cd5,2024-04-02,"Preserve AttributeError in slotted classes with cached_property (#1253)
+
+* Preserve AttributeError in slotted classes with cached_property
+
+In slotted classes' generated __getattr__(), we try __getattribute__()
+before __getattr__(), if available, and eventually let AttributeError
+propagate. This matches better with the behaviour described in Python's
+documentation ""Customizing attribute access"":
+
+  https://docs.python.org/3/reference/datamodel.html#customizing-attribute-access
+
+Fix https://github.com/python-attrs/attrs/issues/1230
+
+* Update changelog.d/1253.change.md
+
+---------
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>"
+P-013,pytest,6bf57efa8f594a2cc1ce567022fca8c9dcb16c60,2009-04-04,"[svn r63597] remove unused code. fix errors.
+
+--HG--
+branch : trunk"
+P-014,pytest,3db76ccf3d83e9ea2f4aa4640623f580a87f3ac5,2018-09-04,"Fix Cache.warn function to issue a ""config"" warning"
+P-015,requests,324336e7f6e45ef3d97a2e64be95b5e604b393d3,2012-05-03,"Lazily encode data, params, files
+
+Previously, data, params, and files were encoded and stored in
+Request.__init__, and subsequently put into service during
+Request.send. The problem with this approach is that hooks and auth
+callables need to be aware of the eager encoding, and if they touch the
+originals, make sure to update the encoded versions.
+
+A better approach is to only encode late in the sending process. This
+way, hooks and auth callables can safely make changes without fear of
+the old, encoded variant overriding it."
+P-016,pytest,0267b25c66875617ed69132445820a6f82e6e2fa,2019-09-13,Fix some check_untyped_defs mypy errors in terminal
+P-017,pytest,661495e5c58996ab6ae3a5353cae3b95dbfa1965,2015-09-21,"Write failing test for parametrized tests with unmarshable parameters
+
+Related to #1030; committing directly to pytest repository to
+get feedback from others on how to proceed."
+P-018,attrs,1ebb8564048eff7d45e0f5009e4d2e53136ad805,2019-08-15,Add missing PythonTooOldError to stubs
+P-019,requests,7cc3d8dc6a24975617e388e674d93251c74749f1,2017-11-17,docs/quickstart: clarify raw response reading.
+P-020,attrs,e2b02ec39e9bbbdfca3b1282aba3b3c4f5df1b5e,2019-10-15,"Fix default values that are not comparable with '==' (#586)
+
+Fix #585"
+P-021,requests,d8f28f4bca40715a3b2929ae639868f235bcaa38,2015-10-15,Fixed usage example in sessions.py
+P-022,attrs,f31bb2850a520993396ebdae598056fb3e3af6f8,2021-09-19,"Fix bug in resolve_types with subclasses (#843)
+
+* Fix bug in resolve_types with subclasses
+
+* lint
+
+* changelog
+
+* lint again, like we did last summer
+
+* Moar coverage
+
+* lint ... why
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>"
+P-023,attrs,c02d993f9dc8643714fdad43e8adbc0f4a33b474,2023-01-10,"Fix object index in API docs by splitting API docs in two (#1080)
+
+* Fix object index in API docs
+
+* Refactor API docs, prefer new namespace in examples
+
+* Missed one
+
+* Technically optional, practically confusing
+
+* Simplify / clarify intro to API
+
+* No need to make this clickable"
+P-024,attrs,6ef8d73dd728cdebf939b3a2cd694af57d1f6b5d,2025-09-08,"Update actions (#1468)
+
+* Update actions
+
+* Set codspeed mode"
+P-025,requests,599f8343512277671d08e043a0505a82630c641d,2015-04-11,fix bug 2540
+P-026,requests,3957b0befb063ecea1c9cb3dc67b2c385ddad58e,2014-07-02,Fix silly check
+P-027,pytest,b7054495a714ca0fcb66c2b468d34c9e50852227,2013-07-11,send IRC notifications to pytest-dev
+P-028,attrs,9d441d70abff79d8ecb7d608581acca15032141c,2017-12-06,Fix __repr__ crashing when a member is uninitialized or deleted (#308)
+P-029,attrs,3421b4bd971bb3ee6467fcaa1be89f7c7062fb85,2019-02-02,"Split test and fix warning
+
+message is deprecated."
+P-030,requests,95b0549c75c61fe0b759400713112de357ae74b1,2011-09-22,Ignore unknown encoding.
+P-031,requests,ee43ad249798c3d88db809ca68d356a4a06ce5c6,2011-03-01,Ignore those compiled files
+P-032,pytest,70bdacf01aa0917d4499c1aff4f9f2061968a655,2018-08-26,Fix collection example docs
+P-033,requests,47d0517d66e8cf5832768262221f0357ae134ad1,2014-07-29,handle urllib3 api changes; closes #2045
+P-034,pytest,1535d75bb86fc1ef31286a507253a973a73a4e6d,2009-05-08,"test reporting of itemstart events some more
+
+--HG--
+branch : trunk"
+P-035,pytest,ce603dc0ea4783026d62d42fb2315f40d8781fe0,2016-06-25,Add changelog entry for #1564
+P-036,requests,0af19a05ce54bbb9e306771710e6eac15506d4c3,2012-11-27,fix chardet import
+P-037,pytest,1fdcf68e4a43240eb6310b4b204a845bf72df9c6,2025-05-26,"fixtures: workaround PyPy bug which sometimes causes a `KeyError` crash during collection
+
+Fix #13312."
+P-038,attrs,d08753d2e1fb48a3c5d88f2049b5fae3e5b79a73,2017-08-21,Stress that attrs doesn't take away control
+P-039,attrs,8ed593b954a520ac4699e065ee82fedc71d928e1,2017-05-22,Better way to fix evolve docs
+P-040,pytest,410438f1873552ff095b9baa1d40d572f468cd7d,2011-05-28,fix issue43 - better tracebacks for unexpected exceptions in doctests
+P-041,attrs,57cb2378b40168f7420993d519cd1d5c347c8e3b,2020-03-13,Fix hypothesis warning
+P-042,pytest,35cbb5791d143cf5c552e92f46e18b15e7385ac7,2012-09-25,fixes issue 156: monkeypatch class level descriptors
+P-043,pytest,a07cceca9f3eeec315b67bbc80a1daa9dffd3939,2007-02-12,"[svn r38621] * fix for linking problems: move future.txt one level up
+* be slightly more defensive about apigen_relpath
+
+--HG--
+branch : trunk"
+P-044,requests,8ebeb3dc3fa82bf9d670af2b54a23d9a0b161e35,2013-04-08,Make json error message more specific
+P-045,pytest,fe54762b93a32955cb64df1bb215b7145ee7f183,2010-10-06,"fix tests to avoid pyc-caching and skip python2.4 which doesn't support ""python -m"" on packages.
+
+--HG--
+branch : trunk"

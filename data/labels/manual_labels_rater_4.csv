@@ -1,0 +1,142 @@
+sample_id,set,annotator_id,manual_label,label_note,needs_discussion
+P-001,pilot,rater_4,1,slots 类重写闭包时跳过空单元，避免 ValueError。,no
+P-002,pilot,rater_4,1,修复Python 3下files传入bytes值时触发的TypeError运行时错误,no
+P-003,pilot,rater_4,uncertain,Python 2.6 的多处兼容调整涉及警告机制，无法确认主要修复的故障。,yes
+P-004,pilot,rater_4,1,修正合并后 hooks 的相对导入及过时引用。,no
+P-005,pilot,rater_4,0,修正PEP相关链接，属文档链接维护，未涉及运行行为,no
+P-006,pilot,rater_4,0,仅补回错误提示中缺失的空格，属提示文案格式调整，不是运行时错误。,no
+P-007,pilot,rater_4,0,弃用 repr_ns 并补充变更日志，属 API 清理/弃用而非纠错。,no
+P-008,pilot,rater_4,0,仅为urllib3超时机制的原型实现，属于新功能探索,no
+P-009,pilot,rater_4,0,仅实现 XML 控制字符失败场景的测试，属测试新增，非修复产品行为,no
+P-010,pilot,rater_4,0,为NOTHING引入枚举以支持Literal类型标注，属类型增强。,no
+P-011,pilot,rater_4,1,修正零长度数据的分块传输判断，避免同时设置冲突的长度信息。,no
+P-012,pilot,rater_4,1,修复槽化类配合 cached_property 时未保留 AttributeError 的属性访问错误。,no
+P-013,pilot,rater_4,uncertain,说明同时提及清理与修错，文件清单涉及多个运行模块，缺少补丁以确认主要目的。,yes
+P-014,pilot,rater_4,1,修正Cache.warn未发出config警告的问题，属运行时诊断行为缺陷,no
+P-015,pilot,rater_4,0,延迟编码请求数据、参数和文件，属于处理流程调整。,no
+P-016,pilot,rater_4,0,修复mypy在terminal模块的检查错误，属静态类型维护。,no
+P-017,pilot,rater_4,0,仅新增参数化测试的失败复现用例，未修复产品代码,no
+P-018,pilot,rater_4,0,仅补充类型存根中缺失的 PythonTooOldError 声明，属类型接口维护。,no
+P-019,pilot,rater_4,0,仅澄清 quickstart 中原始响应的读取方式，属文档说明完善。,no
+P-020,pilot,rater_4,1,修复默认值不能用==比较时产生的错误，明确引用issue #585,no
+P-021,pilot,rater_4,0,仅修正 sessions.py 中的用法示例，属文档示例维护，非产品运行时行为,no
+P-022,pilot,rater_4,1,明确修复resolve_types处理子类时的缺陷。,no
+P-023,pilot,rater_4,0,重排并拆分为两部分API文档，修复对象索引，属文档维护,no
+P-024,pilot,rater_4,0,更新 GitHub Actions 工作流并设置 CodSpeed 模式，属 CI/基准配置维护。,no
+P-025,pilot,rater_4,1,修正缺少 URL 协议时构造提示信息的字符串编码。,no
+P-026,pilot,rater_4,1,修正证书校验条件，区分显式布尔值与其他参数。,no
+P-027,pilot,rater_4,0,配置向 pytest-dev 发送 IRC 通知，属 CI 通知基础设施，非产品错误修复,no
+P-028,pilot,rater_4,1,修复成员未初始化或被删除时__repr__崩溃，属运行时缺陷。,no
+P-029,pilot,rater_4,0,拆分测试并处理弃用警告，属测试与警告清理,no
+P-030,pilot,rater_4,1,捕获未知编码导致的 LookupError，回退到原始响应。,no
+P-031,pilot,rater_4,0,忽略已编译文件，属版本库/构建产物管理，不修正运行时行为。,no
+P-032,pilot,rater_4,0,仅修正文档中的收集示例，不涉及产品运行时行为,no
+P-033,pilot,rater_4,0,适配 urllib3 新版异常接口。,no
+P-034,pilot,rater_4,0,补充itemstart事件上报的测试，仅测试维护。,no
+P-035,pilot,rater_4,0,仅为#1564补充变更日志条目，属文档维护,no
+P-036,pilot,rater_4,1,找不到 cchardet 时回退到内置 chardet，避免导入失败。,no
+P-037,pilot,rater_4,1,规避 PyPy 下 fixtures 收集时偶发 KeyError 崩溃，修产品运行时故障。,no
+P-038,pilot,rater_4,0,强调attrs不剥夺控制权的理念说明，属文档表述调整,no
+P-039,pilot,rater_4,0,改进 evolve 文档的修复方式，属文档调整，非产品代码修复,no
+P-040,pilot,rater_4,0,改善 doctest 意外异常的回溯展示。,no
+P-041,pilot,rater_4,0,仅处理 test_make.py 内的 Hypothesis 警告。,no
+P-042,pilot,rater_4,1,修正 monkeypatch 对类级描述符的恢复。,no
+P-043,pilot,rater_4,0,调整文档生成中 future.txt 位置与路径处理，修复链接/构建问题，非产品运行时。,no
+P-044,pilot,rater_4,0,让JSON错误信息更具体，属提示信息增强而非纠错,no
+P-045,pilot,rater_4,0,仅修改测试以避免 pyc 缓存并跳过不支持 python -m 的旧版本，属测试维护,no
+D-004,dev,rater_4,0,修复intersphinx文档交叉引用，属文档构建维护。,no
+D-009,dev,rater_4,0,pre-commit 钩子版本自动更新，属工具与 CI 依赖维护,no
+D-014,dev,rater_4,0,只把changelog条目类别改为trivial，属发布记录维护,no
+D-019,dev,rater_4,0,仅修复 dataclass_transform 相关链接，属文档链接维护。,no
+D-024,dev,rater_4,0,在测试失败或中断时补充信息展示，属诊断输出增强，并非明确纠错。,no
+D-029,dev,rater_4,0,仅更新用户指南 advanced.rst。,no
+D-034,dev,rater_4,0,调整文档模块声明位置以消除重复符号，属文档维护。,no
+D-039,dev,rater_4,1,改为原子替换字节码文件，避免并发读取半写入的内容。,no
+D-044,dev,rater_4,0,为vendored库目录新增README提醒，属文档补充,no
+D-049,dev,rater_4,0,仅修正文档示例中 fin 未注册 finalizer 导致无输出的问题并改进示例说明。,no
+D-054,dev,rater_4,0,调整默认请求头配置。,no
+D-059,dev,rater_4,1,恢复attrs在Python 3.14的基本功能并修复#1326,no
+T1-004,test1,rater_4,0,修复若干链接，属文档或引用维护，未涉及产品行为。,no
+T1-009,test1,rater_4,1,明确修复自定义 eq 对象的哈希计算错误，属运行时错误结果修复,no
+T1-014,test1,rater_4,0,给发布脚本的towncrier调用补build参数，属发布工具维护,no
+T1-019,test1,rater_4,0,改进变更日志条目措辞，属文档编辑而非纠错。,no
+T1-024,test1,rater_4,0,仅纠正文档中仍把 json 当属性使用的过时写法，属文档修订。,no
+T1-029,test1,rater_4,0,仅修正贡献指南中的链接。,no
+T1-034,test1,rater_4,uncertain,RecentlyUsedContainer 改为从外部包导入，缺少原路径失败的证据。,yes
+T1-039,test1,rater_4,1,修复展示异常时误把任意 RuntimeError 当作递归超限，纠正与 numpy 等的错误交互,no
+T1-044,test1,rater_4,0,将冻结函数从genscript.py迁至新模块freeze_support.py，属模块重组,no
+T1-049,test1,rater_4,0,澄清 slotted classes 的 __subclasses__ 行为，属文档说明完善。,no
+T1-054,test1,rater_4,1,生成失败回溯时应用用户指定的 tbstyle。,no
+T1-059,test1,rater_4,1,调整响应钩子的分派位置，修正其执行时机。,no
+T2-004,test2,rater_4,0,改进why部分的文档说明，属文档维护。,no
+T2-009,test2,rater_4,0,重组“How to invoke pytest”指南，属文档结构调整,no
+T2-014,test2,rater_4,1,不再用__qualname__覆盖生成方法的__name__，纠正错误命名行为,no
+T2-019,test2,rater_4,0,仅设置 towncrier 的变更日志注释，属发布/文档元数据维护。,no
+T2-024,test2,rater_4,0,仅修正项目长描述文本，属文档或打包元数据维护，不是运行时修复。,no
+T2-029,test2,rater_4,0,修复pytest自身测试对pexpect 3.0的兼容性，属测试维护,no
+T2-034,test2,rater_4,0,修复贡献指南链接，属文档维护。,no
+T2-039,test2,rater_4,0,删除将由后续 event 分支提交重新提供的目录，属代码库清理重组,no
+T2-044,test2,rater_4,0,仅将vendored urllib3更新到新版本，属依赖升级,no
+T2-049,test2,rater_4,0,优化 docstring 格式并修复生成 py 库 API 文档时的 IOError，属文档工具维护。,no
+T2-054,test2,rater_4,0,仅更新项目路线图，属规划文档维护，与产品运行时缺陷无关。,no
+T2-059,test2,rater_4,0,将zope调整为半可选测试依赖，属测试依赖维护,no
+T3-004,test3,rater_4,0,移除误留的调试打印，属清理而非修复产品缺陷。,no
+T3-009,test3,rater_4,0,仅修正文档拼写并由母语者润色，属文档维护,no
+T3-014,test3,rater_4,0,将_runtest_for_main内联以减少开销并提升清晰度，属重构/性能,no
+T3-019,test3,rater_4,1,让 wrap_session 以 notify_exception 处理 exit.Exception，修复未妥善处理的运行时异常路径。,no
+T3-024,test3,rater_4,0,仅统一标题首字母大写并调整若干用词，属文案与排版维护。,no
+T3-029,test3,rater_4,0,移除未使用的Source多段参数支持以简化代码，属清理重构,no
+T3-034,test3,rater_4,1,恢复显示未由 PDB 调试的失败与错误回溯。,no
+T3-039,test3,rater_4,0,为适配 pluggy 1.3 的类型标注以通过 mypy，属类型与静态检查维护,no
+T3-044,test3,rater_4,0,将Interrupted异常类从Session移出，属代码结构调整，未提修错,no
+T3-049,test3,rater_4,0,仅称改进测试，属测试自身维护，未涉及产品行为纠正。,no
+T3-054,test3,rater_4,0,移除 TestrunFinish 事件类，属清理或接口精简，未见纠正错误。,no
+T3-059,test3,rater_4,0,为参数化标记PR补充变更日志，属文档维护,no
+T3-064,test3,rater_4,0,将tmpdir移至legacypath插件，属内部重构与弃用安排。,no
+T3-069,test3,rater_4,0,使失败加载模块的提示可点击，属输出交互体验增强，非纠正错误,no
+T3-074,test3,rater_4,0,根据3.0.0发布更新HOWTORELEASE发布流程文档，属文档维护,no
+T3-079,test3,rater_4,0,仅微调注释，不涉及产品运行行为。,no
+T3-084,test3,rater_4,0,改进多行错误信息续行的展示。,no
+T3-089,test3,rater_4,0,3.0.7发布后的收尾处理，属发布维护,no
+T3-094,test3,rater_4,0,初始化项目结构及开发配置。,no
+T3-099,test3,rater_4,0,重构 junitxml 统计生成并改用 node 标签，属重构而非明确修错,no
+T3-104,test3,rater_4,0,调整文档主题样式。,no
+T3-109,test3,rater_4,0,新增文档相对链接环境变量及文档生成脚本，属文档工具功能增强。,no
+T3-114,test3,rater_4,0,仅删除不必要的导入，属代码清理，不是运行时错误修复。,no
+T3-119,test3,rater_4,0,调整Travis的py37任务及pexpect与xdist配置，属CI维护,no
+T3-124,test3,rater_4,0,删除异步发送函数中的调试打印。,no
+T3-129,test3,rater_4,0,更新版本历史。,no
+T3-134,test3,rater_4,1,解压器传入空字节串，避免传入文本类型。,no
+T3-139,test3,rater_4,0,移除 logging_at_level 上下文管理器，属内部代码清理/重构。,no
+T3-144,test3,rater_4,1,修复 showlocals 与详细输出下 repr 出错时的异常处理，属运行时缺陷。,no
+T3-149,test3,rater_4,0,修正文档构建依赖中regendoc仓库位置，属文档工具维护,no
+T3-154,test3,rater_4,0,改用公共API添加配置清理，避免访问私有内部，属清理重构。,no
+T3-159,test3,rater_4,1,修正匹配时遗漏父节点名称的问题，排除 Instance 节点。,no
+T3-164,test3,rater_4,0,仅将自己加入作者文件，属作者名单元数据维护,no
+T3-169,test3,rater_4,0,仅更新 writing_plugins 文档，未涉及产品运行时行为。,no
+T3-174,test3,rater_4,0,升级内嵌 urllib3 到含 SSL 修复的主干版本，属依赖升级而非自身修错。,no
+T3-179,test3,rater_4,0,自动升级ruff、zizmor与mypy等pre-commit工具版本，属工具链维护,no
+T3-184,test3,rater_4,0,仅更新版本历史。,no
+T3-189,test3,rater_4,0,新增 GitHub Action 自动执行 lint，属 CI 配置,no
+T3-194,test3,rater_4,0,仅改善标点符号，属文字润色,no
+T3-199,test3,rater_4,0,将不重要的错误处理代码移入独立函数，属代码整理重构。,no
+T3-204,test3,rater_4,0,仅在 contact.rst 补充 GitHub Discussions 联系方式，属文档更新。,no
+T3-209,test3,rater_4,0,修正paramters到parameters的拼写错误，非缺陷修复,no
+T3-214,test3,rater_4,0,纠正setupttools拼写为setuptools，属拼写维护。,no
+T3-219,test3,rater_4,0,改用字典消除 autouse fixture 收集的二次复杂度，属性能优化,no
+T3-224,test3,rater_4,1,修复另两处使用capturing的代码，属捕获运行时问题修正，细节较少,no
+T3-229,test3,rater_4,0,因仓库迁移更新网站侧栏链接，属站点/文档维护。,no
+T3-234,test3,rater_4,1,修复 pytest 对测试方法中仅位置参数的处理错误，属运行时行为缺陷。,no
+T3-239,test3,rater_4,0,更换文档侧栏Logo，属文档展示维护,no
+T3-244,test3,rater_4,0,优化关键字参数报错文案并隐藏内部回溯。,no
+T3-249,test3,rater_4,0,仅润色 CHANGELOG 条目，属文档维护,no
+T3-254,test3,rater_4,1,修复raises相关失败进入pdb时出现的问题，属运行时调试缺陷,no
+T3-259,test3,rater_4,0,称 CodeQL 缓慢且无意义，指向停用或移除静态分析 CI，非产品运行时修复。,no
+T3-264,test3,rater_4,0,仅修补文档构建的 Sphinx 以识别 @final 标记，属文档工具配置。,no
+T3-269,test3,rater_4,0,新增截断阈值配置选项，虽引用Fixes但属功能实现,no
+T3-274,test3,rater_4,0,Dependabot将测试集成依赖anyio从4.13.0升级到4.14.0。,no
+T3-279,test3,rater_4,0,更新文档首页。,no
+T3-284,test3,rater_4,0,仅删除多余注释，属注释清理,no
+T3-289,test3,rater_4,0,仅在文档中补充 -q 和 -s 的说明，属文档更新，关闭 issue 不表示修错。,no
+T3-294,test3,rater_4,0,仅为发布 5.4.2 樱桃摘取提交，属发布维护，未指明具体修错。,no
+T3-299,test3,rater_4,0,调整pipfile.lock依赖锁定文件，属依赖配置维护,no
