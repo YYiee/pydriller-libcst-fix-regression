@@ -61,6 +61,10 @@
 
 ## 4. 遗留但不由 D 单独解决的问题（与 E 的复核一致）
 
+- **D 后续处理（2026-12-25）**：本节记录的 PNG 校验问题已由 D 按建议 (a) 修复：
+  `verify_d_delivery.py` 改为比较解码后的尺寸与 RGBA 像素；`analysis_manifest.json` 的图输出新增
+  `width`/`height`/`pixel_sha256`，并记录 `libraries.pillow` 与 `figure_rendering`（DPI、字体族、
+  字体文件 SHA-256）。以下保留 E 审阅当时的原始定位记录。
 - `tools/verify_d_delivery.py` 的 PNG SHA-256 校验在 E 的环境下失败于 6 张图（像素一致，
   PNG 压缩编码器差异）；表、summary、manifest 的哈希均通过。建议 D 将图校验改为像素级，
   或在 manifest 记录 Pillow/字体版本（详见 E 的 `docs/handoff_E_to_all.md` §4.4 与
