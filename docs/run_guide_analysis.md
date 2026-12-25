@@ -5,9 +5,9 @@
 ## 1. 环境
 
 - Python 3.9+（本轮在 Windows、Python 3.9.1 下验证）；建议使用项目说明的 Python 3.11 环境。
-- D 的直接依赖：`numpy`、`pandas`、`scipy`、`statsmodels`、`matplotlib`（已写入根目录 `requirements.txt` 的 D 段）。
+- D 的直接依赖：`numpy`、`pandas`、`scipy`、`statsmodels`、`matplotlib`、`Pillow`（已写入根目录 `requirements.txt` 的 D 段；Pillow 用于 PNG 解码与像素级交付校验）。
 - 中文字体：图形使用 Microsoft YaHei，未安装时按 `font_manager` 中已安装字体回退（SimHei / Noto Sans CJK SC / DejaVu Sans）。Linux 干净环境若没有 CJK 字体，应先安装任一中文字体，否则图题中的中文可能缺字。
-- 本轮实测库版本（也写入 `reports/analysis_manifest.json`）：Python 3.9.1、numpy 2.0.2、pandas 2.3.3、scipy 1.13.1、statsmodels 0.14.6、matplotlib 3.9.4。
+- 本轮实测库版本（也写入 `reports/analysis_manifest.json`）：Python 3.9.1、numpy 2.0.2、pandas 2.3.3、scipy 1.13.1、statsmodels 0.14.6、matplotlib 3.9.4、Pillow 11.3.0。实际采用字体 Microsoft YaHei（`msyh.ttc`，`figure_rendering.font_sha256` 记录其文件 SHA-256）；manifest 的 `figure_rendering` 同时记录后端、DPI 与字体族。
 
 ## 2. 安装与运行（从仓库根目录）
 
@@ -46,8 +46,8 @@ python tools/verify_d_delivery.py
 ```
 
 - `tests/test_stats.py`（13 项）：Wilson 区间、Holm 校正、输入键/公式不变量、冻结数据自洽、模型方向与数值、test3 参考标签混淆矩阵、完整写入流程。
-- `tests/test_plots.py`（4 项）：六张 PNG 存在且尺寸可读、统计表可回读、二次生成字节相同。
-- `tools/verify_d_delivery.py`：核对输入/输出的 SHA-256 与 `analysis_manifest.json`，并在临时目录重跑 D 流程比较表/图/摘要。
+- `tests/test_plots.py`（4 项）：六张 PNG 存在且尺寸可读、统计表可回读、二次生成字节相同，并验证重新压缩后字节不同但 RGBA 像素相同的 PNG 能通过像素校验、改一个像素会被拒绝。
+- `tools/verify_d_delivery.py`：核对输入/输出文件 SHA-256、图的尺寸与 RGBA 像素指纹，并在临时目录重跑 D 流程；15 表与 summary 按字节比较，6 张图按 Pillow 解码后的 RGBA 像素比较。
 
 测试只需冻结数据，不需要重新采集。若环境没有安装 D 的依赖，会先在 import 阶段报 `ModuleNotFoundError`，按 §1 安装即可。
 
@@ -81,7 +81,7 @@ python tools/verify_d_delivery.py
 其它文件：
 
 - `reports/summary.md`：脚本生成的数字摘要（论文正文的取数入口，避免手抄）；
-- `reports/analysis_manifest.json`：输入/输出的 SHA-256、行数、库版本、参数；
+- `reports/analysis_manifest.json`：输入/输出的 SHA-256、行数、库版本、参数，以及每张图的 `width`、`height`、`pixel_sha256` 与 `figure_rendering`（字体/DPI/Pillow）；
 - `docs/analysis_plan.md`：口径与模型；
 - `docs/handoff_D_to_E.md`：E 的集成接口、缺口与待办；
 - `thesis/sections/06_实证结果与分析.md`：D 主笔的第 5 章稿。
@@ -105,11 +105,13 @@ python -m fixreg.stats `
 ## 6. 如何判断复跑一致
 
 1. `reports/analysis_manifest.json` 的 `inputs[].sha256` 必须与输入文件一致；
-2. `outputs[].sha256` 必须与当前表/图/摘要一致；
-3. `python tools/verify_d_delivery.py` 会在临时目录重新运行 D 流程并比较字节；若一致输出 `D DELIVERY OK`；
+2. `outputs[].sha256` 必须与当前表/图/摘要的已提交字节一致；图还须满足 `width`/`height` 与 `pixel_sha256`（Pillow 解码后的 RGBA 字节哈希）一致；
+3. `python tools/verify_d_delivery.py` 会在临时目录重新运行 D 流程：15 表与 summary 按字节比较，6 张图按**解码后的尺寸与 RGBA 像素**比较；若一致输出 `D DELIVERY OK`（不同 Pillow/zlib 压出的 PNG 字节可以不同，只要像素一致即通过）；
 4. 完整运行不依赖网络、GitHub API 或原始项目仓库，只依赖仓库中的冻结文件与 D 的 Python 依赖。
 
 为保证跨平台 SHA-256 一致，`.gitattributes` 对 manifest 涉及的 D 生成表、`summary.md`、`d_test3_reference.csv`、`validation_test3_metrics.csv` 和 `commits_classified.csv` 锁定 LF（这些文件在仓库中的 blob 是 LF；Windows 的 `core.autocrlf=true` 会把未锁定的工作区副本转成 CRLF）。`data/processed/fix_test_analysis.csv` 的仓库 blob 本身是 CRLF，保持 C 的原始字节，不加 `eol=lf`。若自行改变这些文件的行尾，需重新生成 manifest，否则哈希校验会失败。
+
+**PNG 的跨环境口径（回应 E §4.4）**：PNG 的 `IDAT` 压缩字节会随 Pillow/zlib 版本变化，所以 `outputs[].sha256` 对图是“该文件的原始字节指纹”，不是跨环境不变量；跨环境复现图内容用 `pixel_sha256`（Pillow 解码为 RGBA8 后对字节做 SHA-256）并同时检查宽高。`verify_d_delivery.py` 已改为该像素级比较，所以 E 的环境（Pillow 13）在本机（Pillow 11.3.0）的冻结图上应当通过；如需逐字节匹配 PNG，仍需同时锁定 Pillow/zlib 与字体。
 
 ## 7. 已知输出约定
 

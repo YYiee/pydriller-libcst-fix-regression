@@ -40,7 +40,7 @@ CLI 对应：`--classified`、`--analysis`、`--file-changes`、`--commits`、`-
 - 口径/运行：`docs/analysis_plan.md`、`docs/run_guide_analysis.md`、本交接单；
 - 自动产物：`reports/tables/d_*.csv`（15 个）、`reports/figures/d01…d06*.png`、`reports/summary.md`、`reports/analysis_manifest.json`；
 - 论文：`thesis/sections/06_实证结果与分析.md`（第 5 章初稿，9 张表、6 张图；数字取自 `summary.md`）；交叉审阅：`reports/d_cross_review_chapter4.md`；
-- 依赖：根 `requirements.txt` 已加入 D 的直接依赖（numpy、scipy、statsmodels、matplotlib，并保留验证版本注释）。
+- 依赖：根 `requirements.txt` 已加入 D 的直接依赖（numpy、scipy、statsmodels、matplotlib、Pillow，并保留验证版本注释）。
 - 数据：`data/processed/d_test3_reference.csv`（300 行，B test3 参考标签的最小派生，非新标注）。
 
 ## 4. E 需要接入/验证的事项
@@ -52,6 +52,7 @@ CLI 对应：`--classified`、`--analysis`、`--file-changes`、`--commits`、`-
 5. 在最终测试清单中加入 D 的 17 项测试及 `tools/verify_d_delivery.py`；E 自己的端到端测试可检查 `run.py analyze` 后关键表 hash/关键值；
 6. 固定平台中文字体，或在干净环境安装 Microsoft YaHei/SimHei/Noto Sans CJK。D 的图已内置字体回退；
 7. 合并 PR 时同步刷新 `reports/analysis_manifest.json`（重新运行生成即可）。
+8. **E §4.4 PNG 校验反馈（D 已修，2026-12-25）**：`verify_d_delivery.py` 现在比较 Pillow 解码后的尺寸与 RGBA 像素，不再把随 Pillow/zlib 版本变化的 PNG 压缩字节当作失败。manifest 的 figure 输出新增 `width`、`height`、`pixel_sha256`，新增 `libraries.pillow` 与 `figure_rendering`（DPI、字体族、字体文件哈希）；`requirements.txt` 明确列出 `Pillow>=9.2`。
 
 ## 5. 需 A/B 统一处理的事项（D 未越权修改）
 
@@ -84,7 +85,7 @@ D 已写第 5 章稿，并已提交对 B 第 4 章的交叉审阅记录：`repor
 - [ ] `python -m unittest tests.test_stats tests.test_plots -v` → 17 项全部通过；
 - [ ] `python tools/verify_d_delivery.py` → `D DELIVERY OK`；
 - [ ] `python -m fixreg.stats` 输出 `tables=15 figures=6`，summary 含 `818/1963 = 41.67%`；
-- [ ] `reports/analysis_manifest.json` 的 input/output sha256 与文件一致；
+- [ ] `reports/analysis_manifest.json` 的 input/output sha256 与文件一致，figure 的 width/height/pixel_sha256 与解码结果一致；
 - [ ] `run.py analyze` 能调用 D，失败时非零退出；
 - [ ] 第 5 章表/图编号、数字与 `reports/summary.md`、CSV 一致，摘要/旧稿旧数字已删除；
 - [ ] D 的 PR 只改 D 所有文件（加 `requirements.txt`、`data/processed/d_test3_reference.csv`、D 文档/论文），没有覆盖 `data/raw/`、B/C 的 CSV 或原 C 源码。
