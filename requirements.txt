@@ -15,3 +15,6 @@ libcst==1.5.1
 
 # 仅 tools/extract_doc.py（解析学校 .doc 论文模板）需要
 olefile>=0.46
+
+# E：统一测试运行器（README 的 `python -m pytest tests -q`；测试也可用 unittest 运行）
+pytest>=7
