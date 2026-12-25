@@ -6,6 +6,13 @@
 本文记录“哪些结果可以怎样复现、已经实际验证到什么程度、哪些环境差异仍存在”。
 所有数字均来自脚本输出或 `reports/` 冻结产物，不手工抄统计结论。
 
+> **D 后续修复记录（2026-12-25）**：E 在 §5 定位的 D 的 PNG 校验过严问题，已由 D 按建议 (a) 修复：
+> `tools/verify_d_delivery.py` 现在按解码后的尺寸与 RGBA 像素比较图，manifest 的图输出记录
+> `width`/`height`/`pixel_sha256`，并新增 `libraries.pillow` 与 `figure_rendering`（DPI、字体族、
+> 字体文件 SHA-256）；`requirements.txt` 增加 `Pillow>=9.2`。本文 §4.2、§5、§8 中关于
+> “D 的 verify 失败 / manifest 未记录 Pillow 与字体”的详细文字是修复前 E 的定位记录，
+> 最新口径见 `docs/run_guide_analysis.md` §6 与 `reports/analysis_manifest.json`。
+
 ## 1. 复现的四个层次
 
 | 层次 | 含义 | 本项目状态 |
@@ -47,8 +54,10 @@ python -m pip install --target .deps -r requirements-lock.txt
 ### 2.2 D 生成 `analysis_manifest.json` 时的环境
 
 `reports/analysis_manifest.json` 的 `libraries` 字段记录：Python 3.9.1、numpy 2.0.2、pandas 2.3.3、
-scipy 1.13.1、statsmodels 0.14.6、matplotlib 3.9.4。D 的检查脚本用这些版本在 D 的机器上生成并校验
-15 表 + 6 图 + summary。**D 没有记录 Pillow 与字体版本**，这是 PNG 字节不能跨环境逐字节复现的直接原因。
+scipy 1.13.1、statsmodels 0.14.6、matplotlib 3.9.4、Pillow 11.3.0；`figure_rendering` 另记录 DPI、
+字体族 Microsoft YaHei、`msyh.ttc` 的 SHA-256。D 的检查脚本用这些版本在 D 的机器上生成并校验
+15 表 + 6 图 + summary。E 定位时 D 尚未记录 Pillow 与字体版本，这是 PNG 字节不能跨环境逐字节复现的直接原因；
+D 的后续修复已补记这些元信息，并把 `verify_d_delivery.py` 的图校验改为像素级。
 
 ### 2.3 C 的冻结输出与 Python 小版本
 
@@ -261,7 +270,7 @@ E 已确认 `git rev-parse HEAD` 与 `projects_meta.csv` 的三个 `head_hash` �
 | `python tools/verify_e_delivery.py` | **E DELIVERY OK** | E 的综合校验；图按像素比较；并校验 manifest inputs 与冻结一致 |
 | `python tools/verify_c_delivery.py` | OK C delivery: rows=1963 ... | 本机实测通过 |
 | `python tools/verify_b_delivery.py` | FileNotFoundError: `data/labels/pilot_blind.csv` | main 缺 B 的人工标注工作区（D 交接单 §5.2 已记录）；需 B 提供 `data/labels/` 后再跑；E 不伪造标签 |
-| `python tools/verify_d_delivery.py` | D DELIVERY FAILED：figures 6 张 SHA-256 不一致 | 像素完全一致；PNG 压缩编码器差异（§5）；建议 D 改校验或锁定 Pillow；表/summary/已提交 manifest 本身均通过 |
+| `python tools/verify_d_delivery.py` | D 修复后：D DELIVERY OK（D 本机复跑及重压模拟通过；E 的新版本环境待复跑） | E 的原始记录是 figures 6 张 SHA-256 不一致、像素完全一致（PNG 压缩编码器差异，§5）；D 已把图校验改为尺寸与 RGBA 像素比较并增加 manifest 像素/字体元信息 |
 | Python 3.11 全量重跑 C | `fix_test_analysis.csv` 仅 5 行 f-string 证据文本不同 | Python 3.12+ 的 `tokenize` f-string 行为差异（§2.3、§7.3）；主统计不变；逐字节复现 C 请用 Python 3.12 |
 | 完整三仓库 `run.py pipeline` | **成功**：EXIT=0，640.6s；A/B、D 表/summary 字节一致；图内容一致 | 上游 HEAD 会前进，先 checkout 冻结 hash；`repos/` 不入库，需本地克隆 |
 
