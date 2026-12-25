@@ -1,0 +1,5 @@
+group,n,src_churn_q1,src_churn_median,src_churn_q3,total_churn_q1,total_churn_median,total_churn_q3,n_source_change,share_source_change
+all_fix_candidates,1963,1,4,13,4,15,37,1487,0.7575140092
+has_regression_test,818,4,9,20,21,34,60,741,0.9058679707
+test_changes_without_new_signal,296,0,1,8,4,12,28,149,0.5033783784
+no_test_changes,849,0,2,8,2,5,10,597,0.703180212

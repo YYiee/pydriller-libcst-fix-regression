@@ -1,0 +1,6 @@
+component,label_zh,n,share,is_regression_test
+regression_both,新增测试函数+新增断言,497,0.2531839022,1
+regression_new_function_only,仅新增测试函数,178,0.09067753439,1
+regression_new_assertion_only,仅新增断言,143,0.07284768212,1
+test_changes_no_new_signal,改测试但未识别新增测试函数/断言,296,0.1507896077,0
+no_test_changes,未改测试文件,849,0.4325012736,0
