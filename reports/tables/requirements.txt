@@ -1,0 +1,17 @@
+# 运行依赖（建议 Python 3.11；3.13 暂无 pydriller 可用版本）
+pydriller>=2.12
+pandas>=2.0
+
+# D：统计检验、logistic 回归与自动绘图（本轮验证：numpy 2.0.2、scipy 1.13.1、
+# statsmodels 0.14.6、matplotlib 3.9.4；D 代码也兼容 Python 3.9）
+numpy>=1.24
+scipy>=1.10
+statsmodels>=0.14
+matplotlib>=3.7
+
+# C：LibCST 测试/断言识别；交付数据由 1.5.1 生成，锁定该版本保证复现
+# （1.10 起在部分平台需要 Rust 编译，1.5.1 在 Python 3.11/3.12 有二进制 wheel）
+libcst==1.5.1
+
+# 仅 tools/extract_doc.py（解析学校 .doc 论文模板）需要
+olefile>=0.46
