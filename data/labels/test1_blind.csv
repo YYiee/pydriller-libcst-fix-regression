@@ -1,0 +1,360 @@
+sample_id,project,hash,date,message
+T1-001,pytest,1613a12c2948ec22e4703387e97ff4acf172e66c,2026-02-20,"raises: fix regex escaping warning not considering `|` as needs escaping
+
+The pipe character is a regex metacharacter (alternation operator) but
+is_fully_escaped did not include it, so a match pattern like '^foo|bar$'
+would be wrongly identified as a fully-escaped literal. This causes
+rawmatch to be set incorrectly, leading to misleading diff output on
+match failure.
+
+Also add | to the unescape function's character class for consistency."
+T1-002,attrs,a71fbbad8950e127ebe4509b4ff0d730fb02a8b2,2023-01-08,Fix @frozen exceptions to allow __traceback__ to be set. (#1081)
+T1-003,attrs,597c3a8adb5abeda66e0f6e9aed7fcaec26ee1a0,2023-12-08,"Add support for cached_properties to slotted attrs classes. (#1200)
+
+* Add support for cached_properties to slotted attrs classes.
+
+* Remove locking from implementation
+
+* Add test for multiple cached properties and fix bug
+
+* Add changelog file
+
+* Document slotted cached properties
+
+* Add cached_property hypothesis check.
+
+* Only run cached_property imports on python 3.8+
+
+* Use cached _obj_setattr instead of `object.__setattr__`
+
+* Correctly resolve mro for __getattr__ in cached properties
+
+* Use _get_annotations rather than branching on class dict entry
+
+* Optimise __getattr__ code by front loading branching, and injecting locasl variables
+
+* Remove unnecessary `__attrs_original_getattr__` from class dictionary.
+
+---------
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>"
+T1-004,attrs,d8f333f6f23555f219f4bc9e7f56fee7d9efdf13,2017-03-24,Fix a bunch of links
+T1-005,attrs,460f019d105c34cbac8e737ce2eb8466448f0506,2025-12-17,update dev (#1491)
+T1-006,attrs,937b1e232803cc4ec9b9375ef525fc57c24ec498,2025-07-27,"Fixes issue #1427 (#1428)
+
+* fixes #1427
+
+Values given to `__init__` should now always be propogated to `__attrs_pre_init__`, regardless of default configuration.
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+---------
+
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
+Co-authored-by: Hynek Schlawack <hs@ox.cx>"
+T1-007,pytest,685e52ec30f87cd968fea28addf985925631b703,2024-01-01,nodes: fix attribute name `fspath` -> `path` in `get_fslocation_from_item`
+T1-008,requests,c5b6a107eb9af0fd6a1a48c7bf0276fbf71e9157,2014-02-03,One last Charade reference to remove here.
+T1-009,attrs,947bfb542104209a587280701d8cb389c813459d,2022-01-30,"Fix hashing for custom `eq` objects (#909)
+
+* Add hashing for eq'd objects
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+* Add coverage to test
+
+* oops
+
+* Add changelog message
+
+* Revert ""Add changelog message""
+
+This reverts commit 0bd3f5cba641046e6b3342093301c755835674d8.
+
+* Address comments
+
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
+Co-authored-by: Hynek Schlawack <hs@ox.cx>"
+T1-010,requests,b7d0925d6b2c37e8ebe5ac4cdfffce08ffae7dde,2012-05-21,Docstrings and bug fixes in cookies.py
+T1-011,pytest,70a3c965eac242fbb10a2ebd12b4f3abee0c624d,2021-09-22,Add myself to AUTHORS file
+T1-012,pytest,08002ab75ad82c38c647d51969d9c63f4cae99f1,2016-08-03,"Add longreprtext property to TestReport objects
+
+Related to #1790"
+T1-013,attrs,f96494f462ae5eaedd337e817c3a15f473dc9b57,2021-04-23,fix: small error in docs (#794)
+T1-014,pytest,64b230119cb7c260e1e6ec6887ebc5b3851d39fc,2025-06-02,"scripts/release: add missing `build` to `towncrier` call
+
+Probably a new thing, but without it it just succeeds without doing
+anything."
+T1-015,pytest,5f8b50c0946b17d5ee5054066cd2ee6dd75e187b,2018-08-23,Address #3796 and add a test for it.
+T1-016,attrs,716e8acace3314457cdb3a6d1560fab3877f99dd,2015-11-18,"whoops, line length."
+T1-017,requests,3ac70defff233359fbd715ad6e02350c2519291d,2016-09-27,Update Comments & Magic Strings
+T1-018,requests,ced6550a2555002f6c081d75547f30fd3fc5e29c,2015-02-03,"split test_connection_error into two distinct tests, and changed ""unknown url"" test URL since fooobarbangbazbing.httpbin.org currently gives a valid response."
+T1-019,pytest,26d27df6fce16904ed9fb27e27e16dc9620d9569,2018-10-30,Improve changelog message
+T1-020,attrs,336d052ec9959067bcc162ce5655bab38bbc9708,2018-11-07,"Some new validators (#425)
+
+* initial implementation of deep validators for iterables and dictionaries
+
+* initial implementation of is_callable validator
+
+* add versionadded for deep validators
+
+* add versionadded for is_callable validator
+
+* add tests for is_callable validator
+
+* tweak _DeepIterable repr
+
+* add tests for deep_iterable
+
+* add to _DeepDictionary an initial validation that the top-level value is in fact a dictionary
+
+* add tests for deep_dictionary validator
+
+* apply precommit hooks
+
+* refactor deep_dictionary to deep_mapping with optional mapping validator
+
+* move is_callable validator up in module to allow deep validators to use it
+
+* complete conversion from ""deep dictionary"" to ""deep mapping""
+
+* add changelog.d entry for #425
+
+* fix rst formatting and normalize to semantic newlines
+
+* add ""instance_of"", ""deep_iterable"", and ""deep_mapping"" validators to docs/api.rst
+
+* add ""serve-docs"" tox environment to preview rendered sphinx docs
+
+* bump versionadded for is_callable and deep validators to 18.3.0
+
+* linting cleanup
+
+* Revert ""add ""serve-docs"" tox environment to preview rendered sphinx docs""
+
+This reverts commit a2df89b788fdc31b54e604095c166b6a37c56f19.
+
+* fix error message broken in linting fix"
+T1-021,requests,49066861863495f8e401ea22a25d01b07ccbab0e,2011-08-20,utils.decode_gzip
+T1-022,pytest,338851a980a1255d7ff3799e13fa35200f7392e0,2025-07-30,"runner: correctly cleanup item _request/funcargs if an exception was reraised during call (e.g. KeyboardInterrupt)
+
+In my test suite, I have some objects that rely on garbage collection to
+be cleaned up correctly. This is not amazing, but it's how the code is
+structured for now. If I interrupt tests with Ctrl+C, or by manually
+raising KeyboardInterrupt in a test, these objects are not cleaned up
+any more.
+
+call_and_report re-raises Exit and KeyboardInterrupt, which breaks the
+cleanup logic in runtestprotocol that unsets the item funcargs (which is
+where my objects end up living as references, as they're passed in as
+fixtures).
+
+By just wrapping the entire block with try: ... finally: ..., cleanup
+works again as expected.
+
+Co-authored-by: Ran Benita <ran@unusedvar.com>"
+T1-023,requests,92fe51c0afd9239388d2c8bb17dc46babdf7881f,2016-06-28,adding asserted_encoding check on None type encoding to match text() behavior (#3362)
+T1-024,requests,fe0b0a989fad80a300d2cf940d58370d13cc9e42,2012-12-17,Fixed a few spots in the docs that were still using json as a property.
+T1-025,pytest,b47f57a08a9db7b3ec80b8197153a86d1eef117d,2019-10-21,"pytester: parseconfigure: remove duplicate config._ensure_unconfigure
+
+This gets done in `parseconfig` already."
+T1-026,pytest,9cd70db202d812f6bbad2a2709c9068dbc158f5d,2026-06-03,"docs: fix target of ""assertraises"" anchor."
+T1-027,pytest,771ab77e131d19124daf0d558baaed38c9d4833e,2026-07-28,"Reject negative log_auto_indent values (#14586)
+
+* Reject negative log_auto_indent values
+
+* Changelog added"
+T1-028,requests,8cca789ba5df5d31f3c923001ee6dc9fcf7f1b1b,2011-02-14,Fix it
+T1-029,attrs,ae37edd71a691b8ca797a0a53d0248543abfe12b,2026-07-02,Fix AI link
+T1-030,requests,d8829f9f242149174e50f45e021ffb81fbbced70,2021-08-02,Fix extract_zipped_paths infinite loop when provided invalid unc path (#5851)
+T1-031,attrs,d86e28bdde5ff93e3315fe7eea291d8ce8676cc8,2017-02-21,"Add bases argument to make_class (#152)
+
+Fixes #152"
+T1-032,pytest,b62fd79c0cfb6caeb6f620a033415bf0571f0f3c,2017-12-06,Fix issue 2985.
+T1-033,requests,7461371361a718e497bdfc63641d0916904e3f04,2016-02-03,behold the power of requests
+T1-034,requests,6ef7298466076eb9e196ff430f9f1d2ddad44012,2017-05-26,fix sessions.py
+T1-035,pytest,aac5d5d08b715ca63fa49a812e5fd97c3da1a062,2023-05-10,"faulthandler: avoid accessing sys.stderr.encoding
+
+Fixes a pytest-xdist regression after
+762bb61562d1300eedeb80be2ec2fb8150b3cc3f (not yet released).
+
+pytest-xdist patches sys.stderr with an object which doesn't have
+`encoding`. Strictly speaking, this should be fixed there (or more
+precisely, in execnet), but it will drop support for older versions
+which don't want.
+
+But in any case, the fix turns out to simplify the code, using FD
+support added in Python 3.5, so it's good anyway!
+
+Refs: https://github.com/pytest-dev/pytest-xdist/pull/900"
+T1-036,attrs,0ae484c6a208dc92a3beb607fe1743621a36cd4c,2024-01-08,Write out CalVer
+T1-037,requests,c363ca476fd378c854407fbd63d628893671027c,2012-01-29,"Added ability to check if missing trailing slash in path.
+
+Previously this URL would not work:
+
+    http://example.com?foo=bar
+
+But this URL would work:
+
+    http://example.com/?foo=bar
+
+Even though a slash is required for a valid URL, it is a common use case
+for the slash to be left out, so it would be a good idea to account for this."
+T1-038,pytest,0b8a91b8584690fa7e0230f58ebe468c3b0782b8,2016-07-26,"Fix pdf links in the documentation
+
+Fix #1436"
+T1-039,pytest,1a80487e7164533af5e4b70d8f73edf098e22b36,2014-09-14,"fix issue589: fix bad interaction with numpy and others when showing
+exceptions.  check for precise ""maximum recursion depth exceed"" exception
+instead of presuming any RuntimeError is that one (implemented in py dep)
+Thanks Charles Cloud for analysing the issue."
+T1-040,requests,d568f47278492e630cc990a259047c67991d007a,2026-03-03,"docs: clarify Quickstart POST example (#6960)
+
+(fixes #6949)
+
+---------
+
+Co-authored-by: Nate Prewitt <nate.prewitt@gmail.com>"
+T1-041,pytest,f5e9d91f7bbe8da68a0e383396182110c501c497,2010-01-17,"fix deprecation warnings
+
+--HG--
+branch : trunk"
+T1-042,attrs,d684e868576d5bf666ef54734d111b703db5aadf,2020-10-04,Fix to plural arguments in attr.s on_setattr docs (#699)
+T1-043,attrs,82ea73cb475ba548d44f413c9e14617fc4dd77c5,2017-05-19,"Compatibility fixes. (#193)
+
+* Restore hash to validators.
+
+* Restore Attribute.default and Attribute.validator.
+
+* _AndValidator is hashable now. Test validator hashability.
+
+* Add in_ to validators.__all__."
+T1-044,pytest,1b0dbd8c406771530e6dbf42927774b65d40ba6a,2016-06-25,Move the freezing function from genscript.py to a new module freeze_support.py
+T1-045,requests,36485983caa62437ced58dc0c8a4e974a1103c13,2013-10-05,fixed print statement
+T1-046,attrs,3a68d4913221abc6f8ad3be50937f7ae49300a98,2026-03-14,"dev: document missing git tags failure mode
+
+fixes #1490
+
+Co-authored-by: Aniruddha Saha <9413090+ani0075saha@users.noreply.github.com>"
+T1-047,pytest,0dc036035107b213c9b73bf965cbd7356111b85a,2024-03-09,"python: fix instance handling in static and class method tests
+
+and also fixes a regression in pytest 8.0.0 where `setup_method` crashes
+if the class has static or class method tests.
+
+It is allowed to have a test class with static/class methods which
+request non-static/class method fixtures (including `setup_method`
+xunit-fixture). I take it as a given that we need to support this
+somewhat odd scenario (stdlib unittest also supports it).
+
+This raises a question -- when a staticmethod test requests a bound
+fixture, what is that fixture's `self`?
+
+stdlib unittest says - a fresh instance for the test.
+
+Previously, pytest said - some instance that is shared by all
+static/class methods. This is definitely broken since it breaks test
+isolation.
+
+Change pytest to behave like stdlib unittest here.
+
+In practice, this means stopping to rely on `self.obj.__self__` to get
+to the instance from the test function's binding. This doesn't work
+because staticmethods are not bound to anything.
+
+Instead, keep the instance explicitly and use that.
+
+BTW, I think this will allow us to change `Class`'s fixture collection
+(`parsefactories`) to happen on the class itself instead of a class
+instance, allowing us to avoid one class instantiation. But needs more
+work.
+
+Fixes #12065."
+T1-048,attrs,3a1367befa90d04d301b45e39ba349e7772c544b,2022-12-21,Fix docset icons
+T1-049,attrs,b0d2d92787494ced7eefc228297f13d8deabb8fd,2020-09-28,"Clarify __subclasses__ behavior in slotted classes
+
+Ref #691,#407"
+T1-050,attrs,0bf0678a224dc89f150eb55861700864bec85cf6,2023-07-29,"Fix TypeError for `asdict(<class with namedtuple>, retain_collection_types=True)` (#1165)
+
+* Fix TypeError for asdict with namedtuples and retain_collection_types=True
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+* Add news fragment in `changelog.d`
+
+* fix pre-commit interrogate checker
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+* fix flake8 issue
+
+* also fixed `astuple`
+
+* Add `_is_namedtuple` function
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+* Fix SyntaxError for python 3.7
+
+* use `issubclass(..., tuple)`
+
+* use issubclass(cf, tuple) if case of TypeError
+
+* pragma: no cover
+
+* Get rid of the `# no cover`
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+* simplify a bit
+
+* Update tests/test_funcs.py
+
+* Update tests/test_funcs.py
+
+* Update tests/test_funcs.py
+
+* Update tests/test_funcs.py
+
+* Update tests/test_funcs.py
+
+* Update tests/test_funcs.py
+
+* Update tests/test_funcs.py
+
+* Update tests/test_funcs.py
+
+* Update changelog.d/1165.change.md
+
+* Escape patterns
+
+---------
+
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
+Co-authored-by: Hynek Schlawack <hs@ox.cx>"
+T1-051,requests,2140c98fa493404888744f3917636ec0950f9671,2016-01-30,Fix syntax error
+T1-052,attrs,9a6dc6599a61fdb3e81b6d6f4b380d7baf25c349,2021-06-01,"Simplify badges
+
+Especially remove everything that's apparent from the GitHub UI."
+T1-053,requests,8cb904b49d343a4f6ede534bdcfdf7b614ea77e0,2012-12-19,"Correctly identify cert files.
+
+Resolves issue #1046."
+T1-054,pytest,d2dc797779262d9ebb28ae1301c31e72c78a1fef,2013-05-05,#299
+T1-055,requests,c49f3643ae3c837b0c8863e8fc2f4efd885bf412,2017-09-04,Update release-process.rst
+T1-056,attrs,f7f0bf42e755b49c90bf7515115d9ee2ae4fa722,2023-03-17,Fix GHA warning
+T1-057,requests,7f236fcc40ae3597bfc944c704bff2b8d907cd93,2014-08-24,woops
+T1-058,pytest,12656124651cdd66343c5c2582bf910e5798cf07,2014-07-28,"fix issue547 2.6 regression: capsys/capfd now work again when output capturing (""-s"") is disabled."
+T1-059,requests,e1c4fe21d47df1ec10ef8a46aecdcb0ecfeac67e,2013-01-19,Fix #1106
+T1-060,requests,e2d6a92150de44722a305959b2326376343aedce,2011-06-21,"Timeouts are normal errors now.
+
+--
+FIX ALL TEH TESTS!"

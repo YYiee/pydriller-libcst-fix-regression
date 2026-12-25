@@ -1,0 +1,130 @@
+sample_id,project,hash,date,message
+T2-001,requests,a1b6ef3f8563ee1b535b82eada0bd43fa0e5ae1a,2012-11-26,how was that still there?
+T2-002,pytest,b81003f6fbc4fe540f4e6c2c5ef13c4d52a49964,2023-07-06,Incorporate legend into main table
+T2-003,pytest,1de0923e83e3258709559d86d142adaab65a42d8,2023-07-18,"Have pytest.raises match against exception `__notes__` (#11227)
+
+The doctest is skipped because add_note is only available in 3.11,
+
+Closes #11223"
+T2-004,attrs,37ac3ef0888bbd9235d17cbc6d284856f5276b44,2024-07-15,docs: improve why
+T2-005,pytest,8985c0be3ec5294deb173d4161e2125adab18f37,2016-09-26,Change exception raised by DontReadFromInput.fileno() from ValueError to io.UnsupportedOperation
+T2-006,attrs,47583a945908ffc68de72c31b7d948c555eb4dfd,2017-08-03,Bugfix/slot super (#226)
+T2-007,requests,b7307298d28a30ed893d095338a36f7f62a7f1b9,2011-08-17,"merge headers, don't overwrite"
+T2-008,pytest,94534908a0f8295ea1299191c3a321bb9f92ebd4,2025-10-20,"Rename `xfail_strict` to `strict_xfail`, make it an alias
+
+This is to make it consistent with the other `strict_` options.
+
+For #13823."
+T2-009,pytest,a7d528e0581a7d701df604f4f4d0a8ea17327bd7,2021-03-21,Restructured 'How to invoke pytest' guide
+T2-010,requests,d7a3aa618839e304c324e6092953131a1f43c647,2015-08-27,Fix another place the proxy-selecting logic is used.
+T2-011,attrs,43a868d703f06fffb724d5d03d4f80ac447cb27c,2025-11-12,fix path
+T2-012,attrs,8a78116883c4584f0abe235c7746757bcd276247,2025-10-01,De-dup typing examples names; fix PR template
+T2-013,attrs,a44357ad83a2ae9bf6eb98ec2ee6731e03504028,2015-02-18,Fail with a meaningful error msg on old-style classes
+T2-014,attrs,4849dc12ded9e05dd7df8012c183e7b3e38daccc,2016-09-30,don't overwrite __name__ with __qualname__ (#100)
+T2-015,requests,ed0242ae3a6f30202983aef6938bebadf655ef67,2013-04-11,"Fix Advanced docs Twitter Streaming example
+
+Twitter API v1.1 Streaming now requires OAuth Authentication rather than XAuth.
+I believe v1 is being blacked out sometime at the beginning of May."
+T2-016,requests,3a6348dbb9af4b811def72c67637bba04706916e,2014-10-19,Fix #2288. Change urllib3 and chardet workflow
+T2-017,attrs,c67a649b3812891b23f9e6468c641808a9b2dfaa,2020-08-19,"Explain that slotted classes don't support multiple inheritance
+
+Fixes #667
+
+Co-authored-by: Tin Tvrtković <tinchester@gmail.com>"
+T2-018,requests,3293c0e8f4e23206e81f01f2d6332c401da53f8c,2011-07-23,Python 2.5 bugfix
+T2-019,attrs,9746c7e9e34ae3173d888415b8a4b1bf2349a3d3,2017-11-08,Set towncrier comment properly
+T2-020,attrs,f9869b35ef84f9dc24ee81f3ef030ee77c78e862,2023-09-08,Furo errors out on non-HTML builds
+T2-021,attrs,84eb79905f5bd67694901b144f63ef3c20e67c2c,2021-10-28,Fix Python 2/2020 tense
+T2-022,requests,dd0f164f8ed8e6f936c8af4442f6ddfa4d302fd5,2015-05-15,Update cookies.py
+T2-023,pytest,ec734026cc1ee5c5ffff437cb61fde84371e28c4,2007-02-01,"[svn r37738] Fixed problem probably caused by removing some comment or something...
+
+--HG--
+branch : trunk"
+T2-024,attrs,108c792ec8e8b6446e835b33a39f416b2cd1734d,2020-11-20,Fix long description
+T2-025,attrs,b79a49e9a4d619f33b9025ee93d27d3d0141263e,2017-05-04,Fix evolve (cont) (#182)
+T2-026,pytest,7ba4d698ad22c6b231f5d459ade2a863c4e94c79,2025-10-30,config: reorder `Parser.parse` near its comrades and add a docstring
+T2-027,attrs,cceb2d1104541b80451995dc70f3b2a9bb81aa91,2023-08-15,Spread the gospel of -I
+T2-028,pytest,b6b36bc167b1d05b9b8353e38e2cedd124d1f4e1,2018-01-08,"Handle pluggy package or module for traceback filtering
+
+Since 0.6.1 pluggy has been turned into a package"
+T2-029,pytest,1fd1617427ea370994f0eedf448d38d981d3d9f8,2013-11-19,"fix pexpect-3.0 compatibility for pytest's own tests.
+(fixes issue386)"
+T2-030,attrs,4f6b894487b644e5b57870fce93d337eaa2ad8ec,2022-07-28,Fix overview
+T2-031,requests,d977ee8a2494903178f5b63756b65fc4dedb3715,2014-06-08,Force basic auth strings to native string type
+T2-032,attrs,eda9f2de6f7026039c3eee80297f0c95382d51d8,2019-08-01,"Make unique_filename not depend on repr. (#560)
+
+* Make unique_filename not depend on repr.
+
+For debugging purposes, when a method is created it needs to be put
+into a ""filename"".  This filename was generated using `repr(attrs)`
+however this meant that the filename could change every time the
+program was loaded depending on the whims of repr.  (In particular
+free functions and lambdas would include ids)
+
+This solves the problem by changing the name to be <attrs generated
+{method} {module}.{qualname}> If it should happen that the name is
+taken then -2 will be appended and incremented until a free filename
+is found.
+
+* Add tests
+
+* Fix tests and changelog"
+T2-033,attrs,21b5746de7d428efe190ad9b895f68eff5c67c20,2026-08-02,"Modernize tox (#1604)
+
+* Modernize tox
+
+* Fix tox coverage paths
+
+* Fix var name"
+T2-034,attrs,c89d1f9d4137095b201fe613ef2d35a0a9aa1755,2021-11-25,Fix contributing link
+T2-035,requests,4246792b818ce804fb1bb98877c8ec7e8f71b2ca,2021-12-28,Fix erroneous use of 'schema' instead of 'scheme'
+T2-036,pytest,29051458fce1ea2c4eabde7cecc2385d89a2294a,2010-10-04,"fix issue 109 - sibling conftest.py files shall not be loaded.
+also simplify / refine tests a bit.
+
+--HG--
+branch : trunk"
+T2-037,attrs,402b8255392a841e9ae81e4df4467e174c90a06b,2016-04-05,Clarify instance_of validator also takes tuples
+T2-038,requests,a00dc1abf37a0348e963d4e061c3f820bddca09d,2011-05-20,Raise Timeout on request timeouts
+T2-039,pytest,7428eadf7de65ca9e2825ba3233871afe32c9e88,2008-08-16,"[svn r57320] remove test, misc, doc, io, and code directories
+that are to come from the event branch with the next commit.
+
+--HG--
+branch : trunk"
+T2-040,requests,41b4658738e7177adf044e4c80fdf42acf7b6d38,2016-10-19,Further complicate the makefile to rewrite imports
+T2-041,pytest,10cb8b993b3b10ecd6d858ab4ab87f31cb059b88,2022-09-16,"testing/logging/test_reporting: add xfail test for report capturing of non-propagating loggers
+
+Demonstrate the bug/missing functionality of reporting logs emitted by
+non-propagating loggers (i.e. loggers which don't reach the root logger,
+where we currently attach our handler).
+
+Refs #3697
+
+[ran: extracted from #10303 and changed to use HookRecorder]"
+T2-042,requests,388e949e83a728d09f27cc708d32badcc160971e,2016-10-31,Formatted the example to fix the color highlighting
+T2-043,requests,9379a14cb41916ce71fd94feaa26808b7770511d,2013-12-18,Fix all remaining references to charade
+T2-044,requests,3ef41153498917bc4d01123b2f7a8fbd8e7bcf63,2013-11-04,upate urllib3 to a0c986a24d
+T2-045,requests,53ba629a232ae969ed68de2432c215dc73d6874f,2013-09-24,Up to date CL.
+T2-046,pytest,fbc5ba08d969adafd71ecb6fce25a1cad76bb983,2016-03-20,Fix issue #138
+T2-047,pytest,79b4ca92d8bd294b600882a281ec4519bd746680,2018-07-27,"Use ""pytest"" on the CHANGELOG"
+T2-048,pytest,900cef639710682c67a4ab88bd9e7666b14a9da2,2018-10-04,Use signal.alarm() for py2 timeout
+T2-049,pytest,06cbe636163248ca2cb9d65e9e39718c7a2a7f02,2007-01-29,"[svn r37540] Nicer formatting of docstrings (de-indented and such), fixed problem getting
+to frame source (IOError that popped up when building the py lib's api docs)
+in description.py.
+
+--HG--
+branch : trunk"
+T2-050,requests,f96157d259e43d9dfa9adeae54a9779004d35cf6,2011-02-19,Fix a syntax error on py2.5 and pypy
+T2-051,pytest,a60e470573a3c8330d3eb91c357aa11c6574a933,2010-09-28,"fix a collection bug  where a::b::c could not be resolved properly if
+there are multiple 'b' nodes.
+
+--HG--
+branch : trunk"
+T2-052,requests,3c2f52d6813f181fc53b01f67ca25ef1fae0f321,2012-03-18,Fixes issues #496 by having Response.ok catch all Requests exceptions.
+T2-053,pytest,718ba83600370f8a176c805ae4ad665d7d61fdf7,2018-05-15,Small adjustment to the CHANGELOG
+T2-054,requests,b5c2806e8c656332ad3664f14a3364d192214d81,2011-02-19,Roadmap update
+T2-055,pytest,ea49993459ec5f3b11f5774a57c2444a58a9d752,2012-06-25,fix issue139 - make it possible to access funcargs from pytest_runtest_setup
+T2-056,attrs,a35d8fb4c4c057cc6778879f2d01ac7b9ac4b6ad,2019-02-25,fix and simplify docs CI
+T2-057,requests,291d4742d63e523eb4353758039d145f2c1e2dfc,2011-08-02,"Fixes correct ""relative"" redirections. Example: http://digg.com/d1qIwX, which redirects to ""/news/story/A_Manifesto_How_to_Save_Media"", which requests transforms to: http://digg.com//news/story/A_Manifesto_How_to_Save_Media"" which results in an endless redirect loop."
+T2-058,requests,6ce4ece8aa452764be26cdb26e5ce72dfd0da53d,2011-12-18,v0.8.6
+T2-059,attrs,dfb2ee284d6229d8bffe6cba6be66a747116cd27,2020-09-03,Make `zope` a semi-optional test dependency (#685)
+T2-060,pytest,e061ace099669e71d1f7e4073b6f7d5a1a9dcc2c,2014-03-28,"fix toxenv spec for py33-pexpect, thanks Daniel Grana."

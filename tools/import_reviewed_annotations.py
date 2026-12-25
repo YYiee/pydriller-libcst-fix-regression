@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from fixreg.check_review import check
 from fixreg.labeling import (
-    MANUAL_COLUMNS, RATER_COLUMNS, RATER_IDS, _read_csv, _write_csv,
+    MANUAL_COLUMNS, RATER_COLUMNS, RATER_IDS, build_labeling_materials, _read_csv, _write_csv,
     draft_consensus, evaluate_files, labeling_status,
 )
 
@@ -80,14 +80,20 @@ def rebuild(root: Path) -> None:
                    ["sample_id", "set", "initial_labels", "queue_reason", "project",
                     "message", "commit_url", "review_by"], queue)
 
-        metrics = evaluate_files(work / "manual_labels.csv", labels / "test3_key.csv",
+        generated = stage / "sampling"
+        build_labeling_materials(root / "data/processed/commits_classified.csv", generated)
+        metrics = evaluate_files(work / "manual_labels.csv", generated / "test3_key.csv",
                                  tables / "validation_test3_metrics.csv")
         metrics["reference"] = "shared_review"
         _write_csv(tables / "validation_test3_metrics.csv", list(metrics), [metrics])
-        for path in stage.rglob("*.csv"):
+        for path in [*work.glob("*.csv"), *tables.glob("*.csv")]:
             target = root / path.relative_to(stage)
             target.parent.mkdir(parents=True, exist_ok=True)
-            path.replace(target)
+            # D 的分析清单按 LF 字节校验此表。
+            if path.name == "validation_test3_metrics.csv":
+                path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
+            if not target.exists() or path.read_bytes() != target.read_bytes():
+                path.replace(target)
         print(counts, metrics)
 
 

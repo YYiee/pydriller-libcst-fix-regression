@@ -1,0 +1,142 @@
+sample_id,set,annotator_id,manual_label,label_note,needs_discussion
+P-001,pilot,rater_2,1,slots 类重写闭包时跳过空单元，避免 ValueError。,no
+P-002,pilot,rater_2,1,修复Python 3下files传入bytes值时触发的TypeError运行时错误,no
+P-003,pilot,rater_2,uncertain,Python 2.6 的多处兼容调整涉及警告机制，无法确认主要修复的故障。,yes
+P-004,pilot,rater_2,1,修正合并后 hooks 的相对导入及过时引用。,no
+P-005,pilot,rater_2,0,修正PEP相关链接，属文档链接维护，未涉及运行行为,no
+P-006,pilot,rater_2,0,仅补回错误提示中缺失的空格，属提示文案格式调整，不是运行时错误。,no
+P-007,pilot,rater_2,0,弃用 repr_ns 并补充变更日志，属 API 清理/弃用而非纠错。,no
+P-008,pilot,rater_2,0,仅为urllib3超时机制的原型实现，属于新功能探索,no
+P-009,pilot,rater_2,0,仅实现 XML 控制字符失败场景的测试，属测试新增，非修复产品行为,no
+P-010,pilot,rater_2,0,为NOTHING引入枚举以支持Literal类型标注，属类型增强。,no
+P-011,pilot,rater_2,1,修正零长度数据的分块传输判断，避免同时设置冲突的长度信息。,no
+P-012,pilot,rater_2,1,修复槽化类配合 cached_property 时未保留 AttributeError 的属性访问错误。,no
+P-013,pilot,rater_2,uncertain,说明同时提及清理与修错，文件清单涉及多个运行模块，缺少补丁以确认主要目的。,yes
+P-014,pilot,rater_2,1,修正Cache.warn未发出config警告的问题，属运行时诊断行为缺陷,no
+P-015,pilot,rater_2,0,延迟编码请求数据、参数和文件，属于处理流程调整。,no
+P-016,pilot,rater_2,0,修复mypy在terminal模块的检查错误，属静态类型维护。,no
+P-017,pilot,rater_2,0,仅新增参数化测试的失败复现用例，未修复产品代码,no
+P-018,pilot,rater_2,0,仅补充类型存根中缺失的 PythonTooOldError 声明，属类型接口维护。,no
+P-019,pilot,rater_2,0,仅澄清 quickstart 中原始响应的读取方式，属文档说明完善。,no
+P-020,pilot,rater_2,1,修复默认值不能用==比较时产生的错误，明确引用issue #585,no
+P-021,pilot,rater_2,0,仅修正 sessions.py 中的用法示例，属文档示例维护，非产品运行时行为,no
+P-022,pilot,rater_2,1,明确修复resolve_types处理子类时的缺陷。,no
+P-023,pilot,rater_2,0,重排并拆分为两部分API文档，修复对象索引，属文档维护,no
+P-024,pilot,rater_2,0,更新 GitHub Actions 工作流并设置 CodSpeed 模式，属 CI/基准配置维护。,no
+P-025,pilot,rater_2,1,修正缺少 URL 协议时构造提示信息的字符串编码。,no
+P-026,pilot,rater_2,1,修正证书校验条件，区分显式布尔值与其他参数。,no
+P-027,pilot,rater_2,0,配置向 pytest-dev 发送 IRC 通知，属 CI 通知基础设施，非产品错误修复,no
+P-028,pilot,rater_2,1,修复成员未初始化或被删除时__repr__崩溃，属运行时缺陷。,no
+P-029,pilot,rater_2,0,拆分测试并处理弃用警告，属测试与警告清理,no
+P-030,pilot,rater_2,1,捕获未知编码导致的 LookupError，回退到原始响应。,no
+P-031,pilot,rater_2,0,忽略已编译文件，属版本库/构建产物管理，不修正运行时行为。,no
+P-032,pilot,rater_2,0,仅修正文档中的收集示例，不涉及产品运行时行为,no
+P-033,pilot,rater_2,0,适配 urllib3 新版异常接口。,no
+P-034,pilot,rater_2,0,补充itemstart事件上报的测试，仅测试维护。,no
+P-035,pilot,rater_2,0,仅为#1564补充变更日志条目，属文档维护,no
+P-036,pilot,rater_2,1,找不到 cchardet 时回退到内置 chardet，避免导入失败。,no
+P-037,pilot,rater_2,1,规避 PyPy 下 fixtures 收集时偶发 KeyError 崩溃，修产品运行时故障。,no
+P-038,pilot,rater_2,0,强调attrs不剥夺控制权的理念说明，属文档表述调整,no
+P-039,pilot,rater_2,0,改进 evolve 文档的修复方式，属文档调整，非产品代码修复,no
+P-040,pilot,rater_2,0,改善 doctest 意外异常的回溯展示。,no
+P-041,pilot,rater_2,0,仅处理 test_make.py 内的 Hypothesis 警告。,no
+P-042,pilot,rater_2,1,修正 monkeypatch 对类级描述符的恢复。,no
+P-043,pilot,rater_2,0,调整文档生成中 future.txt 位置与路径处理，修复链接/构建问题，非产品运行时。,no
+P-044,pilot,rater_2,0,让JSON错误信息更具体，属提示信息增强而非纠错,no
+P-045,pilot,rater_2,0,仅修改测试以避免 pyc 缓存并跳过不支持 python -m 的旧版本，属测试维护,no
+D-002,dev,rater_2,0,仅维护 test_requests.py 中的测试。,no
+D-007,dev,rater_2,0,调整警告文案以建议使用安全协议，属提示体验改进，未纠正功能错误。,no
+D-012,dev,rater_2,1,向 loader.get_filename 传入模块名，修正导入器调用。,no
+D-017,dev,rater_2,1,扩大find_source异常捕获，避免源查找错误导致运行失败,no
+D-022,dev,rater_2,0,明确为回退提交，按约定不因原标题内容判为修错。,no
+D-027,dev,rater_2,0,仅修正类型存根中的说明文字，属类型与文档维护，非运行时修改,no
+D-032,dev,rater_2,1,修复 gevent 下认证与 Cookie 处理器的创建条件。,no
+D-037,dev,rater_2,0,新增 unicode_is_ascii 工具函数，属功能新增而非纠正既有错误。,no
+D-042,dev,rater_2,0,调整超时异常的处理策略，将超时纳入常规错误。,no
+D-047,dev,rater_2,1,修复#1027的Cookie保留问题，使Cookie始终持久保存,no
+D-052,dev,rater_2,0,调整AppVeyor中PyPy安装条件，属CI配置维护。,no
+D-057,dev,rater_2,0,调整 CI 构建矩阵的失败取消策略并修复 YAML，属 CI 配置维护,no
+T1-002,test1,rater_2,1,修复frozen异常实例无法设置__traceback__的运行时缺陷,no
+T1-007,test1,rater_2,1,纠正节点位置函数误用 fspath 属性名的问题，改为 path，属产品代码修错。,no
+T1-012,test1,rater_2,0,为 TestReport 对象新增 longreprtext 属性，属 API/功能增强。,no
+T1-017,test1,rater_2,0,更新注释与魔法字符串，属非功能代码清理,no
+T1-022,test1,rater_2,1,修复异常重抛时未清理_request/funcargs，影响对象回收的运行时缺陷。,no
+T1-027,test1,rater_2,1,拒绝负数 log_auto_indent，修正无效配置的处理。,no
+T1-032,test1,rater_2,1,修正 --pyargs 在符号链接目录下的模块定位。,no
+T1-037,test1,rater_2,0,新增容忍路径缺少末尾斜杠的能力，属功能增强，并非纠正既有缺陷。,no
+T1-042,test1,rater_2,0,仅修正 attr.s 的 on_setattr 文档中复数参数表述，属文档维护。,no
+T1-047,test1,rater_2,1,修复pytest 8.0.0中setup_method遇静态或类方法测试崩溃及实例共享回归,no
+T1-052,test1,rater_2,0,简化项目徽章并移除README中冗余内容，属文档清理。,no
+T1-057,test1,rater_2,0,仅修改 test_requests.py。,no
+T2-002,test2,rater_2,0,把图例并入主表格，属展示排版调整，未体现纠正错误,no
+T2-007,test2,rater_2,1,将 headers 的覆盖改为合并，纠正既有请求头被错误覆盖的行为。,no
+T2-012,test2,rater_2,0,去重类型示例名称并修正 PR 模板，均属文档及协作模板维护。,no
+T2-017,test2,rater_2,0,补充slotted类不支持多重继承的文档说明，非运行修复,no
+T2-022,test2,rater_2,1,修正 Cookie 过期时间的整数转换及无效 max-age 的处理。,no
+T2-027,test2,rater_2,0,仅更新文档首页。,no
+T2-032,test2,rater_2,0,提高生成方法的虚拟文件名在进程间的稳定性。,no
+T2-037,test2,rater_2,0,仅澄清 instance_of 验证器也可接受元组，属文档说明补充。,no
+T2-042,test2,rater_2,0,仅调整示例格式以改善颜色高亮，属文档排版，不是运行时修错。,no
+T2-047,test2,rater_2,0,仅调整CHANGELOG中pytest的称呼，属文档维护,no
+T2-052,test2,rater_2,1,让Response.ok捕获所有Requests异常，修复其错误状态的运行时行为。,no
+T2-057,test2,rater_2,1,修复相对重定向被拼成双斜杠 URL 导致无限重定向循环，属运行时错误,no
+T3-002,test3,rater_2,1,修复--lf跳过包__init__.py后遗漏包内失败测试文件的缓存缺陷,no
+T3-007,test3,rater_2,0,Dependabot 升级 github/codeql-action 3.24.0→3.25.0，属 CI/依赖维护。,no
+T3-012,test3,rater_2,0,仅添加 CHANGELOG 条目，属发布文档维护，不改产品运行时行为。,no
+T3-017,test3,rater_2,0,调整测试conftest对pytester的检查，属测试夹具维护,no
+T3-022,test3,rater_2,0,Dependabot将测试集成依赖twisted从20.3.0升到21.2.0。,no
+T3-027,test3,rater_2,0,允许 tox 传入 posargs，属测试工具配置增强，非产品修复,no
+T3-032,test3,rater_2,0,合并断言警告字符串，文本内容相同。,no
+T3-037,test3,rater_2,0,移除 compat.getfslineno 兼容辅助函数，属兼容层清理/重构而非修错。,no
+T3-042,test3,rater_2,0,仅修订贡献指南文档，属文档维护，不涉及产品代码行为。,no
+T3-047,test3,rater_2,0,仅修正缩进问题，属代码格式整理,no
+T3-052,test3,rater_2,0,添加NG API状态的新闻片段，属变更记录文档。,no
+T3-057,test3,rater_2,1,修复文件名类型检查仅认原生 str 而排除 unicode 或 bytes 文件名的问题,no
+T3-062,test3,rater_2,0,仅更新parametrize文档文件，属文档维护,no
+T3-067,test3,rater_2,0,移除已弃用的 while 1 写法，属清理/现代化重构而非纠错。,no
+T3-072,test3,rater_2,0,将低层 traceback 调用改为高层接口，属内部实现重构，未见修错。,no
+T3-077,test3,rater_2,uncertain,说明仅提到 timedelta 的无限相对容差，未取得补丁，无法区分新增支持和计算错误。,yes
+T3-082,test3,rater_2,0,为失败首尾用例新增显式标志名，属CLI功能增强。,no
+T3-087,test3,rater_2,0,修改文档侧栏模板。,no
+T3-092,test3,rater_2,0,移除Travis支持，属CI配置清理,no
+T3-097,test3,rater_2,0,修复 Certifi 文档链接失效，属文档链接维护而非产品缺陷。,no
+T3-102,test3,rater_2,1,修复断言表示（representation）错误，属产品输出行为缺陷。,no
+T3-107,test3,rater_2,0,修复文档拼写错误，非产品行为,no
+T3-112,test3,rater_2,0,精简localhost优化处理并简化测试，属重构清理。,no
+T3-117,test3,rater_2,0,修正拼写并使文中的承诺表述更谨慎，属文档或注释文字维护,no
+T3-122,test3,rater_2,0,允许fixture使用自定义名称以避开同名遮蔽，属新增功能,no
+T3-127,test3,rater_2,0,自动更新插件列表，属文档/元数据例行维护，不是产品修错。,no
+T3-132,test3,rater_2,0,仅补回丢失的空格，属文字或格式修饰，未见产品运行时错误。,no
+T3-137,test3,rater_2,0,替换README中的覆盖率徽章，属文档展示维护,no
+T3-142,test3,rater_2,0,将注释与说明中的 py.test 统一为 pytest。,no
+T3-147,test3,rater_2,0,移除已不支持的 Jython 所需的 os.dup 可用性检查，属清理重构,no
+T3-152,test3,rater_2,0,仅新增测试，未提及修复产品代码或运行时错误,no
+T3-157,test3,rater_2,0,清理测试中过时的 deprecated_call 断言并放宽 pytest 开发依赖，属测试维护。,no
+T3-162,test3,rater_2,1,修正 xfail 检查误用仅适用于函数项的钩子，使其对任意项正确生效。,no
+T3-167,test3,rater_2,0,提及需手动补充Sphinx文档，未涉及产品运行错误修复,no
+T3-172,test3,rater_2,0,为变更集添加2.6.4标签，属发布标记。,no
+T3-177,test3,rater_2,0,仅修正钩子规格的返回类型注解，属类型标注维护,no
+T3-182,test3,rater_2,0,添加absolute_imports未来导入，属导入兼容性维护，无明确修错,no
+T3-187,test3,rater_2,0,使部分 hookspec 文档字符串表述更准确，属注释/文档维护。,no
+T3-192,test3,rater_2,0,仅为文档词法高亮不识别跳过原因作临时绕过，属文档呈现维护。,no
+T3-197,test3,rater_2,0,少量代码风格改进，非纠正运行错误,no
+T3-202,test3,rater_2,0,修复冒烟测试对UTF-16代理对的误报并扩展检查，属测试维护。,no
+T3-207,test3,rater_2,1,修复复制 CookieJar 时丢失 cookie policy 导致自定义策略下请求行为错误,no
+T3-212,test3,rater_2,0,改进 pytest_addoption 文档并增加配置能力。,no
+T3-217,test3,rater_2,0,明确标为 ENH，通过捆绑 isclass 避免 inspect 导入开销，属性能优化。,no
+T3-222,test3,rater_2,0,说明仅为版本标识 v0.10.0，属发布或版本标记，未涉及缺陷修复。,no
+T3-227,test3,rater_2,0,去除点分属性中间的空格，属文档标记或代码格式整理,no
+T3-232,test3,rater_2,1,修复终端残留字符污染最终collected输出，属用户可见错误输出。,no
+T3-237,test3,rater_2,0,移除已弃用的 Python 3.3 支持，属兼容性清理维护,no
+T3-242,test3,rater_2,0,新增可选的立即抛错模式。,no
+T3-247,test3,rater_2,0,更新自动生成的文档，属文档维护而非产品行为修复。,no
+T3-252,test3,rater_2,0,将 urllib 更新到 1.8，属依赖版本升级，不是本次产品代码修错。,no
+T3-257,test3,rater_2,0,仅为测试安装pygments依赖，属测试环境维护,no
+T3-262,test3,rater_2,0,自动更新插件列表，属文档或元数据维护。,no
+T3-267,test3,rater_2,0,创建 .nojekyll 文件，属文档站点与部署配置,no
+T3-272,test3,rater_2,0,仅在示例文档补@frozen导入并修缩进，属文档维护,no
+T3-277,test3,rater_2,0,明确为纯重构：封装 TruncationBudget，截断行为、输出措辞和行数均不变。,no
+T3-282,test3,rater_2,0,将 .netrc 认证接入流水线，属新增支持或流程配置，未见纠错目的。,no
+T3-287,test3,rater_2,0,提高计时差异容忍度，属测试时序稳定性维护,no
+T3-292,test3,rater_2,0,更新用户高级用法文档，属文档维护。,no
+T3-297,test3,rater_2,1,将 Content-Length 转为请求头要求的字符串。,no

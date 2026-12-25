@@ -13,6 +13,7 @@ import csv
 import hashlib
 import json
 import sys
+from tempfile import TemporaryDirectory
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -22,6 +23,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from fixreg.commit_classifier import CLASSIFIER_VERSION, OUTPUT_COLUMNS  # noqa: E402
 from fixreg.labeling import (  # noqa: E402
+    build_labeling_materials,
+    evaluate_files,
     BLIND_COLUMNS,
     MANUAL_COLUMNS,
     RATER_COLUMNS,
@@ -97,6 +100,16 @@ def main() -> int:
     print(f"OK summary: predicted positive={positives}/{len(rows)} ({positives / len(rows):.2%})")
 
     labels = ROOT / "data" / "labels"
+    frozen = json.loads((labels / "freeze_manifest.json").read_text(encoding="utf-8"))
+    for name, digest in frozen["sha256"].items():
+        check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, f"冻结文件变化 {name}")
+    with TemporaryDirectory(dir=ROOT) as tmp:
+        scratch = Path(tmp)
+        build_labeling_materials(ROOT / "data/processed/commits_classified.csv", scratch)
+        generated = {name: read(scratch / f"{name}_key.csv")[1] for name in SET_ORDER}
+        metrics = evaluate_files(labels / "manual_labels.csv", scratch / "test3_key.csv", scratch / "metrics.csv")
+        stored = read(ROOT / "reports/tables/validation_test3_metrics.csv")[1][0]
+        check(all(str(v) == stored[k] for k, v in metrics.items()), "test3 指标不匹配")
     _, processed = fields, rows
     processed_by_hash = {r["hash"]: r for r in processed}
     all_hashes: list[str] = []
@@ -104,7 +117,10 @@ def main() -> int:
     keys_by_set: dict[str, list[dict[str, str]]] = {}
     for name in SET_ORDER:
         blind_fields, blind = read(labels / f"{name}_blind.csv")
-        key_fields, key = read(labels / f"{name}_key.csv")
+        key = generated[name]
+        local = labels / f"{name}_key.csv"
+        if local.exists():
+            check(read(local)[1] == key, f"{name} 本地 key 与复抽结果不符")
         check(blind_fields == BLIND_COLUMNS, f"{name}_blind.csv 列头泄露/错误")
         keys_by_set[name] = key
         check(len(blind) == len(key), f"{name} 盲标与 key 行数不等")
@@ -147,6 +163,16 @@ def main() -> int:
     mfields, mrows = read(labels / "manual_labels.csv")
     check(mfields == MANUAL_COLUMNS and len(mrows) == 525, "最终共识模板不完整")
     check({r["sample_id"] for r in mrows} == all_ids, "最终共识模板 sample_id 不匹配")
+    final = {r["sample_id"]: r["manual_label"] for r in mrows}
+    reference = read(ROOT / "data/processed/d_test3_reference.csv")[1]
+    expected = {}
+    for row in generated["test3"]:
+        sid = row["sample_id"]
+        expected[sid] = {k: row[k] for k in ("sample_id", "project", "hash", "stratum", "rule_label")}
+        expected[sid]["reference_label"] = final[sid]
+    check(len(reference) == 300 and {r["sample_id"]: r for r in reference} == expected,
+          "D 的 test3 参考表与冻结标签不一致")
+    print("OK D reference: 300 rows, six fields and metrics verified")
     filled = sum(r["manual_label"] != "" for r in mrows)
     source = labels / "independent_clean"
     manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8-sig"))
