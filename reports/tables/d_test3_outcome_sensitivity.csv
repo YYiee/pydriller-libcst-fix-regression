@@ -1,0 +1,4 @@
+analysis_id,description,n,regression_tests,rate,ci_low,ci_high
+test3_predicted_positive_all,test3 中规则判为修复的全部候选,30,19,0.6333333333,0.4551356365,0.7812607919
+test3_reference_positive_tp,test3 中参考标签也为修复（TP）,19,15,0.7894736842,0.5666572156,0.9149232337
+test3_reference_negative_fp,test3 中参考标签为非修复（FP）,11,4,0.3636363636,0.151664711,0.6461988255
