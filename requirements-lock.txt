@@ -1,0 +1,21 @@
+# E 的冻结验证环境（成员 E 在 2026-12-25 实际安装并跑通 79 项测试的版本）
+# 平台：Windows 11，Python 3.11.4，Git 2.55.0.windows.2
+# 安装：
+#   python -m pip install --target .deps -r requirements-lock.txt
+#   或 python -m venv .venv && .venv/Scripts/python -m pip install -r requirements-lock.txt
+#
+# 说明：D 的 analysis_manifest.json 记录的是 D 验证环境（Python 3.9.1、pandas 2.3.3、
+# matplotlib 3.9.4 等）。E 用本文件版本复跑：15 张统计表、summary 与冻结产物逐字节一致，
+# 6 张图解码后的 RGBA 像素一致，但 PNG 压缩字节因 Pillow/zlib 不同而不同。详见
+# docs/reproducibility.md。若必须逐字节复现 D 的图，请把 Pillow 版本也一并纳入锁定。
+
+pydriller==2.12
+pandas==3.1.2
+numpy==2.4.6
+scipy==1.17.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+Pillow==13.0.0
+libcst==1.5.1
+olefile==0.47
+pytest==9.2.0
