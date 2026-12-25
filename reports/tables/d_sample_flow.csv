@@ -1,0 +1,12 @@
+stage,n,note
+all_non_merge_commits,20114,A: 全部非合并提交
+predicted_fix_candidates,1963,B: is_fix=1
+test_analysis_rows,1963,C: fix_test_analysis.csv 行数
+analysis_complete,1963,C: analysis_complete=1
+analysis_incomplete_excluded,0,C: analysis_complete=0，不入主分母
+primary_denominator,1963,D: 可分析的修复候选
+test_changes,1114,C: has_test_changes=1
+regression_tests,818,C: has_regression_test=1
+parse_fallback_commits,95,C: parse_fallback_files 非空
+zero_source_churn,476,派生: 非测试 Python 源码增删行数为 0
+zero_file_change_rows,1,A: file_changes.csv 中无该提交的文件行

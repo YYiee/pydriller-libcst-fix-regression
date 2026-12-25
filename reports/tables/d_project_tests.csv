@@ -1,0 +1,3 @@
+analysis_population,test,n,statistic,df,p_value,effect_size,effect_size_name
+all_fix_candidates,pearson_chi_square,1963,101.5912598,2,8.704387866e-23,0.2274929923,cramers_v
+test_changing_subset,pearson_chi_square,1114,2.361806425,2,0.3070013259,0.04604469011,cramers_v

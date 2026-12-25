@@ -1,0 +1,8 @@
+analysis_id,kind,description,n,events,rate,ci_low,ci_high,difference_from_primary_pp
+primary_all_candidates,primary,主口径：全部可分析修复候选,1963,818,0.4167091187,0.3950829297,0.4386606603,
+high_confidence_only,sensitivity,仅 fix_confidence=high,286,169,0.5909090909,0.5330885683,0.646319858,17.41999722
+exclude_parse_fallback,sensitivity,排除含 LibCST 解析回退文件的提交,1868,768,0.4111349036,0.3890263463,0.4336082051,-0.5574215056
+exclude_2026_partial_year,sensitivity,只保留完整年份（year <= 2025）,1864,749,0.4018240343,0.3797913917,0.4242605002,-1.488508436
+exclude_zero_source_churn,sensitivity,排除无非测试 Python 源码改动的提交,1487,741,0.4983187626,0.4729426097,0.5237035796,8.160964391
+has_test_changes_broad,alternative_outcome,粗口径结果：有测试文件改动,1963,1114,0.5674987264,0.545471769,0.5892620189,15.07896077
+regression_given_test_changes,alternative_denominator,分母限为有测试文件改动的候选,1114,818,0.7342908438,0.7075794187,0.7593919894,31.75817251
