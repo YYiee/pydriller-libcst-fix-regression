@@ -1,0 +1,186 @@
+{
+  "analysis_version": "d-stats-1.0.0",
+  "generated_by": "python -m fixreg.stats",
+  "inputs": [
+    {
+      "path": "data/raw/commits.csv",
+      "role": "A commits",
+      "rows": 20114,
+      "sha256": "4c80562837afe8fd5f10541c560436f67c44abfa0d8851004bd916958c16a6bf"
+    },
+    {
+      "path": "data/raw/file_changes.csv",
+      "role": "A file changes",
+      "rows": 57374,
+      "sha256": "fcb8b1cd356e20ecbe50765df903db110dc7804f330fabb2b03afbf27cd8927d"
+    },
+    {
+      "path": "data/processed/commits_classified.csv",
+      "role": "B classified",
+      "rows": 20114,
+      "sha256": "d6fc461761635d858626ed4c3a0c9a19b6e71a985c26c84758779e00c3d014d7"
+    },
+    {
+      "path": "data/processed/fix_test_analysis.csv",
+      "role": "C test analysis",
+      "rows": 1963,
+      "sha256": "8bb6d0de3c3c667ce586290939c4fc763737d3f8e8642c44ee5252b682b4918d"
+    },
+    {
+      "path": "data/processed/d_test3_reference.csv",
+      "role": "B test3 reference (D minimal derivative)",
+      "sha256": "7045e39442ad40d8b4ca5837d541b5d0e7734ab33345c7dd3e8eb4f879666831"
+    },
+    {
+      "path": "reports/tables/validation_test3_metrics.csv",
+      "role": "B published test3 metrics",
+      "sha256": "d0603303c801b873fc87e9d67d04af19b03192442b25314502986c6257583b2f"
+    }
+  ],
+  "libraries": {
+    "matplotlib": "3.9.4",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "python": "3.9.1",
+    "scipy": "1.13.1",
+    "statsmodels": "0.14.6"
+  },
+  "outputs": [
+    {
+      "kind": "figure",
+      "path": "figures/d01_overall_rates.png",
+      "sha256": "75da959ab1307219ab37e1f049a808feba55be2dc446b461d593ad8c73b6da9a"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/d02_annual_trends.png",
+      "sha256": "169910b5ab3ff7f26cafc556992cced94652d52da9d326f9dc7343f4c07a4460"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/d03_project_differences.png",
+      "sha256": "b1e5bd32aa745becbc8edfcd0cb74d2d9888856fd8528a08dcc5098caae42cf7"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/d04_size_gradient.png",
+      "sha256": "45280b77ae3a163bd181ac09ad59e56ef7f7438c6a05f82482f5585f4b4736e2"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/d05_assertion_types.png",
+      "sha256": "62fee774321d85c2ac0901b809bd781a6817956f63a23daeb24b22c8d3273ad9"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/d06_sensitivity.png",
+      "sha256": "210413952e7fa6031c64b70d2a06d6de8c0e0c1aceac04161462cdf1bbfcbaab"
+    },
+    {
+      "kind": "summary",
+      "path": "summary.md",
+      "sha256": "2c2c8fd4ec14506d24b5e4b6619c343693bc64f828bab7296910b41771545a0f"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_annual_stats.csv",
+      "rows": 80,
+      "sha256": "e1f0cc7bbacde063b2ac6ac04b53caf60311202d1f7ebe58a756b0650887ed20"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_assertion_types.csv",
+      "rows": 28,
+      "sha256": "7193feef66e5c29144d491b48b53a5bfa32297a0a50a071cc5107749f446a8db"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_logistic_models.csv",
+      "rows": 40,
+      "sha256": "3837105a85700356cf9a75862fa85a6708e17bbb9fdea43a4b21489aeeed88da"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_outcome_components.csv",
+      "rows": 5,
+      "sha256": "1064c172b43d770b7ff5f32630ac2a98abf4e16c108691d707ada9eb5dc7540a"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_overall_summary.csv",
+      "rows": 5,
+      "sha256": "b3a7e320d5830891063588e0657c3b9fa8cdd8827eb015cbb650ce8bc2b87ee2"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_project_pairwise.csv",
+      "rows": 3,
+      "sha256": "9db15ea95d03b6df5cce8b41c6e3b89bb812739ee119f48bc0b449057a49a282"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_project_summary.csv",
+      "rows": 4,
+      "sha256": "893a4f22152cbc335e0807291a4aa3581183cdf80e5f00e45c3cde372caa6143"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_project_tests.csv",
+      "rows": 2,
+      "sha256": "22b4e9dc943f41f1ada814ae48b4141a871665cc384d8cedcc451b39b93dd143"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_sample_flow.csv",
+      "rows": 11,
+      "sha256": "a5cce9be30f54665eb5782b617ef95de3096ca0b288679d9d5f405b27f280d25"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_sensitivity.csv",
+      "rows": 7,
+      "sha256": "d83e27b3d577138a097524d6e3dc4905aed4e420a10c96edb70dde69842f72d7"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_size_groups.csv",
+      "rows": 4,
+      "sha256": "ae08c057f53d0426cd374905e0d6ead84b9531ae559dd7fbb4fa167b2bc00303"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_size_quartiles.csv",
+      "rows": 5,
+      "sha256": "040a1ff63292830e707f9306538a66014892acb8d6d405d1b036916598d10256"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_test3_confusion.csv",
+      "rows": 1,
+      "sha256": "380288762abce6cee86887b506402424b208d003e08b9ed02a6425082e9a6112"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_test3_outcome_sensitivity.csv",
+      "rows": 3,
+      "sha256": "275610dfa4ca1ae6478568d7cf0f87214c09cc4be6a09be7332fbd4702fe5d97"
+    },
+    {
+      "kind": "table",
+      "path": "tables/d_test3_outcome_test.csv",
+      "rows": 1,
+      "sha256": "88937854c650dee73bad339a0fbd97a87770c62c1387adf9f6612dc54947e108"
+    }
+  ],
+  "parameters": {
+    "alpha": 0.05,
+    "ci_method": "wilson",
+    "complete_year_end": 2025,
+    "last_year_complete": false,
+    "last_year_in_snapshot": 2026,
+    "primary_denominator": "B is_fix=1 and C analysis_complete=1",
+    "snapshot_max_author_date_utc": "2026-12-17",
+    "source_churn": "sum(lines_added + lines_deleted) over file_changes with is_python=1 and is_test=0",
+    "year_center": 2016
+  }
+}
