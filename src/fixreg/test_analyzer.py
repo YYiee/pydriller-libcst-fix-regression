@@ -105,6 +105,9 @@ OUTPUT_COLUMNS = [
 class TestFunction:
     """一个测试函数定义及其在文件中的起始行。"""
 
+    # pytest 会把名字以 Test 开头的类误当测试类；这里明确排除。
+    __test__ = False
+
     name: str
     line: int
 
@@ -152,6 +155,9 @@ class FileReadError:
 @dataclass(frozen=True)
 class TestFileModification:
     """一个测试文件改动及其前后分析结果。"""
+
+    # pytest 会把名字以 Test 开头的类误当测试类；这里明确排除。
+    __test__ = False
 
     path: str
     change_type: str
