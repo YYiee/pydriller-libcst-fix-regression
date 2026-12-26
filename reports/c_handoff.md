@@ -43,6 +43,8 @@ python -m fixreg.test_analyzer
 
 默认输出候选集；需要与 `commits_classified.csv` 同行的全量表时加 `--scope all`（会重新解析大量历史测试文件，耗时显著）。C 不会把未分析提交填 0 来凑行数。
 
+冻结版 `data/processed/fix_test_analysis.csv` 由 **Python 3.12.4 + libcst 1.5.1** 生成（SHA-256 `8bb6d0de3c3c667ce586290939c4fc763737d3f8e8642c44ee5252b682b4918d`）。**逐字节复现 C 需 Python 3.12**；Python 3.11 可复现全部计数与标志，但约 5 行 `added_assertion_details` 的 f-string `code` 文本不同。`TestFileModification`（及 `TestFunction`）已标记 `__test__ = False`，pytest 不再把它们误当测试类收集。
+
 ## 交给 A / D 的说明
 
 - D 以 `(project, hash)` 连接 B 的分类表与本表，统计时在 `is_fix=1` 上计算 `has_regression_test`。
