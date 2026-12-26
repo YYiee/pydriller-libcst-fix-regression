@@ -1,7 +1,7 @@
 # C 部分运行说明（LibCST 测试/断言识别）
 
 > 适用：macOS / Linux / Windows。C 模块需要 `libcst`；分类、标注与采集代码的依赖不受影响。
-> 建议 Python 3.11；本文在 Python 3.12 + libcst 1.5.1 上验证。
+> C 模块可在 Python 3.11/3.12 运行；但本仓库冻结的 `data/processed/fix_test_analysis.csv` 由 **Python 3.12.4 + libcst 1.5.1** 生成，**逐字节复现 C 需 Python 3.12**。Python 3.11 可复现全部计数与标志，但约 5 行 `added_assertion_details` 的 f-string 规范化文本不同（原因见 §6）。
 
 ## 1. 输入与输出
 
@@ -76,6 +76,7 @@ analyzer=c-libcst-1.0.0 scope=fix rows=1963 with_test_changes=1114 has_regressio
 ```bash
 python tools/verify_c_delivery.py
 python -m unittest discover -s tests -p "test_*.py"
+python -m pytest tests/test_test_analyzer.py -q
 ```
 
 `verify_c_delivery.py` 不依赖 LibCST 和三个仓库，检查：
@@ -88,6 +89,8 @@ python -m unittest discover -s tests -p "test_*.py"
 
 单元测试覆盖：测试路径规则、七类断言、import 别名、同步/异步/嵌套测试函数、多重集差分、修改期望值、纯格式调整、Python 2 正则回退、聚合与错误处理、mini 仓库端到端分析。
 
+用 pytest 运行 C 测试时，不应再出现 `PytestCollectionWarning: cannot collect test class 'TestFileModification'`；`TestFileModification`（以及同名前缀的 `TestFunction`）已标记 `__test__ = False`，避免被 pytest 误当测试类收集。
+
 ## 5. 解析失败与不完整条目
 
 - LibCST 解析失败（常见于历史 Python 2 语法）：`parse_fallback_files` 记录文件，逐行正则继续分析；该文件仍参与差分，`analysis_complete` 仍可能为 1。
@@ -97,6 +100,7 @@ python -m unittest discover -s tests -p "test_*.py"
 ## 6. 复现与验证范围
 
 - 输入 `data/raw/` 保持只读，不在本模块中修改。
-- 同一输入、同一 libcst 版本、同一代码版本应产生相同顺序的 CSV；建议固定 libcst 版本以便完全复现。
+- 本仓库冻结版 `data/processed/fix_test_analysis.csv` 由 **Python 3.12.4 + libcst 1.5.1** 生成（998,743 字节，SHA-256 `8bb6d0de3c3c667ce586290939c4fc763737d3f8e8642c44ee5252b682b4918d`，CRLF 换行）。**逐字节复现 C 需 Python 3.12**：Python 3.11 把 f-string 当作单个 STRING token，3.12 起按 PEP 701 拆成多个 token，导致 `added_assertion_details` 中约 5 行 f-string 的 `code` 文本不同；行数及 1,114/818/95/0 等计数与标志不变。
+- 同一输入、同一 Python 3.12、同一 libcst 1.5.1、同一代码版本应产生相同顺序的 CSV；建议固定 Python 与 libcst 版本以便完全复现。
 - 本模块不判断缺陷修复、不修改 B 的标签，也不生成统计图表。
 - 识别限制见 `docs/handoff_C_to_D.md` 与 `thesis/sections/04_工具设计与实现_C稿.md`。

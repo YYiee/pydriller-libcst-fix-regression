@@ -39,7 +39,7 @@ C 只提供测试代码的合成特征，不判断哪些提交属于缺陷修复
 
 ## 3. 本轮运行结果
 
-2026-12-24 用 `c-libcst-1.0.0` 在冻结快照上运行，范围为 B 的 1,963 条修复候选，仓库检出到 `projects_meta.csv` 的冻结 HEAD。
+2026-12-24 用 `c-libcst-1.0.0` 在冻结快照上运行，范围为 B 的 1,963 条修复候选，仓库检出到 `projects_meta.csv` 的冻结 HEAD。运行环境为 **Python 3.12.4 + libcst 1.5.1**；冻结版 `fix_test_analysis.csv` 由 Python 3.12 生成，逐字节复现 C 需 Python 3.12。Python 3.11 可复现全部计数与标志，但约 5 行 f-string 断言的规范化文本不同（见 `docs/run_guide_test_analysis.md` §6）。
 
 | 指标 | 数值 |
 |---|---:|
