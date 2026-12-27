@@ -269,5 +269,37 @@ class FrozenSnapshotEndToEndTests(unittest.TestCase):
                 self.assertTrue((ROOT / "reports" / "figures" / figure.name).is_file())
 
 
+class PixelComparisonRegressionTests(unittest.TestCase):
+    """回归：RGBA 两图 alpha 相同、RGB 不同时也必须判定为不同（E-BUG-08）。"""
+
+    def test_compare_pixels_detects_rgb_difference_with_same_alpha(self) -> None:
+        from PIL import Image
+
+        tools_dir = str(ROOT / "tools")
+        sys.path.insert(0, tools_dir)
+        try:
+            import verify_e_delivery
+        finally:
+            sys.path.remove(tools_dir)
+
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            same_a = base / "a.png"
+            same_b = base / "b.png"
+            rgb_changed = base / "changed.png"
+            Image.new("RGBA", (8, 8), (10, 20, 30, 255)).save(same_a)
+            Image.new("RGBA", (8, 8), (10, 20, 30, 255)).save(same_b)
+            changed = Image.new("RGBA", (8, 8), (10, 20, 30, 255))
+            changed.putpixel((0, 0), (11, 20, 30, 255))
+            changed.save(rgb_changed)
+
+            # 相同图通过；alpha 同为 255、仅一个 RGB 像素变化时必须失败。
+            verify_e_delivery.compare_pixels(same_a, same_b)
+            with contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as raised:
+                    verify_e_delivery.compare_pixels(same_a, rgb_changed)
+            self.assertEqual(1, raised.exception.code)
+
+
 if __name__ == "__main__":
     unittest.main()

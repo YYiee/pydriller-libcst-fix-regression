@@ -111,7 +111,7 @@ python -m fixreg.stats `
 
 为保证跨平台 SHA-256 一致，`.gitattributes` 对 manifest 涉及的 D 生成表、`summary.md`、`d_test3_reference.csv`、`validation_test3_metrics.csv` 和 `commits_classified.csv` 锁定 LF（这些文件在仓库中的 blob 是 LF；Windows 的 `core.autocrlf=true` 会把未锁定的工作区副本转成 CRLF）。`data/processed/fix_test_analysis.csv` 的仓库 blob 本身是 CRLF，保持 C 的原始字节，不加 `eol=lf`。若自行改变这些文件的行尾，需重新生成 manifest，否则哈希校验会失败。
 
-**PNG 的跨环境口径（回应 E §4.4）**：PNG 的 `IDAT` 压缩字节会随 Pillow/zlib 版本变化，所以 `outputs[].sha256` 对图是“该文件的原始字节指纹”，不是跨环境不变量；跨环境复现图内容用 `pixel_sha256`（Pillow 解码为 RGBA8 后对字节做 SHA-256）并同时检查宽高。`verify_d_delivery.py` 已改为该像素级比较，所以 E 的环境（Pillow 13）在本机（Pillow 11.3.0）的冻结图上应当通过；如需逐字节匹配 PNG，仍需同时锁定 Pillow/zlib 与字体。
+**PNG 的跨环境口径（回应 E §4.4；E 2026-12-27 最终复核修订）**：PNG 的 `IDAT` 压缩字节会随 Pillow/zlib 版本变化，所以 `outputs[].sha256` 对图是“该文件的原始字节指纹”，不是跨环境不变量；跨环境复现图内容用 `pixel_sha256`（Pillow 解码为 RGBA8 后对字节做 SHA-256）并同时检查宽高。`verify_d_delivery.py` 已改为该像素级比较。**注意：图的内容像素不只取决于 Pillow，也取决于 matplotlib 版本**——E 开发期用 matplotlib 3.11.2 + Pillow 13.0.0 重画时 6 张图与冻结图像素不同；改用 `requirements-lock.txt` 的 matplotlib 3.9.4 + Pillow 11.3.0 后，D/E 的校验均通过（`D DELIVERY OK` / `E DELIVERY OK`）。如需逐字节匹配 PNG，仍需同时锁定 Pillow/zlib 与字体。
 
 ## 7. 已知输出约定
 

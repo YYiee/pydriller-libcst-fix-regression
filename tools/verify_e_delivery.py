@@ -6,8 +6,9 @@
 
 成功时最后一行打印 ``E DELIVERY OK``。它不重写仓库里的任何冻结产物：
 D 的重跑写入临时目录；所有比对均为只读。与 ``verify_d_delivery.py`` 的区别是：
-图用 Pillow 解码后的 RGBA 像素比较（PNG 压缩字节依赖 Pillow/zlib，跨环境不稳定），
-并额外核验 E 的 classify 输出与冻结 B 表逐字节一致、全量 pytest 套件通过。
+图用 Pillow 解码后的 RGBA 像素字节的 SHA-256 比较（PNG 压缩字节依赖 Pillow/zlib，
+跨环境不稳定）；图的渲染像素还依赖 matplotlib 版本，请用 requirements-lock.txt
+的固定版本环境运行。另额外核验 E 的 classify 输出与冻结 B 表逐字节一致、全量 pytest 套件通过。
 """
 from __future__ import annotations
 
@@ -72,16 +73,28 @@ def check_committed_manifest() -> int:
 
 
 def compare_pixels(a_path: Path, b_path: Path) -> None:
-    from PIL import Image, ImageChops
+    """比较解码后的尺寸与 RGBA8 像素字节（不看 PNG 压缩字节）。
+
+    注意：不能用 ``ImageChops.difference(a, b).getbbox()`` 判断 RGBA 图是否有差异——
+    Pillow 的 ``getbbox()`` 默认只看 alpha 通道（``alpha_only=True``）；两图 alpha 都为 255
+    时即使 RGB 不同也会返回 None。这里对 RGBA 原始字节做 SHA-256，alpha 也在比较范围内。
+    """
+
+    from PIL import Image
 
     with Image.open(a_path) as a_img, Image.open(b_path) as b_img:
         a = a_img.convert("RGBA")
         b = b_img.convert("RGBA")
     if a.size != b.size:
         fail(f"图像尺寸不同：{a_path.name} 已提交 {a.size} vs 重跑 {b.size}")
-    diff = ImageChops.difference(a, b)
-    if diff.getbbox() is not None:
-        fail(f"图像像素不同：{a_path.name}（bbox={diff.getbbox()}）")
+    a_hash = hashlib.sha256(a.tobytes()).hexdigest()
+    b_hash = hashlib.sha256(b.tobytes()).hexdigest()
+    if a_hash != b_hash:
+        fail(
+            f"图像 RGBA 像素不同：{a_path.name}（已提交 {a_hash[:16]}… vs 重跑 {b_hash[:16]}…）。"
+            "图的渲染像素依赖 matplotlib 版本；请用 requirements-lock.txt 的固定版本环境重跑，"
+            "或运行 python tools/verify_d_delivery.py 查看 D 的像素/版本诊断。"
+        )
 
 
 def main() -> int:
@@ -202,7 +215,7 @@ def main() -> int:
             compare_pixels(committed, figure)
         print("      figures=6 pixel-identical（PNG 压缩字节可随 Pillow/zlib 版本不同）")
 
-    print("[6/6] 运行全量 pytest 测试（B/C/D 原有 65 项 + E 新增 14 项）")
+    print("[6/6] 运行全量 pytest 测试（B/C/D 原有 65 项 + E 新增 15 项）")
     env = os.environ.copy()
     paths = [str(ROOT / "src"), str(ROOT / ".deps")]
     if env.get("PYTHONPATH"):

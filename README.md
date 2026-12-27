@@ -26,22 +26,29 @@ D 统计分析与图表 → E 工具集成、测试与复现** 的完整产物�
 
 ## 2. 环境与安装
 
-推荐 **Python 3.11**（本项目在 Windows 11 + Python 3.11.4 上完成 E 的集成验证）；需要 Git、约 1 GB 磁盘。
+推荐 **Python 3.11**（本项目在 Windows 11 + Python 3.11.4 上完成 E 的最终验证）；需要 Git、约 1 GB 磁盘。
+
+**做最终复现 / 运行交付校验时，请用 `requirements-lock.txt` 的锁定环境**（与 D 在 `analysis_manifest.json`
+里记录的库版本对齐：matplotlib 3.9.4、pandas 2.3.3、numpy 2.0.2、scipy 1.13.1、statsmodels 0.14.6、
+Pillow 11.3.0 等）：
 
 ```powershell
-# 方式一（与 A/C 的说明一致）：把依赖装到本地 .deps/，run.py 会自动加入 sys.path
-python -m pip install --target .deps -r requirements.txt
+# 方式一：把锁定依赖装到本地 .deps/，run.py 会自动加入 sys.path
+python -m pip install --target .deps -r requirements-lock.txt
 
-# 方式二（干净环境推荐）：虚拟环境
+# 方式二：虚拟环境
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-lock.txt
 ```
 
-- 直接运行依赖：`pydriller`、`pandas`、`numpy`、`scipy`、`statsmodels`、`matplotlib`、`libcst==1.5.1`、`pytest`；
+- `requirements.txt` 保留团队运行依赖的范围；`requirements-lock.txt` 是 E 在合并后的 main 上实际验证通过的精确版本；
+- 若只按 `requirements.txt` 装到最新版本，CLI、测试、15 张表与 summary 仍可复跑，但 matplotlib 3.11 等新版
+  会改变图的渲染像素，`verify_d_delivery.py` / `verify_e_delivery.py` 的像素校验会**如实失败**；
+- 直接运行依赖：`pydriller`、`pandas`、`numpy`、`scipy`、`statsmodels`、`matplotlib`、`Pillow`、`libcst==1.5.1`、`pytest`；
 - `olefile` 仅 `tools/extract_doc.py` 使用；
-- 本机冻结环境实测版本见 `requirements-lock.txt`（E 的 Python 3.11.4 环境）；
-- 图形使用 Microsoft YaHei / SimHei / Noto Sans CJK / DejaVu Sans 字体回退，Linux 干净环境请安装任一 CJK 字体。
+- 图形使用 Microsoft YaHei / SimHei / Noto Sans CJK / DejaVu Sans 字体回退，Linux 干净环境请安装任一 CJK 字体；
+- 逐字节复现 C 的 `fix_test_analysis.csv` 需 **Python 3.12.4**（见 §6 与 `docs/run_guide_test_analysis.md`）。
 
 ## 3. 快速开始
 
@@ -65,7 +72,8 @@ python run.py test-analysis
 python run.py pipeline --stages classify,test-analysis,analyze
 
 # 4) 全部测试
-python -m pytest tests -q        # 79 passed
+$env:PYTHONPATH = "$PWD\src;$PWD\.deps"   # 仅依赖装在 .deps/ 时需要
+python -m pytest tests -q        # 80 passed
 # 或 python -m unittest discover -s tests -p "test_*.py"
 ```
 
@@ -136,9 +144,9 @@ python run.py pipeline
 │   ├── test_analyzer.py                            # C：LibCST 测试/断言识别
 │   ├── stats.py / plots.py                         # D：统计、模型、图
 │   └── cli.py                                      # E：子命令、日志、异常、doctor
-├── tests/                         # E 的 CLI/端到端测试 + B/C/D 原有单元测试（共 79 项）
-│   ├── test_cli.py                # E：CLI、路径、LF 输出、doctor、错误退出码
-│   ├── test_integration.py        # E：mini git 仓库 A→B→C；冻结快照 D/figures
+├── tests/                         # E 的 CLI/端到端测试 + B/C/D 原有单元测试（共 80 项）
+│   ├── test_cli.py                # E：CLI、路径、LF 输出、doctor、错误退出码（11 项）
+│   ├── test_integration.py        # E：mini git 仓库 A→B→C；冻结快照 D/figures；像素比较回归（4 项）
 │   ├── test_commit_classifier.py / test_labeling.py     # B（24 项）
 │   ├── test_test_analyzer.py                            # C（24 项）
 │   └── test_stats.py / test_plots.py                    # D（17 项）
@@ -184,54 +192,63 @@ D 的统计口径与模型：`docs/analysis_plan.md`、`docs/run_guide_analysis.
 ## 6. 测试与验证
 
 ```powershell
-python -m pytest tests -q                      # 79 passed（E 验证：2026-12-25，16.44s）
+$env:PYTHONPATH = "$PWD\src;$PWD\.deps"   # 仅依赖装在 .deps/ 时需要
+python -m pytest tests -q                      # 80 passed, 0 warnings, 26 subtests passed（2026-12-27）
 python -m unittest discover -s tests -p "test_*.py"
-python tools/verify_e_delivery.py              # E 的综合交付校验（见 docs/test_plan.md）
+python tools/verify_e_delivery.py              # E 的综合交付校验：E DELIVERY OK
+python tools/verify_b_delivery.py              # B：ALL B DELIVERY CHECKS OK
 python tools/verify_c_delivery.py              # C：OK C delivery: rows=1963 ...
 python tools/verify_d_delivery.py              # D：表/summary 字节 + 6 图 RGBA 像素校验
 ```
+
+> 若当前环境不是 `requirements-lock.txt` 的版本（例如 matplotlib 3.11.2），`verify_d_delivery.py` 与
+> `verify_e_delivery.py` 会如实报告 6 张图的 RGBA 像素不同；这不是脚本错误，而是新版 matplotlib 的渲染差异。
+> 请新建一个按 `requirements-lock.txt` 安装的环境再跑。**E 已在锁定环境下验证：`verify_b`、`verify_c`、
+> `verify_d`、`verify_e` 全部通过，`pytest` 80 passed、0 warnings、26 subtests passed。**
 
 E 的测试覆盖：
 
 - `tests/test_cli.py`（11 项）：命令/帮助、项目与阶段解析、路径以 root 为基准、缺失输入返回 3 且不写输出、
   非法 `--projects` 返回 2、classify 的真实分类与 LF 输出、`doctor --json`、无命令返回用法错误；
-- `tests/test_integration.py`（3 项）：临时 git 仓库的 **采集 → 分类 → LibCST 测试识别** 全链路
+- `tests/test_integration.py`（4 项）：临时 git 仓库的 **采集 → 分类 → LibCST 测试识别** 全链路
   （修复提交应得到 `has_regression_test=1`、`added_assertions=1`、`analysis_complete=1`），
-  空候选时只写表头，冻结快照上 `analyze` 的 15 张表/摘要与 `figures` 的 6 张图；
+  空候选时只写表头，冻结快照上 `analyze` 的 15 张表/摘要与 `figures` 的 6 张图，以及
+  `compare_pixels` 的回归测试（RGBA 的 alpha 相同、仅 RGB 变化也必须判为不同）；
 - 原有 B/C/D 单元测试 65 项全部保留并通过（B 24 + C 24 + D 17；其中 B 的 9 项标注测试用 stdlib）。
 
 **E 的完整重跑验证**：E 克隆了三个上游仓库的完整历史（pytest 51.8 MB、requests 17.7 MB、attrs 8.6 MB），
 检出 `data/raw/projects_meta.csv` 的冻结 HEAD 后，在隔离副本执行 `python run.py pipeline`：
 EXIT=0，总耗时 640.6 秒（collect 41.59 s、classify 5.81 s、test-analysis 588.29 s、analyze 4.26 s）。
 结果：8 个 A 原始 CSV 与 B 的分类表逐字节一致；`projects_meta.csv` 仅 `snapshot_utc` 不同；
-C 的 1,963 行与 1,114/818/95/0 全部计数/标志一致；D 的 15 张表与 summary 逐字节一致，6 张图像素一致。
-细节见 `docs/reproducibility.md` §7。
+C 的 1,963 行与 1,114/818/95/0 全部计数/标志一致（5 行 f-string 证据文本由 Python 3.12 生成）；
+D 的 15 张表与 summary 逐字节一致。6 张图在开发期的新版 matplotlib 环境里像素不同；改用
+`requirements-lock.txt` 的固定版本后，`verify_d_delivery.py` 与 `verify_e_delivery.py` 已确认 6 图的
+RGBA 像素逐点一致。细节与教训见 `docs/reproducibility.md` §5、§7。
 
-**已知环境差异（E 已复现定位；D 的 PNG 项已修复）**：
+**已闭环的问题（2026-12-27，PR #5/#6/#7 合并后）**：
 
-1. `tools/verify_b_delivery.py` 需要 `data/labels/pilot_blind.csv` 等人工标注工作区文件，但当前 main
-   分支没有 `data/labels/`（D 的交接单 §5.2 已提示）。需 B 提供冻结标注目录或在 A 统稿时补入；
-2. **D 的 PNG 哈希校验过严（E §4.4，已由 D 修复）**：原 `tools/verify_d_delivery.py` 把 PNG 的 SHA-256
-   当作文本类输出逐字节比较。E 在 Python 3.11.4 + D 所记录库版本（numpy 2.0.2 / pandas 2.3.3 /
-   scipy 1.13.1 / statsmodels 0.14.6 / matplotlib 3.9.4）下重跑：15 张表、summary 与 manifest 的输入
-   输出哈希一致，6 张图解码后的 RGBA 像素完全一致（尺寸同为 2400×1089 等），但 PNG 的压缩数据字节不同
-   （Pillow/zlib 编码器差异）。D 后续已将 `verify_d_delivery.py` 改为“成功解码 + 尺寸相同 + RGBA
-   像素逐点相同”；manifest 的 figure 输出新增 `width`/`height`/`pixel_sha256`，`libraries.pillow` 与
-   `figure_rendering`（DPI、字体族/文件 SHA-256）也已记录，`requirements.txt` 增加 `Pillow>=9.2`。
-   保留逐字节 PNG 哈希时仍需相同 Pillow/zlib 与字体环境；详见 `docs/run_guide_analysis.md` §6。
-3. **C 的冻结输出依赖 Python 3.12 的 f-string 分词**：E 用 Python 3.11.4 全量重跑 C 得到相同的行数、
-   测试/断言计数与 `has_regression_test`，但 `fix_test_analysis.csv` 有 5 行的
-   `added_assertion_details[].code` 不同（例：Python 3.12/3.13 把 `f"base.{i}"` 规范化为
-   `f" base. { i } "`，3.11 为 `f"base.{i}"`）。D 的 15 张表与 summary 不受影响；若需逐字节复现 C，
-   请用 Python 3.12（C 的 run guide 记录的验证环境），或由 C 做版本无关的 f-string 规范化。
-   详见 `docs/reproducibility.md` §2.3、§7.3 与 `docs/handoff_E_to_all.md` §4.3。
+1. **B 的标注目录**：`data/labels/` 已由 PR #5 合入，含 525 条样本的冻结标注、五份 rater 表与裁决记录；
+   `tools/verify_b_delivery.py` 输出 `ALL B DELIVERY CHECKS OK`。五名成员各自在 AI 辅助初判基础上
+   核对了本人份额（E 已向 B 确认）；`reports/b_handoff.md` 有冻结说明；
+2. **D 的 PNG 校验**：PR #6 已合入。`verify_d_delivery.py` 改为“成功解码 + 尺寸相同 + RGBA 像素逐点相同”，
+   manifest 记录 `width`/`height`/`pixel_sha256`、`libraries.pillow` 与 `figure_rendering`；在
+   `requirements-lock.txt` 环境下输出 `D DELIVERY OK`；
+3. **C 的 Python 版本差异**：PR #7 已合入。`docs/run_guide_test_analysis.md` 明确：冻结版
+   `fix_test_analysis.csv` 由 **Python 3.12.4 + libcst 1.5.1** 生成，逐字节复现需 Python 3.12；
+   Python 3.11 可复现全部计数与标志（1,114/818/95/0），仅 5 行 f-string 证据文本不同。C 同时给
+   `TestFunction` / `TestFileModification` 加了 `__test__ = False`，pytest 的 1 条收集警告已消失；
+4. **E 自己的像素比较 bug（E-BUG-08）**：E 原 `tools/verify_e_delivery.py` 用
+   `ImageChops.difference(a,b).getbbox()` 判断 RGBA 图差异；Pillow 的 `getbbox()` 默认只看 alpha
+   通道，alpha 相同而 RGB 不同时误判为“像素一致”。2026-12-27 已改为比较 **RGBA 原始字节的 SHA-256**
+   并新增回归测试；同时把 `requirements-lock.txt` 调整为 D 记录的库版本组合（含 Pillow 11.3.0、
+   pyparsing 3.1.4），最终验证 80 项测试通过（0 warnings）。
 
 ## 7. 文档导航
 
 | 你想…… | 看哪个 |
 |---|---|
 | 用统一命令行跑全流程 | `docs/run_guide_integration.md` |
-| 看 E 的测试策略与 79 项测试 | `docs/test_plan.md` |
+| 看 E 的测试策略与 80 项测试 | `docs/test_plan.md` |
 | 复现环境、哈希与已知差异 | `docs/reproducibility.md` |
 | 看 E 交给 A/B/C/D 的待办 | `docs/handoff_E_to_all.md` |
 | 复跑 A 采集 | `docs/run_guide_collection.md` |

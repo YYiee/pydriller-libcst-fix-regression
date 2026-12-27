@@ -28,17 +28,21 @@
 
 ```powershell
 # 在项目根目录
-python -m pip install --target .deps -r requirements.txt
+python -m pip install --target .deps -r requirements-lock.txt
 # 或干净环境：
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-lock.txt
 python run.py --version
 python run.py doctor
 ```
 
 若使用 `.venv`，下面所有 `python` 都指 `.venv\Scripts\python.exe`；若用 `--target .deps`，
 `run.py` 会自动把 `.deps/` 加入路径，直接运行即可。
+
+> 最终复现/交付校验请用 `requirements-lock.txt`（D 的库版本组合：matplotlib 3.9.4、Pillow 11.3.0、
+numpy 2.0.2、pandas 2.3.3、pyparsing 3.1.4 等）。`requirements.txt` 只约定运行依赖范围；用最新的
+matplotlib 等版本时 15 张表/summary 仍可复跑，但图的渲染像素可能与冻结版不同。
 
 ## 3. 子命令一览
 
@@ -204,26 +208,25 @@ python run.py doctor --json
 
 - 退出码：存在失败项时，依赖类失败返回 4，其余数据失败返回 3；只有警告仍返回 0；
 - `--json` 输出 `{"root","ok","failures","warnings","checks":[...]}`，便于 CI 使用；
-- 典型输出（尚未克隆 `repos/` 的冻结仓库；克隆并检出冻结 HEAD 后 `repos` 一行变为 `[OK]`，
-  `warnings=1`）：
+- 最终验证目录（B 的 `data/labels/` 已合入，E 本机已克隆并检出冻结 HEAD 的 `repos/`）的实际输出：
 
 ```text
 [OK] python: 3.11.4
 [OK] git: git version 2.55.0.windows.2
-[OK] dependencies: pandas=3.1.2, numpy=2.4.6, scipy=1.17.1, statsmodels=0.15.0, matplotlib=3.11.2, pydriller=2.12, libcst=1.5.1, pytest=9.2.0
+[OK] dependencies: pandas=2.3.3, numpy=2.0.2, scipy=1.13.1, statsmodels=0.14.6, matplotlib=3.9.4, pydriller=2.12, libcst=1.5.1, pytest=9.2.0
 [OK] input_files: 7 个主流程输入文件齐全
 [OK] A_consistency: commits=20114，file_changes=57374，键唯一
 [OK] B_coverage: classified=20114 与 commits 行数一致
 [OK] C_consistency: analysis=1963，incomplete=0，合成定义一致，键均来自 B
 [OK] B_C_scope: C 覆盖 B 的全部修复候选
-[WARN] repos: ...\repos 不存在；analyze 可用冻结数据运行，但不能重跑 C
-[WARN] labels: data/labels/ 不存在；无法从仓库内复核 B 的人工标注链
+[OK] repos: ...\repos 存在（collect/test-analysis 可重跑）
+[OK] labels: ...\data\labels 存在
 [OK] reports: ...\reports\summary.md 存在
-doctor: checks=11 failures=0 warnings=2
+doctor: checks=11 failures=0 warnings=0
 ```
 
-> `doctor` 的警告不是失败：只复跑 D 的冻结数据不需要 `repos/` 与 `data/labels/`。
-> 但要重跑完整 A→C 流水线需要 `repos/`；要复核 B 的人工标注链需要 B 提供 `data/labels/`。
+> 新克隆的目录如果还没有 `repos/`，`doctor` 会多一条 `[WARN] repos`（`warnings=1`，仍返回 0）；
+> 这只表示无法重跑 C 的仓库读取部分，不影响从冻结数据运行 `analyze`。`data/labels/` 自 PR #5 起已在 main 中。
 
 ## 4. 常见选项与参数
 
@@ -268,11 +271,17 @@ ERROR 未知阶段 unknown；可选值为 collect, classify, test-analysis, anal
 
 ```powershell
 python run.py doctor
-python run.py analyze
-python run.py figures
+$env:PYTHONPATH = "$PWD\src;$PWD\.deps"   # 仅 --target .deps 安装时需要
 python -m pytest tests -q
 python tools/verify_e_delivery.py
+python tools/verify_d_delivery.py
+python tools/verify_b_delivery.py
+python tools/verify_c_delivery.py
 ```
+
+> `verify_*` 都把重跑写入临时目录，不修改仓库冻结产物。若想手工观察生成结果，用
+> `python run.py analyze --out-dir <临时目录>`，不要直接覆盖 `reports/`（`analyze` 会用当前环境的
+> 库版本重写 manifest 与图，可能造成与冻结图的版本差异）。
 
 ### 6.2 从原始仓库重跑完整流程（需要先克隆并检出冻结 HEAD）
 
@@ -281,6 +290,7 @@ bash scripts/clone_repos.sh
 python tools/checkout_snapshot.py
 python run.py doctor            # repos/ 存在时不再有 repos 警告
 python run.py pipeline          # 采集 → 分类 → LibCST → 统计
+$env:PYTHONPATH = "$PWD\src;$PWD\.deps"
 python -m pytest tests -q
 python tools/verify_e_delivery.py
 ```
