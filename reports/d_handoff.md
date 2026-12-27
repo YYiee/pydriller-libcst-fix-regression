@@ -40,7 +40,9 @@ python tools/verify_d_delivery.py
 
 验证脚本会检查 manifest 的输入/输出 sha256；重新在临时目录生成 15 表+6 图+summary；15 表与 summary 按字节比较，6 张图按 Pillow 解码后的尺寸与 RGBA 像素比较；全部一致时输出 `D DELIVERY OK`。本轮最后一次验证输出：`input_files=6 output_files=22 tables=15 figures=6`、`D DELIVERY OK`。
 
-**2026-12-25 E §4.4 反馈修复**：E 在 Python 3.11.4 + Pillow 13.0.0 环境下确认 6 张图的尺寸与 RGBA 像素完全一致，但 PNG 的 IDAT 压缩字节不同（Pillow/zlib 编码器差异），原校验比较 PNG 原始 SHA-256 因而误报。现已改为像素级：manifest 的 figure 输出新增 `width`、`height`、`pixel_sha256`（RGBA8 字节哈希），`libraries.pillow` 记录 Pillow 11.3.0，`figure_rendering` 记录 DPI、字体族与字体文件哈希；`verify_d_delivery.py` 对图不再要求原始字节相等，改为要求成功解码、尺寸相同且 RGBA 像素逐点相同。已用“重新压缩使 6 张 PNG 的原始 SHA-256 全部改变、像素不变”的模拟验证仍输出 `D DELIVERY OK`；改动一个像素会被拒绝。
+**2026-12-25 E §4.4 反馈修复**：E 当时报告 6 张图尺寸与 RGBA 像素完全一致、只是 PNG 的 IDAT 压缩字节不同（Pillow/zlib 编码器差异），原校验比较 PNG 原始 SHA-256 因而误报。现已改为像素级：manifest 的 figure 输出新增 `width`、`height`、`pixel_sha256`（RGBA8 字节哈希），`libraries.pillow` 记录 Pillow 11.3.0，`figure_rendering` 记录 DPI、字体族与字体文件哈希；`verify_d_delivery.py` 对图不再要求原始字节相等，改为要求成功解码、尺寸相同且 RGBA 像素逐点相同。已用“重新压缩使 6 张 PNG 的原始 SHA-256 全部改变、像素不变”的模拟验证仍输出 `D DELIVERY OK`；改动一个像素会被拒绝。
+
+> **E 最终复核更正（2026-12-27）**：上段“E 当时报告像素完全一致”是 E 的 `getbbox()` 只检查 alpha 导致的误报（E-BUG-08）。E 开发期的 matplotlib 3.11.2 + Pillow 13.0.0 环境重画的 6 张图与冻结图**像素实际不同**；改用 matplotlib 3.9.4 + Pillow 11.3.0 的 `requirements-lock.txt` 环境后，D/E 的校验均通过（`D DELIVERY OK` / `E DELIVERY OK`）。D 的像素级校验逻辑本身正确；详见 `docs/reproducibility.md` §5 与 `docs/test_plan.md` E-BUG-08。
 
 ## 致统稿的特别提醒
 

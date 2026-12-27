@@ -1,21 +1,30 @@
-# E 的冻结验证环境（成员 E 在 2026-12-25 实际安装并跑通 79 项测试的版本）
+# E 的最终复现环境（2026-12-27 在 B/C/D 合并后的 main 上验证通过）
 # 平台：Windows 11，Python 3.11.4，Git 2.55.0.windows.2
-# 安装：
-#   python -m pip install --target .deps -r requirements-lock.txt
-#   或 python -m venv .venv && .venv/Scripts/python -m pip install -r requirements-lock.txt
 #
-# 说明：D 的 analysis_manifest.json 记录的是 D 验证环境（Python 3.9.1、pandas 2.3.3、
-# matplotlib 3.9.4 等）。E 用本文件版本复跑：15 张统计表、summary 与冻结产物逐字节一致，
-# 6 张图解码后的 RGBA 像素一致，但 PNG 压缩字节因 Pillow/zlib 不同而不同。详见
-# docs/reproducibility.md。若必须逐字节复现 D 的图，请把 Pillow 版本也一并纳入锁定。
+# 安装到本地 .deps/（run.py 会自动加入 sys.path）：
+#   python -m pip install --target .deps -r requirements-lock.txt
+# 或虚拟环境：
+#   python -m venv .venv && .venv\Scripts\python -m pip install -r requirements-lock.txt
+#
+# 这里锁定的是 D 在 reports/analysis_manifest.json 中记录的库版本组合
+# （pandas 2.3.3、numpy 2.0.2、scipy 1.13.1、statsmodels 0.14.6、matplotlib 3.9.4、
+# Pillow 11.3.0），并加上 A/B/C/E 的依赖。原因：图的内容像素会随 matplotlib
+# 版本变化——E 开发期曾用 matplotlib 3.11.2 等较新组合，15 张表与 summary 仍逐字节
+# 一致，但 6 张图重画的 RGBA 像素与冻结版不同，verify_d_delivery.py 会如实失败。
+# 使用本文件的固定版本后：15 表 + summary 逐字节一致，6 图 RGBA 像素逐点一致。
+# 另固定 pyparsing==3.1.4，避免 matplotlib 3.9.4 在 pyparsing 3.3 下的弃用告警。
+#
+# 另：逐字节复现 C 的 fix_test_analysis.csv 需 Python 3.12.4（标准库 tokenize 的
+# f-string 行为差异）；本文件的 Python 3.11.4 环境可复现全部计数、标志与统计结果。
 
 pydriller==2.12
-pandas==3.1.2
-numpy==2.4.6
-scipy==1.17.1
-statsmodels==0.15.0
-matplotlib==3.11.2
-Pillow==13.0.0
+pandas==2.3.3
+numpy==2.0.2
+scipy==1.13.1
+statsmodels==0.14.6
+matplotlib==3.9.4
+Pillow==11.3.0
+pyparsing==3.1.4
 libcst==1.5.1
 olefile==0.47
 pytest==9.2.0

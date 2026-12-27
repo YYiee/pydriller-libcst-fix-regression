@@ -61,14 +61,15 @@
 
 ## 4. 遗留但不由 D 单独解决的问题（与 E 的复核一致）
 
-- **D 后续处理（2026-12-25）**：本节记录的 PNG 校验问题已由 D 按建议 (a) 修复：
+- **D 后续处理（2026-12-25，2026-12-27 最终复核通过）**：本节记录的 PNG 校验问题已由 D 按建议 (a) 修复：
   `verify_d_delivery.py` 改为比较解码后的尺寸与 RGBA 像素；`analysis_manifest.json` 的图输出新增
   `width`/`height`/`pixel_sha256`，并记录 `libraries.pillow` 与 `figure_rendering`（DPI、字体族、
-  字体文件 SHA-256）。以下保留 E 审阅当时的原始定位记录。
-- `tools/verify_d_delivery.py` 的 PNG SHA-256 校验在 E 的环境下失败于 6 张图（像素一致，
-  PNG 压缩编码器差异）；表、summary、manifest 的哈希均通过。建议 D 将图校验改为像素级，
-  或在 manifest 记录 Pillow/字体版本（详见 E 的 `docs/handoff_E_to_all.md` §4.4 与
-  `docs/reproducibility.md` §5）。这不是第 5 章数字错误，不影响本章并入。
+  字体文件 SHA-256）。D 的 PR #6 已合入；在 `requirements-lock.txt` 环境（matplotlib 3.9.4、Pillow 11.3.0 等）
+  下 `python tools/verify_d_delivery.py` 输出 `D DELIVERY OK`，表/summary 字节一致，6 图 RGBA 像素逐点一致。
+- E 审阅当时曾记录“像素一致、PNG 压缩编码器差异”。2026-12-27 最终复核更正：E 开发期用的较新
+  matplotlib 3.11.2 环境重画后与冻结图 RGBA 像素**实际不同**（原 E 校验的 `getbbox()` 只看 alpha
+  导致误报，见 `docs/test_plan.md` E-BUG-08）；使用 D 记录的库版本组合后像素一致，D 的像素级校验
+  与 E 修复后的校验均通过。这不是第 5 章数字错误，不影响本章并入。
 - 第 5 章的统计数字来自 D 脚本，E 未改 D 的标签、定义或统计口径；若 D 后续因 B 的正式
   标注或 Pillow 锁定更新了表，须重新运行 `python run.py analyze` 并让 E/A 复核第 5 章的
   `required_claims` 与表/图编号。
