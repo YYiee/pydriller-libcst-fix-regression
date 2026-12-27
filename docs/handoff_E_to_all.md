@@ -13,6 +13,11 @@ A/B 与 D 的 15 表/summary 字节一致、6 张图像素一致。
 还有 3 项需其他负责人处理（B 的 `data/labels/` 不在 main、D 的 PNG 哈希校验过严、C 的冻结输出使用
 Python 3.12 的 f-string 分词）以及 A 的统稿旧稿清理。
 
+> **D 后续修复（2026-12-25）**：§4.4 的“D 的 PNG 哈希校验过严”已由 D 按方案 (a) 处理：
+> `verify_d_delivery.py` 按解码尺寸与 RGBA 像素比较图；manifest 的 figure 输出增加
+> `width`/`height`/`pixel_sha256`，并记录 `libraries.pillow` 与 `figure_rendering`（DPI、字体族、
+> 字体文件 SHA-256）。E 在本机或新版本环境复核后可确认关闭。
+
 ## 2. E 的交付物
 
 ### 2.1 代码与测试
@@ -133,14 +138,15 @@ E DELIVERY OK: classify byte-identical; tables=15 summary=byte-identical; figure
 
 ### 4.4 给 D（统计与图）
 
-- [ ] **PNG 哈希校验过严**：`python tools/verify_d_delivery.py` 在 E 的机器上仅因 6 张图的 SHA-256 不一致而失败；
+- [x] **PNG 哈希校验过严（D 已修）**：`python tools/verify_d_delivery.py` 在 E 的机器上仅因 6 张图的 SHA-256 不一致而失败；
       表/summary/已提交 manifest 的全部哈希均通过。E 用两套库版本重画，6 张图解码后的 RGBA 像素、尺寸、
       PNG 文本块均与冻结版本完全相同，仅 PNG `IDAT` 压缩字节不同（Pillow/zlib 编码器差异）。建议：
       (a) 将图的校验改为“成功解码 + 尺寸相同 + RGBA 像素逐点相同”；或 (b) 在 manifest 增加 Pillow/字体版本并把
       `Pillow==…` 写入锁定依赖。E 的 `tools/verify_e_delivery.py` 采用 (a)，目前输出 E DELIVERY OK。
-- [ ] D 的 `docs/run_guide_analysis.md` 记录 D 的环境为 Python 3.9.1、pandas 2.3.3 等；E 的 `requirements-lock.txt`
+- [x] D 的 `docs/run_guide_analysis.md` 记录 D 的环境为 Python 3.9.1、pandas 2.3.3 等；E 的 `requirements-lock.txt`
       是 Python 3.11.4 + 当前较新版本的验证环境。两者在表/summary 上结果一致；若 D 要保证他人复现图，请在
-      `docs/run_guide_analysis.md`/manifest 中补 Pillow 版本与字体信息（D 负责）。
+      `docs/run_guide_analysis.md`/manifest 中补 Pillow 版本与字体信息（D 已补：Pillow 11.3.0、Microsoft YaHei / msyh.ttc SHA-256、DPI；
+      `verify_d_delivery.py` 也改用像素级校验）。
 - [ ] D 的 `reports/summary.md`、15 张 `d_*.csv`、6 张图未改一字；E 仅读取/重跑校验，写入临时目录。
 - [ ] E 发现并修复了集成层的 manifest 路径问题（E-BUG-07）：`run.py analyze` 曾把绝对输入路径传给 D，
       D 的 `run_analysis` 原样记录后会使 `analysis_manifest.json` 的 inputs 与冻结的相对路径不同；
@@ -177,7 +183,7 @@ E DELIVERY OK: classify byte-identical; tables=15 summary=byte-identical; figure
 ## 6. 仍需集体决策的开放问题
 
 1. **B 的标注目录与 E 的标注份额**：必须在最终提交前补齐，否则 B 的验证链不能在助教机器上复现，且“五人均等量标注”无法从仓库证明；
-2. **D 的 PNG 校验**：是否接受像素级一致性为复现标准，还是进一步锁定 Pillow/字体版本；
+2. **D 的 PNG 校验**：D 已按像素级一致性修复（2026-12-25），待 E 用新版本环境复核；逐字节 PNG 仍需锁定 Pillow/zlib 与字体；
 3. **论文正文旧数字**：摘要/引言/统稿说明/docx 与最新 D 结果不一致，需 A 在统稿时统一替换（D 已给旧数字清单）；
 4. **完整三仓库重跑已完成**：E 克隆了三个上游仓库的完整历史（pytest 51.8 MB、requests 17.7 MB、attrs 8.6 MB），
    检出冻结 HEAD 并在隔离副本执行 `python run.py pipeline`：20,114 / 1,963 / 1,114 / 818 与 D 快照一致，

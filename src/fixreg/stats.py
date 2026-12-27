@@ -1404,6 +1404,25 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def png_pixel_fingerprint(path: Path) -> Tuple[int, int, str]:
+    """解码 PNG，返回 (宽, 高, RGBA8 像素字节的 SHA-256)。
+
+    PNG 文件中的 IDAT 压缩流会随 Pillow/zlib 版本变化，但图的语义是解码后
+    的像素。校验脚本比较这个指纹与尺寸，不把 PNG 原始字节哈希当作
+    跨环境不变量；原始字节哈希仍保留在 manifest 中用于核对已提交文件。
+    """
+    try:
+        from PIL import Image
+    except ImportError as error:  # pragma: no cover - 依赖缺失时给出可操作信息
+        raise AnalysisInputError("PNG 像素校验需要 Pillow；请按 requirements.txt 安装 D 依赖") from error
+    try:
+        with Image.open(path) as image:
+            rgba = image.convert("RGBA")
+            return int(rgba.width), int(rgba.height), hashlib.sha256(rgba.tobytes()).hexdigest()
+    except (OSError, ValueError) as error:
+        raise AnalysisInputError("无法解码 PNG: %s (%s)" % (path, error)) from error
+
+
 def _write_csv(frame: pd.DataFrame, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(path, index=False, encoding="utf-8", lineterminator="\n", float_format="%.10g")
@@ -1477,7 +1496,12 @@ def _manifest(
         item = {"path": rel, "sha256": _sha256(path), "kind": kind}
         if kind == "table":
             item["rows"] = int(rows_by_name[path.name])
+        elif kind == "figure":
+            width, height, pixel_sha256 = png_pixel_fingerprint(path)
+            item.update({"width": width, "height": height, "pixel_sha256": pixel_sha256})
         output_rows.append(item)
+    from .plots import figure_rendering_info
+
     return {
         "analysis_version": ANALYSIS_VERSION,
         "generated_by": "python -m fixreg.stats",
@@ -1501,7 +1525,9 @@ def _manifest(
             "scipy": version("scipy"),
             "statsmodels": version("statsmodels"),
             "matplotlib": version("matplotlib"),
+            "pillow": version("Pillow"),
         },
+        "figure_rendering": figure_rendering_info(),
     }
 
 

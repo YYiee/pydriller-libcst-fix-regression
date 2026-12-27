@@ -1,4 +1,7 @@
-"""校验 D 交付：manifest 哈希、输出完整性，并在临时目录重新运行比较字节。
+"""校验 D 交付：manifest 哈希、输出完整性，并在临时目录重新运行比较内容。
+
+表与 summary 按字节比较；图按 Pillow 解码后的尺寸与 RGBA 像素比较，
+避免把随 Pillow/zlib 版本变化的 PNG 压缩字节误判为图形内容变化。
 
 从仓库根目录运行::
 
@@ -19,11 +22,32 @@ sys.path.insert(0, str(ROOT / "src"))
 if (ROOT / ".deps").is_dir():
     sys.path.insert(0, str(ROOT / ".deps"))
 
-from fixreg.stats import TABLE_FILENAMES, AnalysisInputError, run_analysis  # noqa: E402
+from fixreg.stats import (  # noqa: E402
+    TABLE_FILENAMES,
+    AnalysisInputError,
+    png_pixel_fingerprint,
+    run_analysis,
+)
 
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def compare_png_pixels(expected: Path, actual: Path) -> None:
+    """要求两张图可解码、尺寸相同且 RGBA 像素逐点相同（不比较 PNG 压缩字节）。"""
+    try:
+        before_w, before_h, before_sha = png_pixel_fingerprint(expected)
+        after_w, after_h, after_sha = png_pixel_fingerprint(actual)
+    except AnalysisInputError as error:
+        raise AnalysisInputError("PNG 像素校验失败: %s" % error) from error
+    if (before_w, before_h) != (after_w, after_h):
+        raise AnalysisInputError(
+            "PNG 尺寸不一致: %s 已提交 %dx%d vs 重跑 %dx%d"
+            % (expected.name, before_w, before_h, after_w, after_h)
+        )
+    if before_sha != after_sha:
+        raise AnalysisInputError("PNG RGBA 像素不一致: %s" % expected.name)
 
 
 def check_manifest(manifest: dict, out_dir: Path, verify_inputs: bool = True) -> None:
@@ -37,6 +61,12 @@ def check_manifest(manifest: dict, out_dir: Path, verify_inputs: bool = True) ->
             raise AnalysisInputError("manifest 列出的输出不存在: %s" % path)
         if digest(path) != item["sha256"]:
             raise AnalysisInputError("输出 sha256 与 manifest 不一致: %s" % path)
+        if item.get("kind") == "figure":
+            width, height, pixel_sha256 = png_pixel_fingerprint(path)
+            if (item.get("width"), item.get("height")) != (width, height):
+                raise AnalysisInputError("图尺寸与 manifest 不一致: %s" % path)
+            if item.get("pixel_sha256") != pixel_sha256:
+                raise AnalysisInputError("图 RGBA 像素指纹与 manifest 不一致: %s" % path)
         if "rows" in item and item["kind"] == "table":
             actual = sum(1 for _ in path.open("r", encoding="utf-8")) - 1
             if actual != int(item["rows"]):
@@ -64,11 +94,19 @@ def main() -> int:
         result = run_analysis(out_dir=temp_out, make_figures=True)
         temp_manifest = json.loads((temp_out / "analysis_manifest.json").read_text(encoding="utf-8"))
         check_manifest(temp_manifest, temp_out, verify_inputs=False)
-        before = {item["path"]: item["sha256"] for item in manifest["outputs"]}
-        after = {item["path"]: item["sha256"] for item in temp_manifest["outputs"]}
+        before = {item["path"]: item["sha256"] for item in manifest["outputs"] if item["kind"] != "figure"}
+        after = {item["path"]: item["sha256"] for item in temp_manifest["outputs"] if item["kind"] != "figure"}
         if before != after:
             differing = sorted(key for key in before.keys() | after.keys() if before.get(key) != after.get(key))
             raise AnalysisInputError("临时目录重跑与已提交输出的 sha256 不一致: %s" % differing)
+        before_figures = {item["path"] for item in manifest["outputs"] if item["kind"] == "figure"}
+        after_figures = {item["path"] for item in temp_manifest["outputs"] if item["kind"] == "figure"}
+        if before_figures != after_figures:
+            raise AnalysisInputError(
+                "临时目录重跑的图文件集合不一致: %s" % sorted(before_figures ^ after_figures)
+            )
+        for figure in sorted(before_figures):
+            compare_png_pixels(out_dir / figure, temp_out / figure)
         if (temp_out / "summary.md").read_bytes() != summary_path.read_bytes():
             raise AnalysisInputError("summary.md 重跑字节不一致")
 

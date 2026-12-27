@@ -77,7 +77,7 @@ OK analyze: analyzer=d-stats-1.0.0 rows=1963 regression=818/1963 (41.67%) tables
 
 > `analyze`/`figures` 按 D 的约定重写 `reports/` 下的产物；图 PNG 的压缩字节与 manifest 的 libraries
 > 会随当前 Pillow/zlib 环境变化。**只想无损验证而不改冻结产物**时，请用
-> `python tools/verify_e_delivery.py`（全部写临时目录），或
+> `python tools/verify_e_delivery.py`、`python tools/verify_d_delivery.py`（均写临时目录，后者按 RGBA 像素比较图），或
 > `python run.py analyze --out-dir <临时目录> --skip-figures`。
 
 ### 3.1 从原始仓库重跑的前置步骤
@@ -188,7 +188,7 @@ python -m pytest tests -q                      # 79 passed（E 验证：2026-12-
 python -m unittest discover -s tests -p "test_*.py"
 python tools/verify_e_delivery.py              # E 的综合交付校验（见 docs/test_plan.md）
 python tools/verify_c_delivery.py              # C：OK C delivery: rows=1963 ...
-python tools/verify_d_delivery.py              # D：见下方已知环境差异
+python tools/verify_d_delivery.py              # D：表/summary 字节 + 6 图 RGBA 像素校验
 ```
 
 E 的测试覆盖：
@@ -207,16 +207,18 @@ EXIT=0，总耗时 640.6 秒（collect 41.59 s、classify 5.81 s、test-analysis
 C 的 1,963 行与 1,114/818/95/0 全部计数/标志一致；D 的 15 张表与 summary 逐字节一致，6 张图像素一致。
 细节见 `docs/reproducibility.md` §7。
 
-**已知环境差异（E 已复现定位，交回 D/C/A）**：
+**已知环境差异（E 已复现定位；D 的 PNG 项已修复）**：
 
 1. `tools/verify_b_delivery.py` 需要 `data/labels/pilot_blind.csv` 等人工标注工作区文件，但当前 main
    分支没有 `data/labels/`（D 的交接单 §5.2 已提示）。需 B 提供冻结标注目录或在 A 统稿时补入；
-2. `tools/verify_d_delivery.py` 把 PNG 的 SHA-256 当作文本类输出逐字节比较。E 在 Python 3.11.4 +
-   D 所记录库版本（numpy 2.0.2 / pandas 2.3.3 / scipy 1.13.1 / statsmodels 0.14.6 / matplotlib 3.9.4）
-   下重跑：**15 张表、summary、analysis_manifest 的输入输出哈希一致，6 张图解码后的 RGBA 像素完全一致**
-   （尺寸同为 2400×1089 等），但 PNG 的压缩数据字节不同（Pillow/zlib 编码器差异），故 D 的脚本报 6 个
-   figure hash 不一致。E 的 `tools/verify_e_delivery.py` 对图采用“解码后像素一致”校验；
-   建议 D 将图表校验改为像素级，或把 Pillow 版本也写入 manifest。详见 `docs/reproducibility.md`。
+2. **D 的 PNG 哈希校验过严（E §4.4，已由 D 修复）**：原 `tools/verify_d_delivery.py` 把 PNG 的 SHA-256
+   当作文本类输出逐字节比较。E 在 Python 3.11.4 + D 所记录库版本（numpy 2.0.2 / pandas 2.3.3 /
+   scipy 1.13.1 / statsmodels 0.14.6 / matplotlib 3.9.4）下重跑：15 张表、summary 与 manifest 的输入
+   输出哈希一致，6 张图解码后的 RGBA 像素完全一致（尺寸同为 2400×1089 等），但 PNG 的压缩数据字节不同
+   （Pillow/zlib 编码器差异）。D 后续已将 `verify_d_delivery.py` 改为“成功解码 + 尺寸相同 + RGBA
+   像素逐点相同”；manifest 的 figure 输出新增 `width`/`height`/`pixel_sha256`，`libraries.pillow` 与
+   `figure_rendering`（DPI、字体族/文件 SHA-256）也已记录，`requirements.txt` 增加 `Pillow>=9.2`。
+   保留逐字节 PNG 哈希时仍需相同 Pillow/zlib 与字体环境；详见 `docs/run_guide_analysis.md` §6。
 3. **C 的冻结输出依赖 Python 3.12 的 f-string 分词**：E 用 Python 3.11.4 全量重跑 C 得到相同的行数、
    测试/断言计数与 `has_regression_test`，但 `fix_test_analysis.csv` 有 5 行的
    `added_assertion_details[].code` 不同（例：Python 3.12/3.13 把 `f"base.{i}"` 规范化为

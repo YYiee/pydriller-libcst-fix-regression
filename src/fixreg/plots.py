@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Sequence
 
@@ -49,12 +50,32 @@ GREY = "#6B7280"
 GRID = "#D1D5DB"
 PROJECT_COLORS = {"pytest": "#0072B2", "requests": "#D55E00", "attrs": "#009E73"}
 SCOPE_LABELS = {"all": "全部", "pytest": "pytest", "requests": "requests", "attrs": "attrs"}
+FONT_CANDIDATES = ("Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "WenQuanYi Zen Hei", "DejaVu Sans")
+FIGURE_DPI = 230
+
+
+def chosen_font_family() -> str:
+    names = {font.name for font in font_manager.fontManager.ttflist}
+    return next((name for name in FONT_CANDIDATES if name in names), FONT_CANDIDATES[-1])
+
+
+def figure_rendering_info() -> Dict[str, Any]:
+    """返回写入 manifest 的绘图环境（DPI、字体族与字体文件哈希）。"""
+    family = chosen_font_family()
+    info: Dict[str, Any] = {"backend": "Agg", "dpi": FIGURE_DPI, "font_family": family}
+    try:
+        font_path = Path(font_manager.findfont(font_manager.FontProperties(family=[family]), fallback_to_default=False))
+        info["font_file"] = font_path.name
+        info["font_sha256"] = hashlib.sha256(font_path.read_bytes()).hexdigest()
+    except (OSError, ValueError):
+        info["font_file"] = None
+        info["font_sha256"] = None
+    return info
 
 
 def _configure_style() -> None:
-    names = {font.name for font in font_manager.fontManager.ttflist}
-    candidates = ["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "WenQuanYi Zen Hei", "DejaVu Sans"]
-    chosen = next((name for name in candidates if name in names), "DejaVu Sans")
+    candidates = list(FONT_CANDIDATES)
+    chosen = chosen_font_family()
     plt.rcParams.update(
         {
             "font.family": "sans-serif",
@@ -79,7 +100,7 @@ def _configure_style() -> None:
 
 def _save(fig: plt.Figure, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=230, bbox_inches="tight", pad_inches=0.16,
+    fig.savefig(path, dpi=FIGURE_DPI, bbox_inches="tight", pad_inches=0.16,
                 metadata={"Software": "fixreg " + ANALYSIS_VERSION})
     plt.close(fig)
     return path

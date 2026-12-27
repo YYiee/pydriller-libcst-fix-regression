@@ -1,5 +1,12 @@
 {
   "analysis_version": "d-stats-1.0.0",
+  "figure_rendering": {
+    "backend": "Agg",
+    "dpi": 230,
+    "font_family": "Microsoft YaHei",
+    "font_file": "msyh.ttc",
+    "font_sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f"
+  },
   "generated_by": "python -m fixreg.stats",
   "inputs": [
     {
@@ -41,40 +48,59 @@
     "matplotlib": "3.9.4",
     "numpy": "2.0.2",
     "pandas": "2.3.3",
+    "pillow": "11.3.0",
     "python": "3.9.1",
     "scipy": "1.13.1",
     "statsmodels": "0.14.6"
   },
   "outputs": [
     {
+      "height": 1089,
       "kind": "figure",
       "path": "figures/d01_overall_rates.png",
-      "sha256": "75da959ab1307219ab37e1f049a808feba55be2dc446b461d593ad8c73b6da9a"
+      "pixel_sha256": "f9ea69bf59b076a2ad48c2db7035a5012157c00a09f545f0be01a1304db0848d",
+      "sha256": "75da959ab1307219ab37e1f049a808feba55be2dc446b461d593ad8c73b6da9a",
+      "width": 2400
     },
     {
+      "height": 2032,
       "kind": "figure",
       "path": "figures/d02_annual_trends.png",
-      "sha256": "169910b5ab3ff7f26cafc556992cced94652d52da9d326f9dc7343f4c07a4460"
+      "pixel_sha256": "38b6d265cfdf8ae332fe14e6f35308b83603847766dcd4b7bb0afae7da071ae1",
+      "sha256": "169910b5ab3ff7f26cafc556992cced94652d52da9d326f9dc7343f4c07a4460",
+      "width": 2860
     },
     {
+      "height": 1204,
       "kind": "figure",
       "path": "figures/d03_project_differences.png",
-      "sha256": "b1e5bd32aa745becbc8edfcd0cb74d2d9888856fd8528a08dcc5098caae42cf7"
+      "pixel_sha256": "57caec2ae7f86bb0a1a2458874b28e7c662b38a53e245f50f2bed29e6f806220",
+      "sha256": "b1e5bd32aa745becbc8edfcd0cb74d2d9888856fd8528a08dcc5098caae42cf7",
+      "width": 2768
     },
     {
+      "height": 1204,
       "kind": "figure",
       "path": "figures/d04_size_gradient.png",
-      "sha256": "45280b77ae3a163bd181ac09ad59e56ef7f7438c6a05f82482f5585f4b4736e2"
+      "pixel_sha256": "9d18ee98d56a92c04d2c0ba1bbf1fd730a022b47fdd0e90ee6a2a71172812690",
+      "sha256": "45280b77ae3a163bd181ac09ad59e56ef7f7438c6a05f82482f5585f4b4736e2",
+      "width": 2423
     },
     {
+      "height": 1206,
       "kind": "figure",
       "path": "figures/d05_assertion_types.png",
-      "sha256": "62fee774321d85c2ac0901b809bd781a6817956f63a23daeb24b22c8d3273ad9"
+      "pixel_sha256": "94bcbf170c5e9342ff7f149d5a7799481571a8d0e0438eb685e18dce4f52aa77",
+      "sha256": "62fee774321d85c2ac0901b809bd781a6817956f63a23daeb24b22c8d3273ad9",
+      "width": 2469
     },
     {
+      "height": 1429,
       "kind": "figure",
       "path": "figures/d06_sensitivity.png",
-      "sha256": "210413952e7fa6031c64b70d2a06d6de8c0e0c1aceac04161462cdf1bbfcbaab"
+      "pixel_sha256": "2f9768952c558783154125b8a99a0c80a507968d6f31d94f60a9bafeb0ee26c2",
+      "sha256": "210413952e7fa6031c64b70d2a06d6de8c0e0c1aceac04161462cdf1bbfcbaab",
+      "width": 2814
     },
     {
       "kind": "summary",

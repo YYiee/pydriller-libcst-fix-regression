@@ -38,7 +38,9 @@ python -m unittest tests.test_stats tests.test_plots -v
 python tools/verify_d_delivery.py
 ```
 
-验证脚本会检查 manifest 的输入/输出 sha256、重新在临时目录生成 15 表+6 图+summary，并在字节一致时输出 `D DELIVERY OK`。本轮最后一次验证输出：`input_files=6 output_files=22 tables=15 figures=6`、`D DELIVERY OK`。
+验证脚本会检查 manifest 的输入/输出 sha256；重新在临时目录生成 15 表+6 图+summary；15 表与 summary 按字节比较，6 张图按 Pillow 解码后的尺寸与 RGBA 像素比较；全部一致时输出 `D DELIVERY OK`。本轮最后一次验证输出：`input_files=6 output_files=22 tables=15 figures=6`、`D DELIVERY OK`。
+
+**2026-12-25 E §4.4 反馈修复**：E 在 Python 3.11.4 + Pillow 13.0.0 环境下确认 6 张图的尺寸与 RGBA 像素完全一致，但 PNG 的 IDAT 压缩字节不同（Pillow/zlib 编码器差异），原校验比较 PNG 原始 SHA-256 因而误报。现已改为像素级：manifest 的 figure 输出新增 `width`、`height`、`pixel_sha256`（RGBA8 字节哈希），`libraries.pillow` 记录 Pillow 11.3.0，`figure_rendering` 记录 DPI、字体族与字体文件哈希；`verify_d_delivery.py` 对图不再要求原始字节相等，改为要求成功解码、尺寸相同且 RGBA 像素逐点相同。已用“重新压缩使 6 张 PNG 的原始 SHA-256 全部改变、像素不变”的模拟验证仍输出 `D DELIVERY OK`；改动一个像素会被拒绝。
 
 ## 致统稿的特别提醒
 
