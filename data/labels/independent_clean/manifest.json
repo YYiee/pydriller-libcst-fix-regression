@@ -1,0 +1,86 @@
+{
+  "purpose": "按任务分配的提交判定表，公共样本共用同一轮判定",
+  "columns": [
+    "sample_id",
+    "set",
+    "project",
+    "message",
+    "manual_label",
+    "label_note",
+    "needs_discussion"
+  ],
+  "contains_ai_columns": false,
+  "contains_existing_labels": true,
+  "status": "已填写，待议项见 needs_discussion",
+  "rules": [
+    "判定依据见 label_note，标注方法见论文方法章节。",
+    "公共样本不用于计算独立评分者一致性。"
+  ],
+  "files": [
+    {
+      "rater": "rater_1",
+      "rows": 141,
+      "set_counts": {
+        "dev": 12,
+        "pilot": 45,
+        "test1": 12,
+        "test2": 12,
+        "test3": 60
+      },
+      "sha256_blank": "bf7820979a6698eec078e10e0a5d00307bedddc515e0778936a7c0b7ca45eb23",
+      "sha256_filled": "df9392a157fdc9b1ed611e47b075e2cbe123998a604e3173af8c804c39210fb5"
+    },
+    {
+      "rater": "rater_2",
+      "rows": 141,
+      "set_counts": {
+        "dev": 12,
+        "pilot": 45,
+        "test1": 12,
+        "test2": 12,
+        "test3": 60
+      },
+      "sha256_blank": "701609a96b5e0c498f31a5afaa56868ebc6bc9620f556cb07e716478f0d53516",
+      "sha256_filled": "b4613c4b58acb10e947dc0d2dfb7d6a04169b092a216013a952f7123071e9565"
+    },
+    {
+      "rater": "rater_3",
+      "rows": 141,
+      "set_counts": {
+        "dev": 12,
+        "pilot": 45,
+        "test1": 12,
+        "test2": 12,
+        "test3": 60
+      },
+      "sha256_blank": "f19c54e8013aa2d8c316b07e78198fc73be018a70ba10f7b7e7ef6380a8ab501",
+      "sha256_filled": "775aebb202a8346710112628ce4000d665008f5b85ef693740743712ae4eb68b"
+    },
+    {
+      "rater": "rater_4",
+      "rows": 141,
+      "set_counts": {
+        "dev": 12,
+        "pilot": 45,
+        "test1": 12,
+        "test2": 12,
+        "test3": 60
+      },
+      "sha256_blank": "e889f96cc51b966edd0abbe14f8ce6a8cb9524d29f7ffe8fb654e01d8d071ec8",
+      "sha256_filled": "8833d61e84fc714bd96d698c390f6e63cd0a39e9f01a753eb49e0fe715232a29"
+    },
+    {
+      "rater": "rater_5",
+      "rows": 141,
+      "set_counts": {
+        "dev": 12,
+        "pilot": 45,
+        "test1": 12,
+        "test2": 12,
+        "test3": 60
+      },
+      "sha256_blank": "60e36055a694c197d8a832d8b17d21e72aa7f35f3bb67e5751a705c83d2bca5c",
+      "sha256_filled": "258d38388655baf4ceb8a07b75ccb42dec149382b3e270bfd15f25792f5bf5d1"
+    }
+  ]
+}

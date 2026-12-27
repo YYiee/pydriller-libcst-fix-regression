@@ -1,0 +1,142 @@
+sample_id,set,annotator_id,manual_label,label_note,needs_discussion
+P-001,pilot,rater_5,1,slots 类重写闭包时跳过空单元，避免 ValueError。,no
+P-002,pilot,rater_5,1,修复Python 3下files传入bytes值时触发的TypeError运行时错误,no
+P-003,pilot,rater_5,uncertain,Python 2.6 的多处兼容调整涉及警告机制，无法确认主要修复的故障。,yes
+P-004,pilot,rater_5,1,修正合并后 hooks 的相对导入及过时引用。,no
+P-005,pilot,rater_5,0,修正PEP相关链接，属文档链接维护，未涉及运行行为,no
+P-006,pilot,rater_5,0,仅补回错误提示中缺失的空格，属提示文案格式调整，不是运行时错误。,no
+P-007,pilot,rater_5,0,弃用 repr_ns 并补充变更日志，属 API 清理/弃用而非纠错。,no
+P-008,pilot,rater_5,0,仅为urllib3超时机制的原型实现，属于新功能探索,no
+P-009,pilot,rater_5,0,仅实现 XML 控制字符失败场景的测试，属测试新增，非修复产品行为,no
+P-010,pilot,rater_5,0,为NOTHING引入枚举以支持Literal类型标注，属类型增强。,no
+P-011,pilot,rater_5,1,修正零长度数据的分块传输判断，避免同时设置冲突的长度信息。,no
+P-012,pilot,rater_5,1,修复槽化类配合 cached_property 时未保留 AttributeError 的属性访问错误。,no
+P-013,pilot,rater_5,uncertain,说明同时提及清理与修错，文件清单涉及多个运行模块，缺少补丁以确认主要目的。,yes
+P-014,pilot,rater_5,1,修正Cache.warn未发出config警告的问题，属运行时诊断行为缺陷,no
+P-015,pilot,rater_5,0,延迟编码请求数据、参数和文件，属于处理流程调整。,no
+P-016,pilot,rater_5,0,修复mypy在terminal模块的检查错误，属静态类型维护。,no
+P-017,pilot,rater_5,0,仅新增参数化测试的失败复现用例，未修复产品代码,no
+P-018,pilot,rater_5,0,仅补充类型存根中缺失的 PythonTooOldError 声明，属类型接口维护。,no
+P-019,pilot,rater_5,0,仅澄清 quickstart 中原始响应的读取方式，属文档说明完善。,no
+P-020,pilot,rater_5,1,修复默认值不能用==比较时产生的错误，明确引用issue #585,no
+P-021,pilot,rater_5,0,仅修正 sessions.py 中的用法示例，属文档示例维护，非产品运行时行为,no
+P-022,pilot,rater_5,1,明确修复resolve_types处理子类时的缺陷。,no
+P-023,pilot,rater_5,0,重排并拆分为两部分API文档，修复对象索引，属文档维护,no
+P-024,pilot,rater_5,0,更新 GitHub Actions 工作流并设置 CodSpeed 模式，属 CI/基准配置维护。,no
+P-025,pilot,rater_5,1,修正缺少 URL 协议时构造提示信息的字符串编码。,no
+P-026,pilot,rater_5,1,修正证书校验条件，区分显式布尔值与其他参数。,no
+P-027,pilot,rater_5,0,配置向 pytest-dev 发送 IRC 通知，属 CI 通知基础设施，非产品错误修复,no
+P-028,pilot,rater_5,1,修复成员未初始化或被删除时__repr__崩溃，属运行时缺陷。,no
+P-029,pilot,rater_5,0,拆分测试并处理弃用警告，属测试与警告清理,no
+P-030,pilot,rater_5,1,捕获未知编码导致的 LookupError，回退到原始响应。,no
+P-031,pilot,rater_5,0,忽略已编译文件，属版本库/构建产物管理，不修正运行时行为。,no
+P-032,pilot,rater_5,0,仅修正文档中的收集示例，不涉及产品运行时行为,no
+P-033,pilot,rater_5,0,适配 urllib3 新版异常接口。,no
+P-034,pilot,rater_5,0,补充itemstart事件上报的测试，仅测试维护。,no
+P-035,pilot,rater_5,0,仅为#1564补充变更日志条目，属文档维护,no
+P-036,pilot,rater_5,1,找不到 cchardet 时回退到内置 chardet，避免导入失败。,no
+P-037,pilot,rater_5,1,规避 PyPy 下 fixtures 收集时偶发 KeyError 崩溃，修产品运行时故障。,no
+P-038,pilot,rater_5,0,强调attrs不剥夺控制权的理念说明，属文档表述调整,no
+P-039,pilot,rater_5,0,改进 evolve 文档的修复方式，属文档调整，非产品代码修复,no
+P-040,pilot,rater_5,0,改善 doctest 意外异常的回溯展示。,no
+P-041,pilot,rater_5,0,仅处理 test_make.py 内的 Hypothesis 警告。,no
+P-042,pilot,rater_5,1,修正 monkeypatch 对类级描述符的恢复。,no
+P-043,pilot,rater_5,0,调整文档生成中 future.txt 位置与路径处理，修复链接/构建问题，非产品运行时。,no
+P-044,pilot,rater_5,0,让JSON错误信息更具体，属提示信息增强而非纠错,no
+P-045,pilot,rater_5,0,仅修改测试以避免 pyc 缓存并跳过不支持 python -m 的旧版本，属测试维护,no
+D-005,dev,rater_5,0,仅调整 Makefile 构建任务。,no
+D-010,dev,rater_5,0,内部doctest插件改用未弃用接口，属兼容性维护。,no
+D-015,dev,rater_5,1,明确修复 __pre_init__、kw_only 与默认值同用时崩溃，属产品运行时错误修复,no
+D-020,dev,rater_5,1,修复递归回溯帧含不可比较对象时触发的内部错误，引用#2459,no
+D-025,dev,rater_5,0,修正 Azure Pipelines 配置中的重复名称。,no
+D-030,dev,rater_5,0,仅修正 init.rst 示例中的类型注解，属文档维护，不是运行时缺陷。,no
+D-035,dev,rater_5,1,修正CaseInsensitiveDict删除方法中与value有关的缺陷,no
+D-040,dev,rater_5,0,修正文档中的证书覆盖示例，非产品代码行为修复。,no
+D-045,dev,rater_5,0,用生成器重构重定向历史的收集过程。,no
+D-050,dev,rater_5,0,调整CodSpeed在tox中的CI任务与基准范围，属测试基础设施,no
+D-055,dev,rater_5,0,修复 Mars 链接，属文档超链接维护，不涉及产品运行时行为。,no
+D-060,dev,rater_5,0,明确为 PEP8 风格清理，属格式与代码规范维护，非运行时修错。,no
+T1-005,test1,rater_5,0,更新开发环境和工作流配置。,no
+T1-010,test1,rater_5,uncertain,cookies.py 同时补充接口文档并修改 get_dict 参数，无法从说明和差异确认修错为主。,yes
+T1-015,test1,rater_5,uncertain,说明只引用 #3796，文件清单显示涉及 python.py，缺少具体故障与可核查的补丁。,yes
+T1-020,test1,rater_5,0,主体是新增深度校验器、is_callable及配套测试文档，非修错,no
+T1-025,test1,rater_5,0,删除 pytester 中重复的 _ensure_unconfigure 调用，因 parseconfig 已执行，属去重清理。,no
+T1-030,test1,rater_5,1,修复传入无效 UNC 路径时 extract_zipped_paths 死循环的运行时缺陷。,no
+T1-035,test1,rater_5,1,修复faulthandler访问无encoding属性的sys.stderr引发的回归,no
+T1-040,test1,rater_5,0,明确为澄清文档Quickstart的POST示例，属文档改进。,no
+T1-045,test1,rater_5,0,修正快速入门中的打印示例。,no
+T1-050,test1,rater_5,1,修复asdict对含namedtuple的类启用retain_collection_types时的TypeError,no
+T1-055,test1,rater_5,0,仅更新 release-process.rst 发布流程文档，与产品运行时行为无关。,no
+T1-060,test1,rater_5,0,说明因超时被视为普通错误而修复全部测试，属测试适配维护。,no
+T2-005,test2,rater_5,1,将无文件描述符时的异常改为符合文件接口的 UnsupportedOperation。,no
+T2-010,test2,rater_5,1,修补另一处代理选择逻辑的使用点，延续对运行时逻辑的纠错。,no
+T2-015,test2,rater_5,0,仅更新高级文档中的 Twitter 流示例以适配 OAuth，属文档维护,no
+T2-020,test2,rater_5,0,Furo主题在非HTML文档构建时报错，属文档主题/构建维护,no
+T2-025,test2,rater_5,1,evolve 跳过不参与初始化的属性并处理私有参数名。,no
+T2-030,test2,rater_5,0,仅修正概述内容，属文档文字维护，未见产品运行时错误。,no
+T2-035,test2,rater_5,0,纠正schema与scheme术语拼写，属文字修正而非运行错误,no
+T2-040,test2,rater_5,0,继续改造Makefile重写导入，属构建工具维护。,no
+T2-045,test2,rater_5,0,更新 HISTORY.rst。,no
+T2-050,test2,rater_5,1,修复py2.5与PyPy环境下的语法错误，属产品兼容性缺陷,no
+T2-055,test2,rater_5,0,让 pytest_runtest_setup 能访问 funcargs，属能力开放/增强，并非明确修错。,no
+T2-060,test2,rater_5,0,修正 tox 的 py33-pexpect 测试环境配置，属测试/CI 配置维护。,no
+T3-005,test3,rater_5,0,仅修正mypy类型检查问题，属静态检查维护,no
+T3-010,test3,rater_5,0,忽略.cache目录，属版本控制配置维护。,no
+T3-015,test3,rater_5,0,微优化 hash(node) 以省去函数调用提速，属性能优化而非修错,no
+T3-020,test3,rater_5,0,改为在CI中由wheel构建sdist，属构建发布流程配置,no
+T3-025,test3,rater_5,0,仅添加注释，不改变产品运行时行为。,no
+T3-030,test3,rater_5,1,修复不同根目录下用 --pyargs 运行时测试项 parent.nodeid 为空的错误。,no
+T3-035,test3,rater_5,0,使py.log.APIWARN可供调用，属接口开放而非修错,no
+T3-040,test3,rater_5,0,仅用Black格式化代码，属格式维护。,no
+T3-045,test3,rater_5,0,简化 Travis CI 配置为 tox 环境变量，属 CI 维护,no
+T3-050,test3,rater_5,0,仅在冒号后添加空格，属格式/文案润色,no
+T3-055,test3,rater_5,0,新增 --noconftest 命令行选项，属功能新增。,no
+T3-060,test3,rater_5,0,仅在插件列表中新增 nuts 项目链接，属文档收录更新。,no
+T3-065,test3,rater_5,0,修改快速入门文档。,no
+T3-070,test3,rater_5,0,调整tox透传COVERAGE环境变量以支持覆盖率配置，属测试工具配置。,no
+T3-075,test3,rater_5,0,仅更新变更日志，属文档维护,no
+T3-080,test3,rater_5,0,恢复测试test_source_multiline_block的格式，属测试自身维护,no
+T3-085,test3,rater_5,0,补充 contextlib.closing 的文档，属文档维护。,no
+T3-090,test3,rater_5,0,移除文档的 Django intersphinx 映射，属文档构建配置维护，非产品缺陷。,no
+T3-095,test3,rater_5,0,为fixtures.py及相关代码添加类型注解，属类型维护,no
+T3-100,test3,rater_5,0,增加指向Python日志级别文档的链接，属文档增强。,no
+T3-105,test3,rater_5,0,更新 close-issues 工作流并移除令牌引用，属 CI 自动化维护,no
+T3-110,test3,rater_5,1,不再假定SysCapture的tmpfile必为BytesIO，纠正对参数的错误假设,no
+T3-115,test3,rater_5,1,修复 Windows 路径仅大小写不同时重复导入 conftest 导致选项重复注册异常。,no
+T3-120,test3,rater_5,0,升级插件集成环境中的 pytest-asyncio 依赖，属依赖维护而非产品修复。,no
+T3-125,test3,rater_5,0,移除文档主题中的调试脚本。,no
+T3-130,test3,rater_5,0,新增编码主题的快速入门文档。,no
+T3-135,test3,rater_5,0,移除 URI 反转义中多余的异常包装。,no
+T3-140,test3,rater_5,1,清除 URL 两端空白，修正请求地址解析。,no
+T3-145,test3,rater_5,0,允许 Class.from_parent 向构造函数转发自定义参数，属功能扩展与一致性改进。,no
+T3-150,test3,rater_5,0,为 2.8.4 发布重新生成文档，属文档及发布维护。,no
+T3-155,test3,rater_5,0,添加覆盖率排除注释。,no
+T3-160,test3,rater_5,0,为随机失败的test_export补充调试信息，属测试维护。,no
+T3-165,test3,rater_5,0,为 --cache-show 新增 glob 参数支持，属新功能,no
+T3-170,test3,rater_5,0,只为issue 179新增预期失败测试，未包含缺陷修复,no
+T3-175,test3,rater_5,0,将发布分支版本管理切回 1.0.x，属发布/版本维护。,no
+T3-180,test3,rater_5,0,明确为回退此前改动，按规范 revert 不判为缺陷修复。,no
+T3-185,test3,rater_5,0,在两个测试中删除PYTHONBREAKPOINT环境变量，属测试隔离维护,no
+T3-190,test3,rater_5,1,仅在生成有效 Cookie 值时写入请求头。,no
+T3-195,test3,rater_5,0,自动更新插件列表，属文档与元数据维护,no
+T3-200,test3,rater_5,0,继续改进pytest.raises的错误提示并调整相关测试，属体验改进,no
+T3-205,test3,rater_5,0,pre-commit 自动升级 black/autoflake 并应用自动修复，属工具版本/格式维护。,no
+T3-210,test3,rater_5,0,仅移动 CHANGELOG 条目到 3.0.8 段落，属发布文档整理，非产品修复。,no
+T3-215,test3,rater_5,0,合并src与testing的mypy检查以完善类型检查，属静态检查维护,no
+T3-220,test3,rater_5,0,让typing测试可导入以获得命名空间，属测试组织维护。,no
+T3-225,test3,rater_5,0,仅为 capture fixtures 返回值添加类型注解，属类型维护,no
+T3-230,test3,rater_5,0,仅补充-W与filterwarnings区别的文档说明，非产品运行修复,no
+T3-235,test3,rater_5,0,修正文档中的小拼写错误，属文档维护非产品缺陷。,no
+T3-240,test3,rater_5,0,明确为修复不稳定的测试，属测试自身维护，不是产品缺陷修复。,no
+T3-245,test3,rater_5,0,为1.0.1变更集添加版本标签，属发布维护,no
+T3-250,test3,rater_5,0,调整前缀对齐以支持不同match_nickname，属内部适配或增强。,no
+T3-255,test3,rater_5,0,仅扩展 digest 测试用例以验证二次连接，属测试维护,no
+T3-260,test3,rater_5,0,仅规范化异常类的docstring，属文档维护,no
+T3-265,test3,rater_5,0,合并 7.3.0 发布准备分支，属发布维护而非缺陷修复。,no
+T3-270,test3,rater_5,0,暂时将 pdb+expect 测试标记为 xfail，属测试期望维护，不修产品。,no
+T3-275,test3,rater_5,0,更新 Pipfile 的软件源。,no
+T3-280,test3,rater_5,0,删除无人使用且无文档的兼容TestCase，属清理移除。,no
+T3-285,test3,rater_5,0,仅为 iter_lines 添加测试，属测试维护,no
+T3-290,test3,rater_5,0,仅添加发布公告，属发布文档维护,no
+T3-295,test3,rater_5,0,仅说明 iter_content 采用新编码系统，属实现调整，未表明纠正既有错误。,no
+T3-300,test3,rater_5,0,仅添加 #13577 的变更日志并删除 PR 正文临时文件，属文档/杂务清理。,no

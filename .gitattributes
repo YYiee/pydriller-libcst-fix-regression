@@ -11,3 +11,7 @@ reports/tables/validation_test3_metrics.csv text eol=lf
 reports/tables/d_*.csv text eol=lf
 reports/summary.md text eol=lf
 reports/analysis_manifest.json text eol=lf
+
+# Preserve frozen label hashes across checkouts
+data/labels/**/*.csv -text
+data/labels/**/*.json -text

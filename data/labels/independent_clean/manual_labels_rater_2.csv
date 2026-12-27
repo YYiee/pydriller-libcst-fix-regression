@@ -1,0 +1,567 @@
+﻿sample_id,set,project,message,manual_label,label_note,needs_discussion
+P-001,pilot,attrs,"Fix issue 589 (#590)
+
+* from parsyfiles development (https://github.com/smarie/python-simple-file-collection-parsing-framework):
+* added new 'chain' validator to allow users to chain their custom validators with, for example, 'instance_of'
+* added utility methods to get the declared attribute type (by inspecting its validators) and to check if it is optional
+
+* from parsyfiles development (https://github.com/smarie/python-simple-file-collection-parsing-framework):
+* added tests
+* fixed bug with optional validator to pass tests :)
+
+* from parsyfiles development (https://github.com/smarie/python-simple-file-collection-parsing-framework):
+* completed doc api.rst
+* small mod in tests
+
+* Fixed issue with empty cell in closure when slots are used. Fixed #589
+
+* Removed api.rst mods erroneously injected from another branch.
+
+* Removed api.rst mods erroneously injected from another branch.
+
+* noqa so that flake8 is happy
+
+* Fixed lint error
+
+* Added towncrier changelog entry
+
+* Attempt to fix linter error
+
+* Update tests/test_slots.py
+
+* Last lint fix
+
+* Update changelog.d/590.change.rst
+
+Co-Authored-By: Hynek Schlawack <hs@ox.cx>
+
+* Added extensive doc in the new test
+
+* Update tests/test_slots.py
+
+* last lint error
+
+Co-authored-by: Sylvain MARIE <sylvain.marie@se.com>
+Co-authored-by: Hynek Schlawack <hs@ox.cx>",1,slots 类重写闭包时跳过空单元，避免 ValueError。,no
+P-002,pilot,requests,"Use BytesIO for bytes.
+
+This fixes a TypeError on Python 3 that ocurred when passing
+bytes as the values for files.",1,修复Python 3下files传入bytes值时触发的TypeError运行时错误,no
+P-003,pilot,pytest,"[svn r57440] various fixes for python2.6
+
+--HG--
+branch : trunk",uncertain,Python 2.6 的多处兼容调整涉及警告机制，无法确认主要修复的故障。,yes
+P-004,pilot,requests,"Fix errors introduced by merging an outdated pull request.
+
+Don't do that anymore, OK?",1,修正合并后 hooks 的相对导入及过时引用。,no
+P-005,pilot,attrs,Fix PEP links,0,修正PEP相关链接，属文档链接维护，未涉及运行行为,no
+P-006,pilot,requests,Fix missing space in error message,0,仅补回错误提示中缺失的空格，属提示文案格式调整，不是运行时错误。,no
+P-007,pilot,attrs,"Deprecate attr.s's repr_ns (#1263)
+
+* Deprecate attr.s's repr_ns
+
+It's pointless in Python 3. define et al never had it.
+
+* Add news fragment
+
+* Fix typo",0,弃用 repr_ns 并补充变更日志，属 API 清理/弃用而非纠错。,no
+P-008,pilot,requests,prototype for new urllib3 timeouts,0,仅为urllib3超时机制的原型实现，属于新功能探索,no
+P-009,pilot,pytest,Implemented a test for xml control character fail.,0,仅实现 XML 控制字符失败场景的测试，属测试新增，非修复产品行为,no
+P-010,pilot,attrs,"Use enum for typing NOTHING (#983)
+
+* Use enum for typing NOTHING.
+
+This will allow those extending attrs
+to type NOTHING as Literal[NOTHING].
+
+* Make test_dunders test `NOTHING` directly
+
+* Reflect NOTHING enum typing in __init__.pyi
+
+* Fix docs for NOTHING
+
+* Add changelog entry
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>
+Co-authored-by: Tin Tvrtković <tinchester@gmail.com>
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>",0,为NOTHING引入枚举以支持Literal类型标注，属类型增强。,no
+P-011,pilot,requests,Fix 'Transfer-Encoding: chunked' change,1,修正零长度数据的分块传输判断，避免同时设置冲突的长度信息。,no
+P-012,pilot,attrs,"Preserve AttributeError in slotted classes with cached_property (#1253)
+
+* Preserve AttributeError in slotted classes with cached_property
+
+In slotted classes' generated __getattr__(), we try __getattribute__()
+before __getattr__(), if available, and eventually let AttributeError
+propagate. This matches better with the behaviour described in Python's
+documentation ""Customizing attribute access"":
+
+  https://docs.python.org/3/reference/datamodel.html#customizing-attribute-access
+
+Fix https://github.com/python-attrs/attrs/issues/1230
+
+* Update changelog.d/1253.change.md
+
+---------
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>",1,修复槽化类配合 cached_property 时未保留 AttributeError 的属性访问错误。,no
+P-013,pilot,pytest,"[svn r63597] remove unused code. fix errors.
+
+--HG--
+branch : trunk",uncertain,说明同时提及清理与修错，文件清单涉及多个运行模块，缺少补丁以确认主要目的。,yes
+P-014,pilot,pytest,"Fix Cache.warn function to issue a ""config"" warning",1,修正Cache.warn未发出config警告的问题，属运行时诊断行为缺陷,no
+P-015,pilot,requests,"Lazily encode data, params, files
+
+Previously, data, params, and files were encoded and stored in
+Request.__init__, and subsequently put into service during
+Request.send. The problem with this approach is that hooks and auth
+callables need to be aware of the eager encoding, and if they touch the
+originals, make sure to update the encoded versions.
+
+A better approach is to only encode late in the sending process. This
+way, hooks and auth callables can safely make changes without fear of
+the old, encoded variant overriding it.",0,延迟编码请求数据、参数和文件，属于处理流程调整。,no
+P-016,pilot,pytest,Fix some check_untyped_defs mypy errors in terminal,0,修复mypy在terminal模块的检查错误，属静态类型维护。,no
+P-017,pilot,pytest,"Write failing test for parametrized tests with unmarshable parameters
+
+Related to #1030; committing directly to pytest repository to
+get feedback from others on how to proceed.",0,仅新增参数化测试的失败复现用例，未修复产品代码,no
+P-018,pilot,attrs,Add missing PythonTooOldError to stubs,0,仅补充类型存根中缺失的 PythonTooOldError 声明，属类型接口维护。,no
+P-019,pilot,requests,docs/quickstart: clarify raw response reading.,0,仅澄清 quickstart 中原始响应的读取方式，属文档说明完善。,no
+P-020,pilot,attrs,"Fix default values that are not comparable with '==' (#586)
+
+Fix #585",1,修复默认值不能用==比较时产生的错误，明确引用issue #585,no
+P-021,pilot,requests,Fixed usage example in sessions.py,0,仅修正 sessions.py 中的用法示例，属文档示例维护，非产品运行时行为,no
+P-022,pilot,attrs,"Fix bug in resolve_types with subclasses (#843)
+
+* Fix bug in resolve_types with subclasses
+
+* lint
+
+* changelog
+
+* lint again, like we did last summer
+
+* Moar coverage
+
+* lint ... why
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>",1,明确修复resolve_types处理子类时的缺陷。,no
+P-023,pilot,attrs,"Fix object index in API docs by splitting API docs in two (#1080)
+
+* Fix object index in API docs
+
+* Refactor API docs, prefer new namespace in examples
+
+* Missed one
+
+* Technically optional, practically confusing
+
+* Simplify / clarify intro to API
+
+* No need to make this clickable",0,重排并拆分为两部分API文档，修复对象索引，属文档维护,no
+P-024,pilot,attrs,"Update actions (#1468)
+
+* Update actions
+
+* Set codspeed mode",0,更新 GitHub Actions 工作流并设置 CodSpeed 模式，属 CI/基准配置维护。,no
+P-025,pilot,requests,fix bug 2540,1,修正缺少 URL 协议时构造提示信息的字符串编码。,no
+P-026,pilot,requests,Fix silly check,1,修正证书校验条件，区分显式布尔值与其他参数。,no
+P-027,pilot,pytest,send IRC notifications to pytest-dev,0,配置向 pytest-dev 发送 IRC 通知，属 CI 通知基础设施，非产品错误修复,no
+P-028,pilot,attrs,Fix __repr__ crashing when a member is uninitialized or deleted (#308),1,修复成员未初始化或被删除时__repr__崩溃，属运行时缺陷。,no
+P-029,pilot,attrs,"Split test and fix warning
+
+message is deprecated.",0,拆分测试并处理弃用警告，属测试与警告清理,no
+P-030,pilot,requests,Ignore unknown encoding.,1,捕获未知编码导致的 LookupError，回退到原始响应。,no
+P-031,pilot,requests,Ignore those compiled files,0,忽略已编译文件，属版本库/构建产物管理，不修正运行时行为。,no
+P-032,pilot,pytest,Fix collection example docs,0,仅修正文档中的收集示例，不涉及产品运行时行为,no
+P-033,pilot,requests,handle urllib3 api changes; closes #2045,0,适配 urllib3 新版异常接口。,no
+P-034,pilot,pytest,"test reporting of itemstart events some more
+
+--HG--
+branch : trunk",0,补充itemstart事件上报的测试，仅测试维护。,no
+P-035,pilot,pytest,Add changelog entry for #1564,0,仅为#1564补充变更日志条目，属文档维护,no
+P-036,pilot,requests,fix chardet import,1,找不到 cchardet 时回退到内置 chardet，避免导入失败。,no
+P-037,pilot,pytest,"fixtures: workaround PyPy bug which sometimes causes a `KeyError` crash during collection
+
+Fix #13312.",1,规避 PyPy 下 fixtures 收集时偶发 KeyError 崩溃，修产品运行时故障。,no
+P-038,pilot,attrs,Stress that attrs doesn't take away control,0,强调attrs不剥夺控制权的理念说明，属文档表述调整,no
+P-039,pilot,attrs,Better way to fix evolve docs,0,改进 evolve 文档的修复方式，属文档调整，非产品代码修复,no
+P-040,pilot,pytest,fix issue43 - better tracebacks for unexpected exceptions in doctests,0,改善 doctest 意外异常的回溯展示。,no
+P-041,pilot,attrs,Fix hypothesis warning,0,仅处理 test_make.py 内的 Hypothesis 警告。,no
+P-042,pilot,pytest,fixes issue 156: monkeypatch class level descriptors,1,修正 monkeypatch 对类级描述符的恢复。,no
+P-043,pilot,pytest,"[svn r38621] * fix for linking problems: move future.txt one level up
+* be slightly more defensive about apigen_relpath
+
+--HG--
+branch : trunk",0,调整文档生成中 future.txt 位置与路径处理，修复链接/构建问题，非产品运行时。,no
+P-044,pilot,requests,Make json error message more specific,0,让JSON错误信息更具体，属提示信息增强而非纠错,no
+P-045,pilot,pytest,"fix tests to avoid pyc-caching and skip python2.4 which doesn't support ""python -m"" on packages.
+
+--HG--
+branch : trunk",0,仅修改测试以避免 pyc 缓存并跳过不支持 python -m 的旧版本，属测试维护,no
+D-002,dev,requests,fixed some error,0,仅维护 test_requests.py 中的测试。,no
+D-007,dev,requests,Fixed warnings message to suggest using secure protocol. (#6188),0,调整警告文案以建议使用安全协议，属提示体验改进，未纠正功能错误。,no
+D-012,dev,pytest,Fix importer call,1,向 loader.get_filename 传入模块名，修正导入器调用。,no
+D-017,dev,pytest,"[svn r58888] Catch all possible find_source errors
+
+--HG--
+branch : trunk",1,扩大find_source异常捕获，避免源查找错误导致运行失败,no
+D-022,dev,requests,"Revert ""Update Makefile and travis configuration to run all (non-external) tests""
+
+This reverts commit a453a78c7c94aa220aa099dd62a36ec5b5232571.",0,明确为回退提交，按约定不因原标题内容判为修错。,no
+D-027,dev,attrs,"Fix note in stubs (#440)
+
+Fixes #415",0,仅修正类型存根中的说明文字，属类型与文档维护，非运行时修改,no
+D-032,dev,requests,fixed gevent problem,1,修复 gevent 下认证与 Cookie 处理器的创建条件。,no
+D-037,dev,requests,adding unicode_is_ascii utility function,0,新增 unicode_is_ascii 工具函数，属功能新增而非纠正既有错误。,no
+D-042,dev,requests,"Timeouts are normal errors now.
+
+--
+BREAK ALL TEH TESTS!",0,调整超时异常的处理策略，将超时纳入常规错误。,no
+D-047,dev,requests,Fix issue 1027. Always persist cookies.,1,修复#1027的Cookie保留问题，使Cookie始终持久保存,no
+D-052,dev,pytest,"Only install pypy on AppVeyor for ""pypy"" tox-env",0,调整AppVeyor中PyPy安装条件，属CI配置维护。,no
+D-057,dev,attrs,"Don't cancel all builds if one fails (#783)
+
+* Don't cancel all builds if one fails
+
+* Try disabling fast failing
+
+continue-on-error will show failed builds as green
+
+* fix yaml fail",0,调整 CI 构建矩阵的失败取消策略并修复 YAML，属 CI 配置维护,no
+T1-002,test1,attrs,Fix @frozen exceptions to allow __traceback__ to be set. (#1081),1,修复frozen异常实例无法设置__traceback__的运行时缺陷,no
+T1-007,test1,pytest,nodes: fix attribute name `fspath` -> `path` in `get_fslocation_from_item`,1,纠正节点位置函数误用 fspath 属性名的问题，改为 path，属产品代码修错。,no
+T1-012,test1,pytest,"Add longreprtext property to TestReport objects
+
+Related to #1790",0,为 TestReport 对象新增 longreprtext 属性，属 API/功能增强。,no
+T1-017,test1,requests,Update Comments & Magic Strings,0,更新注释与魔法字符串，属非功能代码清理,no
+T1-022,test1,pytest,"runner: correctly cleanup item _request/funcargs if an exception was reraised during call (e.g. KeyboardInterrupt)
+
+In my test suite, I have some objects that rely on garbage collection to
+be cleaned up correctly. This is not amazing, but it's how the code is
+structured for now. If I interrupt tests with Ctrl+C, or by manually
+raising KeyboardInterrupt in a test, these objects are not cleaned up
+any more.
+
+call_and_report re-raises Exit and KeyboardInterrupt, which breaks the
+cleanup logic in runtestprotocol that unsets the item funcargs (which is
+where my objects end up living as references, as they're passed in as
+fixtures).
+
+By just wrapping the entire block with try: ... finally: ..., cleanup
+works again as expected.
+
+Co-authored-by: Ran Benita <ran@unusedvar.com>",1,修复异常重抛时未清理_request/funcargs，影响对象回收的运行时缺陷。,no
+T1-027,test1,pytest,"Reject negative log_auto_indent values (#14586)
+
+* Reject negative log_auto_indent values
+
+* Changelog added",1,拒绝负数 log_auto_indent，修正无效配置的处理。,no
+T1-032,test1,pytest,Fix issue 2985.,1,修正 --pyargs 在符号链接目录下的模块定位。,no
+T1-037,test1,requests,"Added ability to check if missing trailing slash in path.
+
+Previously this URL would not work:
+
+    http://example.com?foo=bar
+
+But this URL would work:
+
+    http://example.com/?foo=bar
+
+Even though a slash is required for a valid URL, it is a common use case
+for the slash to be left out, so it would be a good idea to account for this.",0,新增容忍路径缺少末尾斜杠的能力，属功能增强，并非纠正既有缺陷。,no
+T1-042,test1,attrs,Fix to plural arguments in attr.s on_setattr docs (#699),0,仅修正 attr.s 的 on_setattr 文档中复数参数表述，属文档维护。,no
+T1-047,test1,pytest,"python: fix instance handling in static and class method tests
+
+and also fixes a regression in pytest 8.0.0 where `setup_method` crashes
+if the class has static or class method tests.
+
+It is allowed to have a test class with static/class methods which
+request non-static/class method fixtures (including `setup_method`
+xunit-fixture). I take it as a given that we need to support this
+somewhat odd scenario (stdlib unittest also supports it).
+
+This raises a question -- when a staticmethod test requests a bound
+fixture, what is that fixture's `self`?
+
+stdlib unittest says - a fresh instance for the test.
+
+Previously, pytest said - some instance that is shared by all
+static/class methods. This is definitely broken since it breaks test
+isolation.
+
+Change pytest to behave like stdlib unittest here.
+
+In practice, this means stopping to rely on `self.obj.__self__` to get
+to the instance from the test function's binding. This doesn't work
+because staticmethods are not bound to anything.
+
+Instead, keep the instance explicitly and use that.
+
+BTW, I think this will allow us to change `Class`'s fixture collection
+(`parsefactories`) to happen on the class itself instead of a class
+instance, allowing us to avoid one class instantiation. But needs more
+work.
+
+Fixes #12065.",1,修复pytest 8.0.0中setup_method遇静态或类方法测试崩溃及实例共享回归,no
+T1-052,test1,attrs,"Simplify badges
+
+Especially remove everything that's apparent from the GitHub UI.",0,简化项目徽章并移除README中冗余内容，属文档清理。,no
+T1-057,test1,requests,woops,0,仅修改 test_requests.py。,no
+T2-002,test2,pytest,Incorporate legend into main table,0,把图例并入主表格，属展示排版调整，未体现纠正错误,no
+T2-007,test2,requests,"merge headers, don't overwrite",1,将 headers 的覆盖改为合并，纠正既有请求头被错误覆盖的行为。,no
+T2-012,test2,attrs,De-dup typing examples names; fix PR template,0,去重类型示例名称并修正 PR 模板，均属文档及协作模板维护。,no
+T2-017,test2,attrs,"Explain that slotted classes don't support multiple inheritance
+
+Fixes #667
+
+Co-authored-by: Tin Tvrtković <tinchester@gmail.com>",0,补充slotted类不支持多重继承的文档说明，非运行修复,no
+T2-022,test2,requests,Update cookies.py,1,修正 Cookie 过期时间的整数转换及无效 max-age 的处理。,no
+T2-027,test2,attrs,Spread the gospel of -I,0,仅更新文档首页。,no
+T2-032,test2,attrs,"Make unique_filename not depend on repr. (#560)
+
+* Make unique_filename not depend on repr.
+
+For debugging purposes, when a method is created it needs to be put
+into a ""filename"".  This filename was generated using `repr(attrs)`
+however this meant that the filename could change every time the
+program was loaded depending on the whims of repr.  (In particular
+free functions and lambdas would include ids)
+
+This solves the problem by changing the name to be <attrs generated
+{method} {module}.{qualname}> If it should happen that the name is
+taken then -2 will be appended and incremented until a free filename
+is found.
+
+* Add tests
+
+* Fix tests and changelog",0,提高生成方法的虚拟文件名在进程间的稳定性。,no
+T2-037,test2,attrs,Clarify instance_of validator also takes tuples,0,仅澄清 instance_of 验证器也可接受元组，属文档说明补充。,no
+T2-042,test2,requests,Formatted the example to fix the color highlighting,0,仅调整示例格式以改善颜色高亮，属文档排版，不是运行时修错。,no
+T2-047,test2,pytest,"Use ""pytest"" on the CHANGELOG",0,仅调整CHANGELOG中pytest的称呼，属文档维护,no
+T2-052,test2,requests,Fixes issues #496 by having Response.ok catch all Requests exceptions.,1,让Response.ok捕获所有Requests异常，修复其错误状态的运行时行为。,no
+T2-057,test2,requests,"Fixes correct ""relative"" redirections. Example: http://digg.com/d1qIwX, which redirects to ""/news/story/A_Manifesto_How_to_Save_Media"", which requests transforms to: http://digg.com//news/story/A_Manifesto_How_to_Save_Media"" which results in an endless redirect loop.",1,修复相对重定向被拼成双斜杠 URL 导致无限重定向循环，属运行时错误,no
+T3-002,test3,pytest,"cacheprovider: fix some files in packages getting lost from --lf
+
+--lf has an optimization where it skips collecting Modules (python
+files) which don't contain failing tests. The optimization works by
+getting the paths of all cached failed tests and skipping the collection
+of Modules whose path is not included in that list.
+
+In pytest, Package nodes are Module nodes with the fspath being the file
+`<package dir>/__init__.py`. Since it's a Module the logic above
+triggered for it, and because it's an `__init__.py` file which is
+unlikely to have any failing tests in it, it is skipped, which causes
+its entire directory to be skipped, including any Modules inside it with
+failing tests.
+
+Fix by special-casing Packages to never filter. This means entire
+Packages are never filtered, the Modules themselves are always checked.
+It is reasonable to consider an optimization which does filter entire
+packages bases on parent paths etc. but this wouldn't actually save any
+real work so is really not worth it.",1,修复--lf跳过包__init__.py后遗漏包内失败测试文件的缓存缺陷,no
+T3-007,test3,requests,"Bump github/codeql-action from 3.24.0 to 3.25.0
+
+Bumps [github/codeql-action](https://github.com/github/codeql-action) from 3.24.0 to 3.25.0.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/e8893c57a1f3a2b659b6b55564fdfdbbd2982911...df5a14dc28094dc936e103b37d749c6628682b60)
+
+---
+updated-dependencies:
+- dependency-name: github/codeql-action
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",0,Dependabot 升级 github/codeql-action 3.24.0→3.25.0，属 CI/依赖维护。,no
+T3-012,test3,pytest,Add CHANGELOG entries,0,仅添加 CHANGELOG 条目，属发布文档维护，不改产品运行时行为。,no
+T3-017,test3,pytest,"testing: make conftest stuff check for pytester not testdir
+
+testdir uses pytester so this applies to it as well, but now includes
+pytester as well.",0,调整测试conftest对pytester的检查，属测试夹具维护,no
+T3-022,test3,pytest,"build(deps): bump twisted in /testing/plugins_integration
+
+Bumps [twisted](https://github.com/twisted/twisted) from 20.3.0 to 21.2.0.
+- [Release notes](https://github.com/twisted/twisted/releases)
+- [Changelog](https://github.com/twisted/twisted/blob/twisted-21.2.0/NEWS.rst)
+- [Commits](https://github.com/twisted/twisted/compare/twisted-20.3.0...twisted-21.2.0)
+
+Signed-off-by: dependabot[bot] <support@github.com>",0,Dependabot将测试集成依赖twisted从20.3.0升到21.2.0。,no
+T3-027,test3,attrs,Allow for posargs in tox,0,允许 tox 传入 posargs，属测试工具配置增强，非产品修复,no
+T3-032,test3,pytest,Connect string literals,0,合并断言警告字符串，文本内容相同。,no
+T3-037,test3,pytest,Remove compat.getfslineno,0,移除 compat.getfslineno 兼容辅助函数，属兼容层清理/重构而非修错。,no
+T3-042,test3,attrs,"Fix contribution guide
+
+Fix contributing guide some more",0,仅修订贡献指南文档，属文档维护，不涉及产品代码行为。,no
+T3-047,test3,requests,Fixed indenting issues,0,仅修正缩进问题，属代码格式整理,no
+T3-052,test3,attrs,Add newsfragment on state of NG APIs,0,添加NG API状态的新闻片段，属变更记录文档。,no
+T3-057,test3,requests,"Check that a filename is a basestring instance
+
+Instead of only checking one or another type of string-like object that
+we accept, let's be able to check both. Previously, we only checked if
+the filename was an instance of the native str type which on Python 2
+excluded unicode filenames and bytes-like filenames on Python 3.
+
+Fixes #2411",1,修复文件名类型检查仅认原生 str 而排除 unicode 或 bytes 文件名的问题,no
+T3-062,test3,pytest,Update doc/en/parametrize.rst,0,仅更新parametrize文档文件，属文档维护,no
+T3-067,test3,requests,removed deprecated while 1:,0,移除已弃用的 while 1 写法，属清理/现代化重构而非纠错。,no
+T3-072,test3,pytest,"[svn r38572] Move a bit into using high-level traceback interface instead of low-level one
+
+--HG--
+branch : trunk",0,将低层 traceback 调用改为高层接口，属内部实现重构，未见修错。,no
+T3-077,test3,pytest,"Merge pull request #14754, handle infinite relative tolerance for timedelta values",uncertain,说明仅提到 timedelta 的无限相对容差，未取得补丁，无法区分新增支持和计算错误。,yes
+T3-082,test3,pytest,Add explicit flag names for failed first and last failed,0,为失败首尾用例新增显式标志名，属CLI功能增强。,no
+T3-087,test3,requests,"512
+
+Signed-off-by: Kenneth Reitz <me@kennethreitz.org>",0,修改文档侧栏模板。,no
+T3-092,test3,requests,remove travis support,0,移除Travis支持，属CI配置清理,no
+T3-097,test3,requests,Fix broken link to Certifi,0,修复 Certifi 文档链接失效，属文档链接维护而非产品缺陷。,no
+T3-102,test3,pytest,"fixes issue113 - assertion represenation issue
+
+--HG--
+branch : trunk",1,修复断言表示（representation）错误，属产品输出行为缺陷。,no
+T3-107,test3,pytest,fix doc typo,0,修复文档拼写错误，非产品行为,no
+T3-112,test3,pytest,"[svn r38192] streamlining localhost optimization handling,
+and simplifying the test a bit.
+
+--HG--
+branch : trunk",0,精简localhost优化处理并简化测试，属重构清理。,no
+T3-117,test3,pytest,"[svn r38817] fix typo, make the promise less definite (it's ages old)
+
+--HG--
+branch : trunk",0,修正拼写并使文中的承诺表述更谨慎，属文档或注释文字维护,no
+T3-122,test3,pytest,"Allow custom fixture names for fixtures
+
+When defining a fixture in the same module as where it is used, the
+function argument shadows the fixture name, which a) annoys pylint and
+b) can lead to bugs where you forget to request a fixture into a test
+method.
+
+This allows one to define fixtures with a different name than the name
+of the function, bypassing that problem.",0,允许fixture使用自定义名称以避开同名遮蔽，属新增功能,no
+T3-127,test3,pytest,"[automated] Update plugin list (#11159)
+
+Co-authored-by: pytest bot <pytestbot@users.noreply.github.com>",0,自动更新插件列表，属文档/元数据例行维护，不是产品修错。,no
+T3-132,test3,pytest,Added lost space.,0,仅补回丢失的空格，属文字或格式修饰，未见产品运行时错误。,no
+T3-137,test3,pytest,Replace coveralls' badge by codecov's,0,替换README中的覆盖率徽章，属文档展示维护,no
+T3-142,test3,pytest,#dropthedot,0,将注释与说明中的 py.test 统一为 pytest。,no
+T3-147,test3,pytest,"Assume os.dup is always available
+
+The commit which added the checks for os.dup a15afb5e4879d68033a723129e6
+suggests it was done for Jython. But pytest doesn't support Jython
+anymore (Jython is Python 2 only).
+
+Furthermore, it looks like the faulthandler plugin (bundled in pytest
+and enabled by default) uses os.dup() unprotected and there have not
+been any complaints.
+
+So seems better to just remove these checks, and only add if someone
+with a legitimate use case complains.",0,移除已不支持的 Jython 所需的 os.dup 可用性检查，属清理重构,no
+T3-152,test3,requests,new tests!,0,仅新增测试，未提及修复产品代码或运行时错误,no
+T3-157,test3,attrs,"Remove pytest.deprecated_call() in TestAssoc::test_unknown (#1249)
+
+assoc() no longer raises a deprecation warning since commit
+22ae8473fb88d6e585b05c709e81e1a46398a649 but the 'with
+pytest.deprecated_call():' in that test was not removed then (in
+contrast with other test cases).
+
+Maybe this got unnoticed due to a pytest bug?
+In any case, using pytest 8+ (and keeping deprecated_call()) shows that
+no warning is raised and the test fails.
+
+Removing the upper bound on pytest in dev dependencies as tests now
+pass with pytest 8.0.
+
+Fix #1233.
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>",0,清理测试中过时的 deprecated_call 断言并放宽 pytest 开发依赖，属测试维护。,no
+T3-162,test3,pytest,"skipping: use pytest_runtest_call instead of pytest_pyfunc_call
+
+`@pytest.mark.xfail` is meant to work with arbitrary items, and there is
+a test `test_mark_xfail_item` which verifies this.
+
+However, the code for some reason uses `pytest_pyfunc_call` for the
+call phase check, which only works for Function items. The test
+mentioned above only passed ""accidentally"" because the
+`pytest_runtest_makereport` hook also runs a `evalxfail.istrue()` which
+triggers and evaluation, but conceptually it shouldn't do that.
+
+Change to `pytest_runtest_call` to make the xfail checking properly
+generic.",1,修正 xfail 检查误用仅适用于函数项的钩子，使其对任意项正确生效。,no
+T3-167,test3,requests,I'll have to manually add that to sphinx,0,提及需手动补充Sphinx文档，未涉及产品运行错误修复,no
+T3-172,test3,pytest,"Added tag 2.6.4 for changeset f03b6de8325f
+
+--HG--
+branch : pytest-2.6",0,为变更集添加2.6.4标签，属发布标记。,no
+T3-177,test3,pytest,hookspec: fix return type annotation of pytest_runtest_makereport,0,仅修正钩子规格的返回类型注解，属类型标注维护,no
+T3-182,test3,requests,from __future__ import absolute_imports,0,添加absolute_imports未来导入，属导入兼容性维护，无明确修错,no
+T3-187,test3,pytest,make some hookspec docstrings technically correct,0,使部分 hookspec 文档字符串表述更准确，属注释/文档维护。,no
+T3-192,test3,pytest,"doc: temporary workaround for pytest-pygments lexing error
+
+pytest-pygments doesn't yet recognize the skip reason in summary line
+added recently. Workaround it until we get to updating it.",0,仅为文档词法高亮不识别跳过原因作临时绕过，属文档呈现维护。,no
+T3-197,test3,pytest,Make a few stylistic improvements.,0,少量代码风格改进，非纠正运行错误,no
+T3-202,test3,requests,"Fix the smoke test in the face of UTF-16 surrogate pairs.
+
+If the random data starts with a UTF-16 BOM *and* the next two bytes are for a character in the `\ud800`-`\udfff` range decoding would fail. Small chance, but still possible.
+
+Extend it to check the UTF-8 error as well. The goal is to test that the guesser was *mostly* correct, and to verify the cases where it wasn't that it was to be expected. Most of all that the function doesn't buckle under wildly unexpected data.",0,修复冒烟测试对UTF-16代理对的误报并扩展检查，属测试维护。,no
+T3-207,test3,requests,"Copy cookie policy when copying a CookieJar
+
+Without it, the cookie policy would get lost while making a request.
+That would be invisible to the user if the default cookie policy wasn't
+changed, of course.",1,修复复制 CookieJar 时丢失 cookie policy 导致自定义策略下请求行为错误,no
+T3-212,test3,pytest,"fix issue127 improve pytest_addoption docs, add new config.getoption(name) method for consistency.",0,改进 pytest_addoption 文档并增加配置能力。,no
+T3-217,test3,attrs,ENH: bundle inspect.isclass to avoid paying the cost of inspect import.,0,明确标为 ENH，通过捆绑 isclass 避免 inspect 导入开销，属性能优化。,no
+T3-222,test3,requests,v0.10.0,0,说明仅为版本标识 v0.10.0，属发布或版本标记，未涉及缺陷修复。,no
+T3-227,test3,pytest,Remove space inside of dotted attribute,0,去除点分属性中间的空格，属文档标记或代码格式整理,no
+T3-232,test3,pytest,"Ensure final collected line doesn't include artifacts
+
+We sometimes would see the following line:
+collected 1 item s
+
+just because previous write to the terminal includes number of
+characters greater than 'collected 1 item'.",1,修复终端残留字符污染最终collected输出，属用户可见错误输出。,no
+T3-237,test3,requests,Python 3.3 has already been dropped (#4231),0,移除已弃用的 Python 3.3 支持，属兼容性清理维护,no
+T3-242,test3,requests,highway to the danger_mode,0,新增可选的立即抛错模式。,no
+T3-247,test3,pytest,"update regendocs
+
+--HG--
+branch : parametrized-fixture-override",0,更新自动生成的文档，属文档维护而非产品行为修复。,no
+T3-252,test3,requests,Update urllib to 1.8 (8a8c601bee),0,将 urllib 更新到 1.8，属依赖版本升级，不是本次产品代码修错。,no
+T3-257,test3,pytest,"install pygments for tests
+
+--HG--
+branch : trunk",0,仅为测试安装pygments依赖，属测试环境维护,no
+T3-262,test3,pytest,[automated] Update plugin list,0,自动更新插件列表，属文档或元数据维护。,no
+T3-267,test3,requests,Create .nojekyll,0,创建 .nojekyll 文件，属文档站点与部署配置,no
+T3-272,test3,attrs,"Update docs/examples.rst: add missing import statement for @frozen (#943)
+
+* Update docs/examples.rst: add missing import statement for @frozen
+
+* Update docs/examples.rst: change attr to attrs for frozen import statement
+
+* Fix an indention error in init.rst",0,仅在示例文档补@frozen导入并修缩进，属文档维护,no
+T3-277,test3,pytest,"[refactor] Introduce a TruncationBudget for assertion truncation (#14652)
+
+Bundle the (max_lines, max_chars) pair that the truncation machinery
+passes around into a small frozen, keyword-only TruncationBudget.
+_get_truncation_parameters now returns (should_truncate, budget) and
+_truncate_explanation takes the budget directly. Keyword-only
+construction means the two limits can never be silently swapped at a
+call site.
+
+The budget carries the truncation_limit_lines / truncation_limit_chars
+ini values verbatim (positive bounds the dimension, 0 leaves it
+unbounded) so there is no extra sentinel translation. Pure refactor:
+truncation behaviour, footer wording and hidden-line count are
+unchanged.",0,明确为纯重构：封装 TruncationBudget，截断行为、输出措辞和行数均不变。,no
+T3-282,test3,requests,stick .netrc auth in pipeline,0,将 .netrc 认证接入流水线，属新增支持或流程配置，未见纠错目的。,no
+T3-287,test3,pytest,use higher difference on timing,0,提高计时差异容忍度，属测试时序稳定性维护,no
+T3-292,test3,requests,Update docs/user/advanced.rst,0,更新用户高级用法文档，属文档维护。,no
+T3-297,test3,requests,Ensure Content-Length is a string.,1,将 Content-Length 转为请求头要求的字符串。,no

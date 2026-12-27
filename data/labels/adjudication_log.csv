@@ -1,0 +1,8 @@
+sample_id,set,initial_labels,final_label,reason,date
+P-003,pilot,rater_1=uncertain;rater_2=uncertain;rater_3=uncertain;rater_4=uncertain;rater_5=uncertain,1,修正 Python 2.6 下的哈希模块导入、导入钩子参数及警告接口调用，避免模块导入和接口调用失败。,2026-12-22
+P-013,pilot,rater_1=uncertain;rater_2=uncertain;rater_3=uncertain;rater_4=uncertain;rater_5=uncertain,1,txnode.py 将错误的 notify_internal 调用更正为 config.pytestplugins.notify_exception（原调用方法名错误），属缺陷修复；删除未用的 RobustRun 类及其测试为附带清理。,2026-12-22
+T1-010,test1,rater_5=uncertain,0,diff 主体为 cookies.py 补充 docstring、get_dict 签名改为可选参数，未修正既有错误逻辑（代码内遗留的 possible bug 注释未处理），属文档与接口增强，不构成缺陷修复。,2026-12-22
+T1-015,test1,rater_5=uncertain,1,修正 python.py 包前缀收集顺序与跳过条件（对应 issue #3796），并补充回归测试，属明确的缺陷修复。,2026-12-22
+T1-034,test1,rater_4=uncertain,0,仅将 RecentlyUsedContainer 的导入来源从内嵌 .packages.urllib3 改为顶层 urllib3，属依赖/打包结构调整；补丁未显示原路径存在运行失败，不构成缺陷修复。,2026-12-22
+T2-023,test2,rater_3=uncertain,0,该提交仅移除 build_method_pages 调用，按页面生成功能清理归类。提交说明未指出被修正的具体故障。,2026-12-22
+T3-077,test3,rater_2=uncertain,1,为 timedelta 的近似比较增加无穷大相对容差校验，避免无效输入触发误导性的 OverflowError。,2026-12-22

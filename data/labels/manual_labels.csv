@@ -1,0 +1,526 @@
+sample_id,set,manual_label,label_note
+P-001,pilot,1,slots 类重写闭包时跳过空单元，避免 ValueError。
+P-002,pilot,1,修复Python 3下files传入bytes值时触发的TypeError运行时错误
+P-003,pilot,1,修正 Python 2.6 下的哈希模块导入、导入钩子参数及警告接口调用，避免模块导入和接口调用失败。
+P-004,pilot,1,修正合并后 hooks 的相对导入及过时引用。
+P-005,pilot,0,修正PEP相关链接，属文档链接维护，未涉及运行行为
+P-006,pilot,0,仅补回错误提示中缺失的空格，属提示文案格式调整，不是运行时错误。
+P-007,pilot,0,弃用 repr_ns 并补充变更日志，属 API 清理/弃用而非纠错。
+P-008,pilot,0,仅为urllib3超时机制的原型实现，属于新功能探索
+P-009,pilot,0,仅实现 XML 控制字符失败场景的测试，属测试新增，非修复产品行为
+P-010,pilot,0,为NOTHING引入枚举以支持Literal类型标注，属类型增强。
+P-011,pilot,1,修正零长度数据的分块传输判断，避免同时设置冲突的长度信息。
+P-012,pilot,1,修复槽化类配合 cached_property 时未保留 AttributeError 的属性访问错误。
+P-013,pilot,1,txnode.py 将错误的 notify_internal 调用更正为 config.pytestplugins.notify_exception（原调用方法名错误），属缺陷修复；删除未用的 RobustRun 类及其测试为附带清理。
+P-014,pilot,1,修正Cache.warn未发出config警告的问题，属运行时诊断行为缺陷
+P-015,pilot,0,延迟编码请求数据、参数和文件，属于处理流程调整。
+P-016,pilot,0,修复mypy在terminal模块的检查错误，属静态类型维护。
+P-017,pilot,0,仅新增参数化测试的失败复现用例，未修复产品代码
+P-018,pilot,0,仅补充类型存根中缺失的 PythonTooOldError 声明，属类型接口维护。
+P-019,pilot,0,仅澄清 quickstart 中原始响应的读取方式，属文档说明完善。
+P-020,pilot,1,修复默认值不能用==比较时产生的错误，明确引用issue #585
+P-021,pilot,0,仅修正 sessions.py 中的用法示例，属文档示例维护，非产品运行时行为
+P-022,pilot,1,明确修复resolve_types处理子类时的缺陷。
+P-023,pilot,0,重排并拆分为两部分API文档，修复对象索引，属文档维护
+P-024,pilot,0,更新 GitHub Actions 工作流并设置 CodSpeed 模式，属 CI/基准配置维护。
+P-025,pilot,1,修正缺少 URL 协议时构造提示信息的字符串编码。
+P-026,pilot,1,修正证书校验条件，区分显式布尔值与其他参数。
+P-027,pilot,0,配置向 pytest-dev 发送 IRC 通知，属 CI 通知基础设施，非产品错误修复
+P-028,pilot,1,修复成员未初始化或被删除时__repr__崩溃，属运行时缺陷。
+P-029,pilot,0,拆分测试并处理弃用警告，属测试与警告清理
+P-030,pilot,1,捕获未知编码导致的 LookupError，回退到原始响应。
+P-031,pilot,0,忽略已编译文件，属版本库/构建产物管理，不修正运行时行为。
+P-032,pilot,0,仅修正文档中的收集示例，不涉及产品运行时行为
+P-033,pilot,0,适配 urllib3 新版异常接口。
+P-034,pilot,0,补充itemstart事件上报的测试，仅测试维护。
+P-035,pilot,0,仅为#1564补充变更日志条目，属文档维护
+P-036,pilot,1,找不到 cchardet 时回退到内置 chardet，避免导入失败。
+P-037,pilot,1,规避 PyPy 下 fixtures 收集时偶发 KeyError 崩溃，修产品运行时故障。
+P-038,pilot,0,强调attrs不剥夺控制权的理念说明，属文档表述调整
+P-039,pilot,0,改进 evolve 文档的修复方式，属文档调整，非产品代码修复
+P-040,pilot,0,改善 doctest 意外异常的回溯展示。
+P-041,pilot,0,仅处理 test_make.py 内的 Hypothesis 警告。
+P-042,pilot,1,修正 monkeypatch 对类级描述符的恢复。
+P-043,pilot,0,调整文档生成中 future.txt 位置与路径处理，修复链接/构建问题，非产品运行时。
+P-044,pilot,0,让JSON错误信息更具体，属提示信息增强而非纠错
+P-045,pilot,0,仅修改测试以避免 pyc 缓存并跳过不支持 python -m 的旧版本，属测试维护
+D-001,dev,1,修正生成的 __init__ 的全局命名空间，使 get_type_hints 能解析类型。
+D-002,dev,0,仅维护 test_requests.py 中的测试。
+D-003,dev,0,统一接受字典和二元组列表，主要目的是扩展可接受的参数形式。
+D-004,dev,0,修复intersphinx文档交叉引用，属文档构建维护。
+D-005,dev,0,仅调整 Makefile 构建任务。
+D-006,dev,0,仅为 trunk 重新生成 setup 与 readme，属构建及说明文档维护。
+D-007,dev,0,调整警告文案以建议使用安全协议，属提示体验改进，未纠正功能错误。
+D-008,dev,0,修正make_class文档示例中应检查C2类，属示例文档维护
+D-009,dev,0,pre-commit 钩子版本自动更新，属工具与 CI 依赖维护
+D-010,dev,0,内部doctest插件改用未弃用接口，属兼容性维护。
+D-011,dev,0,明确为文档修改，仅调整安装说明中关于pip的假设
+D-012,dev,1,向 loader.get_filename 传入模块名，修正导入器调用。
+D-013,dev,1,修复 Python 3.8 下闭包单元重写错误，属产品运行时兼容缺陷纠正。
+D-014,dev,0,只把changelog条目类别改为trivial，属发布记录维护
+D-015,dev,1,明确修复 __pre_init__、kw_only 与默认值同用时崩溃，属产品运行时错误修复
+D-016,dev,0,更新变更日志中的许可证元数据说明。
+D-017,dev,1,扩大find_source异常捕获，避免源查找错误导致运行失败
+D-018,dev,0,修改 setup.py 依赖版本语法。
+D-019,dev,0,仅修复 dataclass_transform 相关链接，属文档链接维护。
+D-020,dev,1,修复递归回溯帧含不可比较对象时触发的内部错误，引用#2459
+D-021,dev,0,修正版本管理或版本号，属打包发布维护，非运行时行为修复
+D-022,dev,0,明确为回退提交，按约定不因原标题内容判为修错。
+D-023,dev,0,适配pluggy命名并重命名钩子属性，属兼容性重构
+D-024,dev,0,在测试失败或中断时补充信息展示，属诊断输出增强，并非明确纠错。
+D-025,dev,0,修正 Azure Pipelines 配置中的重复名称。
+D-026,dev,0,将pre-commit自动更新改为每月执行，属开发工具配置调整
+D-027,dev,0,仅修正类型存根中的说明文字，属类型与文档维护，非运行时修改
+D-028,dev,1,修正生成的 repr 对嵌套类名称的处理。
+D-029,dev,0,仅更新用户指南 advanced.rst。
+D-030,dev,0,仅修正 init.rst 示例中的类型注解，属文档维护，不是运行时缺陷。
+D-031,dev,0,仅称 postbin 测试损坏，指向修复测试自身或外部测试服务，非产品行为修复。
+D-032,dev,1,修复 gevent 下认证与 Cookie 处理器的创建条件。
+D-033,dev,0,补充文档目录下的示例和检查脚本。
+D-034,dev,0,调整文档模块声明位置以消除重复符号，属文档维护。
+D-035,dev,1,修正CaseInsensitiveDict删除方法中与value有关的缺陷
+D-036,dev,0,更换测试用无效 URI，避免外部 httpbin 返回 500，属测试数据适配。
+D-037,dev,0,新增 unicode_is_ascii 工具函数，属功能新增而非纠正既有错误。
+D-038,dev,0,合并同一行的相邻字符串字面量，内容相同。
+D-039,dev,1,改为原子替换字节码文件，避免并发读取半写入的内容。
+D-040,dev,0,修正文档中的证书覆盖示例，非产品代码行为修复。
+D-041,dev,0,简化链接头拆分正则中的空格转义，匹配含义相同。
+D-042,dev,0,调整超时异常的处理策略，将超时纳入常规错误。
+D-043,dev,1,修正断言重写中关键字参数的调用方式。
+D-044,dev,0,为vendored库目录新增README提醒，属文档补充
+D-045,dev,0,用生成器重构重定向历史的收集过程。
+D-046,dev,1,修正多个模块级参数组合下的参数化行为。
+D-047,dev,1,修复#1027的Cookie保留问题，使Cookie始终持久保存
+D-048,dev,0,仅为暴露 finalizer 排序错误而新增测试，未修复产品行为。
+D-049,dev,0,仅修正文档示例中 fin 未注册 finalizer 导致无输出的问题并改进示例说明。
+D-050,dev,0,调整CodSpeed在tox中的CI任务与基准范围，属测试基础设施
+D-051,dev,0,仅添加变更日志条目，属文档维护
+D-052,dev,0,调整AppVeyor中PyPy安装条件，属CI配置维护。
+D-053,dev,1,修复importlib导入模式下含dataclasses或pickle模块时的报错
+D-054,dev,0,调整默认请求头配置。
+D-055,dev,0,修复 Mars 链接，属文档超链接维护，不涉及产品运行时行为。
+D-056,dev,1,纠正init_poolmanagers调用，使适配器能够正确反序列化
+D-057,dev,0,调整 CI 构建矩阵的失败取消策略并修复 YAML，属 CI 配置维护
+D-058,dev,0,让@frozen通过PEP-681类型检查，属静态类型适配而非运行时修复。
+D-059,dev,1,恢复attrs在Python 3.14的基本功能并修复#1326
+D-060,dev,0,明确为 PEP8 风格清理，属格式与代码规范维护，非运行时修错。
+T1-001,test1,1,修复 is_fully_escaped 漏判竖线为需转义字符，导致 rawmatch 误设、失败差异输出失真。
+T1-002,test1,1,修复frozen异常实例无法设置__traceback__的运行时缺陷
+T1-003,test1,0,主要为 slots 类新增 cached_property 支持，属新功能；中间修错服务于该功能
+T1-004,test1,0,修复若干链接，属文档或引用维护，未涉及产品行为。
+T1-005,test1,0,更新开发环境和工作流配置。
+T1-006,test1,1,修复 __init__ 实参未始终传入 __attrs_pre_init__ 的行为错误，不依赖默认配置。
+T1-007,test1,1,纠正节点位置函数误用 fspath 属性名的问题，改为 path，属产品代码修错。
+T1-008,test1,0,仅移除遗留的Charade引用，属废弃依赖痕迹清理
+T1-009,test1,1,明确修复自定义 eq 对象的哈希计算错误，属运行时错误结果修复
+T1-010,test1,0,diff 主体为 cookies.py 补充 docstring、get_dict 签名改为可选参数，未修正既有错误逻辑（代码内遗留的 possible bug 注释未处理），属文档与接口增强，不构成缺陷修复。
+T1-011,test1,0,仅将自己加入AUTHORS名单，属贡献者文档维护
+T1-012,test1,0,为 TestReport 对象新增 longreprtext 属性，属 API/功能增强。
+T1-013,test1,0,仅修复文档中的小错误，非产品运行时缺陷。
+T1-014,test1,0,给发布脚本的towncrier调用补build参数，属发布工具维护
+T1-015,test1,1,修正 python.py 包前缀收集顺序与跳过条件（对应 issue #3796），并补充回归测试，属明确的缺陷修复。
+T1-016,test1,0,仅调整行长以满足格式要求，属代码格式维护。
+T1-017,test1,0,更新注释与魔法字符串，属非功能代码清理
+T1-018,test1,0,拆分连接错误测试并更换已失效的测试 URL，属测试结构调整和维护。
+T1-019,test1,0,改进变更日志条目措辞，属文档编辑而非纠错。
+T1-020,test1,0,主体是新增深度校验器、is_callable及配套测试文档，非修错
+T1-021,test1,0,将 gzip 解码抽到 utils 复用。
+T1-022,test1,1,修复异常重抛时未清理_request/funcargs，影响对象回收的运行时缺陷。
+T1-023,test1,1,响应未指定编码时，流式解码改用推断编码，修正与 text() 不一致的行为。
+T1-024,test1,0,仅纠正文档中仍把 json 当属性使用的过时写法，属文档修订。
+T1-025,test1,0,删除 pytester 中重复的 _ensure_unconfigure 调用，因 parseconfig 已执行，属去重清理。
+T1-026,test1,0,仅修正文档中assertraises锚点的目标，属文档维护
+T1-027,test1,1,拒绝负数 log_auto_indent，修正无效配置的处理。
+T1-028,test1,0,仅修改 README。
+T1-029,test1,0,仅修正贡献指南中的链接。
+T1-030,test1,1,修复传入无效 UNC 路径时 extract_zipped_paths 死循环的运行时缺陷。
+T1-031,test1,0,为 make_class 新增 bases 参数，属功能扩展；Fixes #152 只表示关闭 issue。
+T1-032,test1,1,修正 --pyargs 在符号链接目录下的模块定位。
+T1-033,test1,0,修改 README 和文档首页。
+T1-034,test1,0,仅将 RecentlyUsedContainer 的导入来源从内嵌 .packages.urllib3 改为顶层 urllib3，属依赖/打包结构调整；补丁未显示原路径存在运行失败，不构成缺陷修复。
+T1-035,test1,1,修复faulthandler访问无encoding属性的sys.stderr引发的回归
+T1-036,test1,0,仅涉及 CalVer 的写法或说明，属版本命名或文档表述，不是运行时修错。
+T1-037,test1,0,新增容忍路径缺少末尾斜杠的能力，属功能增强，并非纠正既有缺陷。
+T1-038,test1,0,仅修复文档里的PDF链接，属文档维护
+T1-039,test1,1,修复展示异常时误把任意 RuntimeError 当作递归超限，纠正与 numpy 等的错误交互
+T1-040,test1,0,明确为澄清文档Quickstart的POST示例，属文档改进。
+T1-041,test1,0,消除文档示例中的弃用警告。
+T1-042,test1,0,仅修正 attr.s 的 on_setattr 文档中复数参数表述，属文档维护。
+T1-043,test1,1,恢复验证器可哈希性及 Attribute.default/validator，并补齐导出，纠正兼容性回归。
+T1-044,test1,0,将冻结函数从genscript.py迁至新模块freeze_support.py，属模块重组
+T1-045,test1,0,修正快速入门中的打印示例。
+T1-046,test1,0,记录缺少git标签时的失败模式，属开发文档补充。
+T1-047,test1,1,修复pytest 8.0.0中setup_method遇静态或类方法测试崩溃及实例共享回归
+T1-048,test1,0,修复文档集图标显示，属文档站点外观维护，不涉及产品运行时行为。
+T1-049,test1,0,澄清 slotted classes 的 __subclasses__ 行为，属文档说明完善。
+T1-050,test1,1,修复asdict对含namedtuple的类启用retain_collection_types时的TypeError
+T1-051,test1,1,修复认证模块的语法错误，恢复模块加载。
+T1-052,test1,0,简化项目徽章并移除README中冗余内容，属文档清理。
+T1-053,test1,1,纠正证书文件识别逻辑并解决#1046，属产品行为修复
+T1-054,test1,1,生成失败回溯时应用用户指定的 tbstyle。
+T1-055,test1,0,仅更新 release-process.rst 发布流程文档，与产品运行时行为无关。
+T1-056,test1,0,消除GitHub Actions警告，属CI配置维护而非产品运行修复
+T1-057,test1,0,仅修改 test_requests.py。
+T1-058,test1,1,修复2.6回归：禁用输出捕获时capsys/capfd失效，属产品运行时纠错。
+T1-059,test1,1,调整响应钩子的分派位置，修正其执行时机。
+T1-060,test1,0,说明因超时被视为普通错误而修复全部测试，属测试适配维护。
+T2-001,test2,0,删除空的 async.py 文件。
+T2-002,test2,0,把图例并入主表格，属展示排版调整，未体现纠正错误
+T2-003,test2,0,扩展 pytest.raises 对异常 __notes__ 的匹配能力，属新增支持或增强
+T2-004,test2,0,改进why部分的文档说明，属文档维护。
+T2-005,test2,1,将无文件描述符时的异常改为符合文件接口的 UnsupportedOperation。
+T2-006,test2,1,修正 slots 类中 super() 和 __class__ 失效的问题。
+T2-007,test2,1,将 headers 的覆盖改为合并，纠正既有请求头被错误覆盖的行为。
+T2-008,test2,0,为与其他strict_选项一致而重命名配置项并保留别名，属增强/重构
+T2-009,test2,0,重组“How to invoke pytest”指南，属文档结构调整
+T2-010,test2,1,修补另一处代理选择逻辑的使用点，延续对运行时逻辑的纠错。
+T2-011,test2,0,调整行为准则文件位置。
+T2-012,test2,0,去重类型示例名称并修正 PR 模板，均属文档及协作模板维护。
+T2-013,test2,0,让不支持的旧式类以更明确的信息失败，属错误提示体验改进而非修复功能错误。
+T2-014,test2,1,不再用__qualname__覆盖生成方法的__name__，纠正错误命名行为
+T2-015,test2,0,仅更新高级文档中的 Twitter 流示例以适配 OAuth，属文档维护
+T2-016,test2,0,修改 Makefile 及作者名单，属于依赖维护流程。
+T2-017,test2,0,补充slotted类不支持多重继承的文档说明，非运行修复
+T2-018,test2,1,为 Python 2.5 认证处理器初始化重试计数。
+T2-019,test2,0,仅设置 towncrier 的变更日志注释，属发布/文档元数据维护。
+T2-020,test2,0,Furo主题在非HTML文档构建时报错，属文档主题/构建维护
+T2-021,test2,0,修正文字时态或措辞，属文档编辑，非产品运行行为
+T2-022,test2,1,修正 Cookie 过期时间的整数转换及无效 max-age 的处理。
+T2-023,test2,0,该提交仅移除 build_method_pages 调用，按页面生成功能清理归类。提交说明未指出被修正的具体故障。
+T2-024,test2,0,仅修正项目长描述文本，属文档或打包元数据维护，不是运行时修复。
+T2-025,test2,1,evolve 跳过不参与初始化的属性并处理私有参数名。
+T2-026,test2,0,仅把Parser.parse移到相近位置并补docstring，属整理和注释
+T2-027,test2,0,仅更新文档首页。
+T2-028,test2,0,适配 pluggy 的包结构变更以过滤回溯。
+T2-029,test2,0,修复pytest自身测试对pexpect 3.0的兼容性，属测试维护
+T2-030,test2,0,仅修正概述内容，属文档文字维护，未见产品运行时错误。
+T2-031,test2,1,将 Basic 认证头转为原生字符串，修正字节串与文本拼接问题。
+T2-032,test2,0,提高生成方法的虚拟文件名在进程间的稳定性。
+T2-033,test2,0,现代化 tox 配置并修正覆盖率路径与变量名，属测试工具与 CI 维护
+T2-034,test2,0,修复贡献指南链接，属文档维护。
+T2-035,test2,0,纠正schema与scheme术语拼写，属文字修正而非运行错误
+T2-036,test2,1,修复 pytest 错误加载同级 conftest.py 的行为，测试整理仅为次要事项。
+T2-037,test2,0,仅澄清 instance_of 验证器也可接受元组，属文档说明补充。
+T2-038,test2,1,请求超时时抛出Timeout，纠正超时未按异常上报的运行时行为
+T2-039,test2,0,删除将由后续 event 分支提交重新提供的目录，属代码库清理重组
+T2-040,test2,0,继续改造Makefile重写导入，属构建工具维护。
+T2-041,test2,0,新增xfail测试展示非传播logger的日志捕获缺陷，非产品修复
+T2-042,test2,0,仅调整示例格式以改善颜色高亮，属文档排版，不是运行时修错。
+T2-043,test2,1,将过期的 charade 模块引用改为实际打包的 chardet。
+T2-044,test2,0,仅将vendored urllib3更新到新版本，属依赖升级
+T2-045,test2,0,更新 HISTORY.rst。
+T2-046,test2,1,修正 Python 2 下异常回溯及崩溃位置的生成。
+T2-047,test2,0,仅调整CHANGELOG中pytest的称呼，属文档维护
+T2-048,test2,0,改用 signal.alarm() 处理 Python 2 超时，属实现机制调整，未称在纠错。
+T2-049,test2,0,优化 docstring 格式并修复生成 py 库 API 文档时的 IOError，属文档工具维护。
+T2-050,test2,1,修复py2.5与PyPy环境下的语法错误，属产品兼容性缺陷
+T2-051,test2,1,明确修复存在多个同名父节点时 a::b::c 收集解析错误，属产品缺陷
+T2-052,test2,1,让Response.ok捕获所有Requests异常，修复其错误状态的运行时行为。
+T2-053,test2,0,小幅调整CHANGELOG，属发布文档维护
+T2-054,test2,0,仅更新项目路线图，属规划文档维护，与产品运行时缺陷无关。
+T2-055,test2,0,让 pytest_runtest_setup 能访问 funcargs，属能力开放/增强，并非明确修错。
+T2-056,test2,0,修复并简化文档CI配置，属文档CI维护
+T2-057,test2,1,修复相对重定向被拼成双斜杠 URL 导致无限重定向循环，属运行时错误
+T2-058,test2,0,仅标记v0.8.6版本，属发布活动。
+T2-059,test2,0,将zope调整为半可选测试依赖，属测试依赖维护
+T2-060,test2,0,修正 tox 的 py33-pexpect 测试环境配置，属测试/CI 配置维护。
+T3-001,test3,0,新增测试函数返回非 None 时的警告，属诊断功能增强而非纠正错误。
+T3-002,test3,1,修复--lf跳过包__init__.py后遗漏包内失败测试文件的缓存缺陷
+T3-003,test3,0,仅整理 test_make.py 的测试实现。
+T3-004,test3,0,移除误留的调试打印，属清理而非修复产品缺陷。
+T3-005,test3,0,仅修正mypy类型检查问题，属静态检查维护
+T3-006,test3,1,修复重写字节码写入遇 EPERM 时未处理的产品运行时错误。
+T3-007,test3,0,Dependabot 升级 github/codeql-action 3.24.0→3.25.0，属 CI/依赖维护。
+T3-008,test3,0,仅更新parametrize.rst文档，不涉及产品运行时修复
+T3-009,test3,0,仅修正文档拼写并由母语者润色，属文档维护
+T3-010,test3,0,忽略.cache目录，属版本控制配置维护。
+T3-011,test3,0,将变更日志改为rst并新增rst-lint检查，属文档与检查维护
+T3-012,test3,0,仅添加 CHANGELOG 条目，属发布文档维护，不改产品运行时行为。
+T3-013,test3,0,移除旧 macOS 运行器，属 CI 测试环境配置清理。
+T3-014,test3,0,将_runtest_for_main内联以减少开销并提升清晰度，属重构/性能
+T3-015,test3,0,微优化 hash(node) 以省去函数调用提速，属性能优化而非修错
+T3-016,test3,0,pre-commit自动更新pyupgrade等钩子版本，属工具依赖升级。
+T3-017,test3,0,调整测试conftest对pytester的检查，属测试夹具维护
+T3-018,test3,0,仅由 pre-commit 自动升级 black 版本，属工具和依赖维护，非产品修错。
+T3-019,test3,1,让 wrap_session 以 notify_exception 处理 exit.Exception，修复未妥善处理的运行时异常路径。
+T3-020,test3,0,改为在CI中由wheel构建sdist，属构建发布流程配置
+T3-021,test3,1,明确修复 Python 3.10.0 下 NodeId 缓存缺失引发 AttributeError 和启动崩溃
+T3-022,test3,0,Dependabot将测试集成依赖twisted从20.3.0升到21.2.0。
+T3-023,test3,0,仅新增失败的历史覆盖回归测试，未修复产品行为
+T3-024,test3,0,仅统一标题首字母大写并调整若干用词，属文案与排版维护。
+T3-025,test3,0,仅添加注释，不改变产品运行时行为。
+T3-026,test3,0,只为RecordedWarning补changelog和文档说明，属文档维护
+T3-027,test3,0,允许 tox 传入 posargs，属测试工具配置增强，非产品修复
+T3-028,test3,0,重构文档并切换RTD主题、删减推荐语，属文档改进。
+T3-029,test3,0,移除未使用的Source多段参数支持以简化代码，属清理重构
+T3-030,test3,1,修复不同根目录下用 --pyargs 运行时测试项 parent.nodeid 为空的错误。
+T3-031,test3,1,将重定向历史恢复为约定的元组类型。
+T3-032,test3,0,合并断言警告字符串，文本内容相同。
+T3-033,test3,0,仅改进顶层 docstring，属文档与注释维护
+T3-034,test3,1,恢复显示未由 PDB 调试的失败与错误回溯。
+T3-035,test3,0,使py.log.APIWARN可供调用，属接口开放而非修错
+T3-036,test3,0,升级插件集成测试环境中的 twisted 依赖，属依赖维护而非产品修复。
+T3-037,test3,0,移除 compat.getfslineno 兼容辅助函数，属兼容层清理/重构而非修错。
+T3-038,test3,0,调整 tox 配置格式。
+T3-039,test3,0,为适配 pluggy 1.3 的类型标注以通过 mypy，属类型与静态检查维护
+T3-040,test3,0,仅用Black格式化代码，属格式维护。
+T3-041,test3,0,统一空格格式并替换部分&nbsp;，属格式整理
+T3-042,test3,0,仅修订贡献指南文档，属文档维护，不涉及产品代码行为。
+T3-043,test3,0,补充 slots=True 与 monkeypatching 的解释，属文档说明而非产品行为修复。
+T3-044,test3,0,将Interrupted异常类从Session移出，属代码结构调整，未提修错
+T3-045,test3,0,简化 Travis CI 配置为 tox 环境变量，属 CI 维护
+T3-046,test3,0,为详细解释新增“not in”提示并调整摘要宽度，属输出增强。
+T3-047,test3,0,仅修正缩进问题，属代码格式整理
+T3-048,test3,0,为 25.1.0 发布做准备，属版本发布维护，不是缺陷修复。
+T3-049,test3,0,仅称改进测试，属测试自身维护，未涉及产品行为纠正。
+T3-050,test3,0,仅在冒号后添加空格，属格式/文案润色
+T3-051,test3,0,新增 FAQ 文档，非产品代码或运行时行为修改
+T3-052,test3,0,添加NG API状态的新闻片段，属变更记录文档。
+T3-053,test3,0,仅新增功能说明用新闻片段文件，属文档维护
+T3-054,test3,0,移除 TestrunFinish 事件类，属清理或接口精简，未见纠正错误。
+T3-055,test3,0,新增 --noconftest 命令行选项，属功能新增。
+T3-056,test3,0,修正关闭过期issue工作流的标签配置，属GitHub自动化CI维护
+T3-057,test3,1,修复文件名类型检查仅认原生 str 而排除 unicode 或 bytes 文件名的问题
+T3-058,test3,0,全项目去除行尾空白以保持差异整洁，属格式清理。
+T3-059,test3,0,为参数化标记PR补充变更日志，属文档维护
+T3-060,test3,0,仅在插件列表中新增 nuts 项目链接，属文档收录更新。
+T3-061,test3,0,在 Coverage 下运行 Python 3.14，属 CI/测试配置扩展。
+T3-062,test3,0,仅更新parametrize文档文件，属文档维护
+T3-063,test3,0,回退 CI 工作流中访问令牌的切换，按规则 revert 判 0，且属 CI 配置
+T3-064,test3,0,将tmpdir移至legacypath插件，属内部重构与弃用安排。
+T3-065,test3,0,修改快速入门文档。
+T3-066,test3,0,完善 match_args 功能说明与实现细节。
+T3-067,test3,0,移除已弃用的 while 1 写法，属清理/现代化重构而非纠错。
+T3-068,test3,1,修复右侧列表比左侧长时出现的错误，明确为既有逻辑缺陷
+T3-069,test3,0,使失败加载模块的提示可点击，属输出交互体验增强，非纠正错误
+T3-070,test3,0,调整tox透传COVERAGE环境变量以支持覆盖率配置，属测试工具配置。
+T3-071,test3,0,过滤显示为 0.00 秒的耗时项，属于展示优化。
+T3-072,test3,0,将低层 traceback 调用改为高层接口，属内部实现重构，未见修错。
+T3-073,test3,0,仅为大整数 approx 比较及断言输出新增测试，属测试扩充。
+T3-074,test3,0,根据3.0.0发布更新HOWTORELEASE发布流程文档，属文档维护
+T3-075,test3,0,仅更新变更日志，属文档维护
+T3-076,test3,0,为新CLI选项补变更日志，属文档维护。
+T3-077,test3,1,为 timedelta 的近似比较增加无穷大相对容差校验，避免无效输入触发误导性的 OverflowError。
+T3-078,test3,0,明确为文档中 rootdir 章节的修订，属文档维护，不是产品行为修复。
+T3-079,test3,0,仅微调注释，不涉及产品运行行为。
+T3-080,test3,0,恢复测试test_source_multiline_block的格式，属测试自身维护
+T3-081,test3,0,仅修正测试名称，属测试自身维护
+T3-082,test3,0,为失败首尾用例新增显式标志名，属CLI功能增强。
+T3-083,test3,0,新增codspeed导入耗时基准测试，属性能基准建设
+T3-084,test3,0,改进多行错误信息续行的展示。
+T3-085,test3,0,补充 contextlib.closing 的文档，属文档维护。
+T3-086,test3,0,将SVG移入.github并改用原始URL引用，属文档资源与仓库维护
+T3-087,test3,0,修改文档侧栏模板。
+T3-088,test3,1,处理临时目录残留并修正盒式运行计数。
+T3-089,test3,0,3.0.7发布后的收尾处理，属发布维护
+T3-090,test3,0,移除文档的 Django intersphinx 映射，属文档构建配置维护，非产品缺陷。
+T3-091,test3,0,将 Session 和 Package 的公共代码迁至 FSCollector，属去重重构。
+T3-092,test3,0,移除Travis支持，属CI配置清理
+T3-093,test3,0,仅修正注释中的拼写错误，属注释维护
+T3-094,test3,0,初始化项目结构及开发配置。
+T3-095,test3,0,为fixtures.py及相关代码添加类型注解，属类型维护
+T3-096,test3,0,新增通过 -p 重新启用已禁用插件的功能。
+T3-097,test3,0,修复 Certifi 文档链接失效，属文档链接维护而非产品缺陷。
+T3-098,test3,0,仅修正changelog，属发布文档维护
+T3-099,test3,0,重构 junitxml 统计生成并改用 node 标签，属重构而非明确修错
+T3-100,test3,0,增加指向Python日志级别文档的链接，属文档增强。
+T3-101,test3,0,将贡献者加入作者名单，属致谢文档维护
+T3-102,test3,1,修复断言表示（representation）错误，属产品输出行为缺陷。
+T3-103,test3,0,清理文档代码块样式，属文档格式维护。
+T3-104,test3,0,调整文档主题样式。
+T3-105,test3,0,更新 close-issues 工作流并移除令牌引用，属 CI 自动化维护
+T3-106,test3,0,扩展对 trial 的 skip、xfail 和 pdb 支持。
+T3-107,test3,0,修复文档拼写错误，非产品行为
+T3-108,test3,0,仅在文档中补充值为 None 的参数不会随请求发送的说明，属文档维护。
+T3-109,test3,0,新增文档相对链接环境变量及文档生成脚本，属文档工具功能增强。
+T3-110,test3,1,不再假定SysCapture的tmpfile必为BytesIO，纠正对参数的错误假设
+T3-111,test3,0,仅删除 fixture.rst 中的冗余词，属文档措辞维护
+T3-112,test3,0,精简localhost优化处理并简化测试，属重构清理。
+T3-113,test3,0,明确为doc，仅补充pytest_collection需设置session.items的说明
+T3-114,test3,0,仅删除不必要的导入，属代码清理，不是运行时错误修复。
+T3-115,test3,1,修复 Windows 路径仅大小写不同时重复导入 conftest 导致选项重复注册异常。
+T3-116,test3,0,补充 SECURITY.md 中的警示说明。
+T3-117,test3,0,修正拼写并使文中的承诺表述更谨慎，属文档或注释文字维护
+T3-118,test3,0,将nodekeywords移到标记结构中，属内部结构重构。
+T3-119,test3,0,调整Travis的py37任务及pexpect与xdist配置，属CI维护
+T3-120,test3,0,升级插件集成环境中的 pytest-asyncio 依赖，属依赖维护而非产品修复。
+T3-121,test3,0,在集成测试中升级 pytest-rerunfailures 16.5→16.6，属依赖维护。
+T3-122,test3,0,允许fixture使用自定义名称以避开同名遮蔽，属新增功能
+T3-123,test3,0,开始编写文档，属文档工作，非产品行为修改
+T3-124,test3,0,删除异步发送函数中的调试打印。
+T3-125,test3,0,移除文档主题中的调试脚本。
+T3-126,test3,0,准备 3.6.3 版本发布，属发布流程维护，不是产品缺陷修复。
+T3-127,test3,0,自动更新插件列表，属文档/元数据例行维护，不是产品修错。
+T3-128,test3,1,修复多次调用caplog.set_level后handler级别恢复错误的运行时缺陷
+T3-129,test3,0,更新版本历史。
+T3-130,test3,0,新增编码主题的快速入门文档。
+T3-131,test3,0,补上test_mod(e)调用中缺失的字母e，属测试拼写维护
+T3-132,test3,0,仅补回丢失的空格，属文字或格式修饰，未见产品运行时错误。
+T3-133,test3,0,摘取并补充 8.4.1 发布说明，属发布/文档维护。
+T3-134,test3,1,解压器传入空字节串，避免传入文本类型。
+T3-135,test3,0,移除 URI 反转义中多余的异常包装。
+T3-136,test3,0,新增Session.startpath并为startdir弃用改属性，属API重构新增。
+T3-137,test3,0,替换README中的覆盖率徽章，属文档展示维护
+T3-138,test3,0,移动网关管理代码并新增插件钩子，属重构与扩展能力，不是缺陷修复。
+T3-139,test3,0,移除 logging_at_level 上下文管理器，属内部代码清理/重构。
+T3-140,test3,1,清除 URL 两端空白，修正请求地址解析。
+T3-141,test3,0,采用改进的版本管理或版本号方式，属打包发布维护
+T3-142,test3,0,将注释与说明中的 py.test 统一为 pytest。
+T3-143,test3,0,记录并重构runtest钩子调用及输出捕获，属内部整理
+T3-144,test3,1,修复 showlocals 与详细输出下 repr 出错时的异常处理，属运行时缺陷。
+T3-145,test3,0,允许 Class.from_parent 向构造函数转发自定义参数，属功能扩展与一致性改进。
+T3-146,test3,1,避免 doctest 收集错误执行有效的 setup.py。
+T3-147,test3,0,移除已不支持的 Jython 所需的 os.dup 可用性检查，属清理重构
+T3-148,test3,0,调整 SVN 认证测试以适配 Python 2.7 的文本输入。
+T3-149,test3,0,修正文档构建依赖中regendoc仓库位置，属文档工具维护
+T3-150,test3,0,为 2.8.4 发布重新生成文档，属文档及发布维护。
+T3-151,test3,0,仅为设置 __getattr__ 的类新增测试，属测试补充。
+T3-152,test3,0,仅新增测试，未提及修复产品代码或运行时错误
+T3-153,test3,0,调整目录收集的默认排除范围。
+T3-154,test3,0,改用公共API添加配置清理，避免访问私有内部，属清理重构。
+T3-155,test3,0,添加覆盖率排除注释。
+T3-156,test3,0,移除 terminalwriter 未使用的属性，属死代码清理，非修错。
+T3-157,test3,0,清理测试中过时的 deprecated_call 断言并放宽 pytest 开发依赖，属测试维护。
+T3-158,test3,0,自动更新插件列表，属文档或元数据维护
+T3-159,test3,1,修正匹配时遗漏父节点名称的问题，排除 Instance 节点。
+T3-160,test3,0,为随机失败的test_export补充调试信息，属测试维护。
+T3-161,test3,0,Dependabot升级测试集成插件的anyio依赖，属依赖维护
+T3-162,test3,1,修正 xfail 检查误用仅适用于函数项的钩子，使其对任意项正确生效。
+T3-163,test3,0,修复行尾空白错误，属格式/lint 维护而非产品缺陷。
+T3-164,test3,0,仅将自己加入作者文件，属作者名单元数据维护
+T3-165,test3,0,为 --cache-show 新增 glob 参数支持，属新功能
+T3-166,test3,0,新增doctest_encoding和junit_suite_name两个配置项，属功能新增。
+T3-167,test3,0,提及需手动补充Sphinx文档，未涉及产品运行错误修复
+T3-168,test3,0,仅在 CHANGELOG 补充 yield 测试说明，属文档维护，不是产品修复。
+T3-169,test3,0,仅更新 writing_plugins 文档，未涉及产品运行时行为。
+T3-170,test3,0,只为issue 179新增预期失败测试，未包含缺陷修复
+T3-171,test3,0,添加项目源码与文档链接，属项目元数据与文档维护
+T3-172,test3,0,为变更集添加2.6.4标签，属发布标记。
+T3-173,test3,0,合并7.1.0发布准备提交，属发布维护
+T3-174,test3,0,升级内嵌 urllib3 到含 SSL 修复的主干版本，属依赖升级而非自身修错。
+T3-175,test3,0,将发布分支版本管理切回 1.0.x，属发布/版本维护。
+T3-176,test3,1,缺失编码头时直接返回原始数据，避免无效解码。
+T3-177,test3,0,仅修正钩子规格的返回类型注解，属类型标注维护
+T3-178,test3,0,更新历史并替换旧的charade名称引用，属文档与命名清理。
+T3-179,test3,0,自动升级ruff、zizmor与mypy等pre-commit工具版本，属工具链维护
+T3-180,test3,0,明确为回退此前改动，按规范 revert 不判为缺陷修复。
+T3-181,test3,0,修正 CHANGELOG 顶部版本号，属发布记录/文档维护。
+T3-182,test3,0,添加absolute_imports未来导入，属导入兼容性维护，无明确修错
+T3-183,test3,0,仅为 FixtureLookupError.formatrepr 增加内部断言，属防御性加固而非明确修错
+T3-184,test3,0,仅更新版本历史。
+T3-185,test3,0,在两个测试中删除PYTHONBREAKPOINT环境变量，属测试隔离维护
+T3-186,test3,0,将允许但不符合 RFC 的 cookie 键字符移入独立字符串，属重构整理。
+T3-187,test3,0,使部分 hookspec 文档字符串表述更准确，属注释/文档维护。
+T3-188,test3,0,仅为默认 MRO 收集行为补充测试。
+T3-189,test3,0,新增 GitHub Action 自动执行 lint，属 CI 配置
+T3-190,test3,1,仅在生成有效 Cookie 值时写入请求头。
+T3-191,test3,0,重命名pdb模块并同步调整单元测试，属重构与测试维护
+T3-192,test3,0,仅为文档词法高亮不识别跳过原因作临时绕过，属文档呈现维护。
+T3-193,test3,1,修正捕获机制保存文件描述符的时机并检测无效描述符。
+T3-194,test3,0,仅改善标点符号，属文字润色
+T3-195,test3,0,自动更新插件列表，属文档与元数据维护
+T3-196,test3,1,修复.json()随编码设置抛出不同异常类型的不一致运行时行为。
+T3-197,test3,0,少量代码风格改进，非纠正运行错误
+T3-198,test3,1,修复 Python 2 下处理文档字符串中 doctest 时的解码错误，属运行时缺陷。
+T3-199,test3,0,将不重要的错误处理代码移入独立函数，属代码整理重构。
+T3-200,test3,0,继续改进pytest.raises的错误提示并调整相关测试，属体验改进
+T3-201,test3,0,修改文档构建配置。
+T3-202,test3,0,修复冒烟测试对UTF-16代理对的误报并扩展检查，属测试维护。
+T3-203,test3,0,仅更新变更日志，属文档维护
+T3-204,test3,0,仅在 contact.rst 补充 GitHub Discussions 联系方式，属文档更新。
+T3-205,test3,0,pre-commit 自动升级 black/autoflake 并应用自动修复，属工具版本/格式维护。
+T3-206,test3,1,修复比较dataclass/attrs类时断言解释访问字段导致AttributeError或误判相同
+T3-207,test3,1,修复复制 CookieJar 时丢失 cookie policy 导致自定义策略下请求行为错误
+T3-208,test3,0,增加通过 conftest 覆盖默认会话的途径。
+T3-209,test3,0,修正paramters到parameters的拼写错误，非缺陷修复
+T3-210,test3,0,仅移动 CHANGELOG 条目到 3.0.8 段落，属发布文档整理，非产品修复。
+T3-211,test3,0,仅标注版本号 v2.2.1，属发布/版本标记，未体现缺陷修复。
+T3-212,test3,0,改进 pytest_addoption 文档并增加配置能力。
+T3-213,test3,0,仅修正问题链接，属文档与链接维护
+T3-214,test3,0,纠正setupttools拼写为setuptools，属拼写维护。
+T3-215,test3,0,合并src与testing的mypy检查以完善类型检查，属静态检查维护
+T3-216,test3,0,仅在作者名单补充署名，属项目元数据维护，与产品缺陷无关。
+T3-217,test3,0,明确标为 ENH，通过捆绑 isclass 避免 inspect 导入开销，属性能优化。
+T3-218,test3,0,轻微清理并集中设置sep的位置，属重构整洁而非纠错
+T3-219,test3,0,改用字典消除 autouse fixture 收集的二次复杂度，属性能优化
+T3-220,test3,0,让typing测试可导入以获得命名空间，属测试组织维护。
+T3-221,test3,0,新增absolutepath()作为Path.resolve()替代接口，属功能新增
+T3-222,test3,0,说明仅为版本标识 v0.10.0，属发布或版本标记，未涉及缺陷修复。
+T3-223,test3,0,仅为 indirect 参数传入坏值新增测试，属测试补充。
+T3-224,test3,1,修复另两处使用capturing的代码，属捕获运行时问题修正，细节较少
+T3-225,test3,0,仅为 capture fixtures 返回值添加类型注解，属类型维护
+T3-226,test3,0,修正文档网站链接至readthedocs，属文档维护。
+T3-227,test3,0,去除点分属性中间的空格，属文档标记或代码格式整理
+T3-228,test3,0,明确为拼写和语法修正，属文字/文档维护，不是产品运行时修错。
+T3-229,test3,0,因仓库迁移更新网站侧栏链接，属站点/文档维护。
+T3-230,test3,0,仅补充-W与filterwarnings区别的文档说明，非产品运行修复
+T3-231,test3,0,恢复对 Gevent 和 Eventlet 的支持。
+T3-232,test3,1,修复终端残留字符污染最终collected输出，属用户可见错误输出。
+T3-233,test3,0,将贡献者加入AUTHORS名单，属文档维护
+T3-234,test3,1,修复 pytest 对测试方法中仅位置参数的处理错误，属运行时行为缺陷。
+T3-235,test3,0,修正文档中的小拼写错误，属文档维护非产品缺陷。
+T3-236,test3,1,修复monkeypatch.setenv使用字符串且raising=False时的错误，引用#746
+T3-237,test3,0,移除已弃用的 Python 3.3 支持，属兼容性清理维护
+T3-238,test3,0,改用py.builtin._basestring，属内部兼容性清理，未称修复错误。
+T3-239,test3,0,更换文档侧栏Logo，属文档展示维护
+T3-240,test3,0,明确为修复不稳定的测试，属测试自身维护，不是产品缺陷修复。
+T3-241,test3,0,将部分 fill fixture 验收测试内容移到示例脚本目录，属测试/示例整理。
+T3-242,test3,0,新增可选的立即抛错模式。
+T3-243,test3,0,清理 setup.py 打包配置。
+T3-244,test3,0,优化关键字参数报错文案并隐藏内部回溯。
+T3-245,test3,0,为1.0.1变更集添加版本标签，属发布维护
+T3-246,test3,0,仅在 API 文档补充 Timeout 异常以使引用可链接，属文档维护。
+T3-247,test3,0,更新自动生成的文档，属文档维护而非产品行为修复。
+T3-248,test3,0,仅删除未使用的文件，属清理维护
+T3-249,test3,0,仅润色 CHANGELOG 条目，属文档维护
+T3-250,test3,0,调整前缀对齐以支持不同match_nickname，属内部适配或增强。
+T3-251,test3,0,为#4698补充CHANGELOG条目，属文档维护
+T3-252,test3,0,将 urllib 更新到 1.8，属依赖版本升级，不是本次产品代码修错。
+T3-253,test3,0,为旧式兼容类改更合适的名称，属命名重构而非修错。
+T3-254,test3,1,修复raises相关失败进入pdb时出现的问题，属运行时调试缺陷
+T3-255,test3,0,仅扩展 digest 测试用例以验证二次连接，属测试维护
+T3-256,test3,0,把解释简化移入format_explanation让各方受益，属重构或通用增强。
+T3-257,test3,0,仅为测试安装pygments依赖，属测试环境维护
+T3-258,test3,1,修复默认值为 None 的裸属性未被移除的问题，使属性清理行为正确。
+T3-259,test3,0,称 CodeQL 缓慢且无意义，指向停用或移除静态分析 CI，非产品运行时修复。
+T3-260,test3,0,仅规范化异常类的docstring，属文档维护
+T3-261,test3,1,按夹具作用域缓存异常，避免反复执行失败的初始化。
+T3-262,test3,0,自动更新插件列表，属文档或元数据维护。
+T3-263,test3,1,将响应URL解码为Unicode字符串以修正URL表示，解决#182
+T3-264,test3,0,仅修补文档构建的 Sphinx 以识别 @final 标记，属文档工具配置。
+T3-265,test3,0,合并 7.3.0 发布准备分支，属发布维护而非缺陷修复。
+T3-266,test3,0,明确属于增强：重构stepwise注册、新增--sw-skip及相关性能优化
+T3-267,test3,0,创建 .nojekyll 文件，属文档站点与部署配置
+T3-268,test3,1,修复非法junit_family到报告时才KeyError崩溃，改为配置时校验报错。
+T3-269,test3,0,新增截断阈值配置选项，虽引用Fixes但属功能实现
+T3-270,test3,0,暂时将 pdb+expect 测试标记为 xfail，属测试期望维护，不修产品。
+T3-271,test3,0,澄清未注解属性同样会被忽略，属文档说明完善。
+T3-272,test3,0,仅在示例文档补@frozen导入并修缩进，属文档维护
+T3-273,test3,0,将文档链接换为永久重定向以通过 linkchecker，属文档维护
+T3-274,test3,0,Dependabot将测试集成依赖anyio从4.13.0升级到4.14.0。
+T3-275,test3,0,更新 Pipfile 的软件源。
+T3-276,test3,0,仅向变更日志补充条目，属文档维护，不是产品运行时行为修复。
+T3-277,test3,0,明确为纯重构：封装 TruncationBudget，截断行为、输出措辞和行数均不变。
+T3-278,test3,0,新增pytest_make_parametrize_id钩子，属功能扩展
+T3-279,test3,0,更新文档首页。
+T3-280,test3,0,删除无人使用且无文档的兼容TestCase，属清理移除。
+T3-281,test3,0,为#675新增新闻或变更日志片段，属文档维护
+T3-282,test3,0,将 .netrc 认证接入流水线，属新增支持或流程配置，未见纠错目的。
+T3-283,test3,0,合并 7.4.3 发布准备提交，属发布维护。
+T3-284,test3,0,仅删除多余注释，属注释清理
+T3-285,test3,0,仅为 iter_lines 添加测试，属测试维护
+T3-286,test3,0,为_pytest.debugging补充类型注解，属静态类型维护。
+T3-287,test3,0,提高计时差异容忍度，属测试时序稳定性维护
+T3-288,test3,0,仅在高级用法文档补充 requests.session 说明，属文档新增。
+T3-289,test3,0,仅在文档中补充 -q 和 -s 的说明，属文档更新，关闭 issue 不表示修错。
+T3-290,test3,0,仅添加发布公告，属发布文档维护
+T3-291,test3,0,升级版本号并补充变更日志，属发布与文档维护
+T3-292,test3,0,更新用户高级用法文档，属文档维护。
+T3-293,test3,1,修正 Windows 下路径前缀比较未规范化大小写的问题。
+T3-294,test3,0,仅为发布 5.4.2 樱桃摘取提交，属发布维护，未指明具体修错。
+T3-295,test3,0,仅说明 iter_content 采用新编码系统，属实现调整，未表明纠正既有错误。
+T3-296,test3,1,针对_reparse从当前目录误加载conftest.py的错误行为进行修正
+T3-297,test3,1,将 Content-Length 转为请求头要求的字符串。
+T3-298,test3,0,提升版本号并修正README，属发布与文档维护。
+T3-299,test3,0,调整pipfile.lock依赖锁定文件，属依赖配置维护
+T3-300,test3,0,仅添加 #13577 的变更日志并删除 PR 正文临时文件，属文档/杂务清理。

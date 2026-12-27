@@ -1,0 +1,142 @@
+sample_id,set,annotator_id,manual_label,label_note,needs_discussion
+P-001,pilot,rater_1,1,slots 类重写闭包时跳过空单元，避免 ValueError。,no
+P-002,pilot,rater_1,1,修复Python 3下files传入bytes值时触发的TypeError运行时错误,no
+P-003,pilot,rater_1,uncertain,Python 2.6 的多处兼容调整涉及警告机制，无法确认主要修复的故障。,yes
+P-004,pilot,rater_1,1,修正合并后 hooks 的相对导入及过时引用。,no
+P-005,pilot,rater_1,0,修正PEP相关链接，属文档链接维护，未涉及运行行为,no
+P-006,pilot,rater_1,0,仅补回错误提示中缺失的空格，属提示文案格式调整，不是运行时错误。,no
+P-007,pilot,rater_1,0,弃用 repr_ns 并补充变更日志，属 API 清理/弃用而非纠错。,no
+P-008,pilot,rater_1,0,仅为urllib3超时机制的原型实现，属于新功能探索,no
+P-009,pilot,rater_1,0,仅实现 XML 控制字符失败场景的测试，属测试新增，非修复产品行为,no
+P-010,pilot,rater_1,0,为NOTHING引入枚举以支持Literal类型标注，属类型增强。,no
+P-011,pilot,rater_1,1,修正零长度数据的分块传输判断，避免同时设置冲突的长度信息。,no
+P-012,pilot,rater_1,1,修复槽化类配合 cached_property 时未保留 AttributeError 的属性访问错误。,no
+P-013,pilot,rater_1,uncertain,说明同时提及清理与修错，文件清单涉及多个运行模块，缺少补丁以确认主要目的。,yes
+P-014,pilot,rater_1,1,修正Cache.warn未发出config警告的问题，属运行时诊断行为缺陷,no
+P-015,pilot,rater_1,0,延迟编码请求数据、参数和文件，属于处理流程调整。,no
+P-016,pilot,rater_1,0,修复mypy在terminal模块的检查错误，属静态类型维护。,no
+P-017,pilot,rater_1,0,仅新增参数化测试的失败复现用例，未修复产品代码,no
+P-018,pilot,rater_1,0,仅补充类型存根中缺失的 PythonTooOldError 声明，属类型接口维护。,no
+P-019,pilot,rater_1,0,仅澄清 quickstart 中原始响应的读取方式，属文档说明完善。,no
+P-020,pilot,rater_1,1,修复默认值不能用==比较时产生的错误，明确引用issue #585,no
+P-021,pilot,rater_1,0,仅修正 sessions.py 中的用法示例，属文档示例维护，非产品运行时行为,no
+P-022,pilot,rater_1,1,明确修复resolve_types处理子类时的缺陷。,no
+P-023,pilot,rater_1,0,重排并拆分为两部分API文档，修复对象索引，属文档维护,no
+P-024,pilot,rater_1,0,更新 GitHub Actions 工作流并设置 CodSpeed 模式，属 CI/基准配置维护。,no
+P-025,pilot,rater_1,1,修正缺少 URL 协议时构造提示信息的字符串编码。,no
+P-026,pilot,rater_1,1,修正证书校验条件，区分显式布尔值与其他参数。,no
+P-027,pilot,rater_1,0,配置向 pytest-dev 发送 IRC 通知，属 CI 通知基础设施，非产品错误修复,no
+P-028,pilot,rater_1,1,修复成员未初始化或被删除时__repr__崩溃，属运行时缺陷。,no
+P-029,pilot,rater_1,0,拆分测试并处理弃用警告，属测试与警告清理,no
+P-030,pilot,rater_1,1,捕获未知编码导致的 LookupError，回退到原始响应。,no
+P-031,pilot,rater_1,0,忽略已编译文件，属版本库/构建产物管理，不修正运行时行为。,no
+P-032,pilot,rater_1,0,仅修正文档中的收集示例，不涉及产品运行时行为,no
+P-033,pilot,rater_1,0,适配 urllib3 新版异常接口。,no
+P-034,pilot,rater_1,0,补充itemstart事件上报的测试，仅测试维护。,no
+P-035,pilot,rater_1,0,仅为#1564补充变更日志条目，属文档维护,no
+P-036,pilot,rater_1,1,找不到 cchardet 时回退到内置 chardet，避免导入失败。,no
+P-037,pilot,rater_1,1,规避 PyPy 下 fixtures 收集时偶发 KeyError 崩溃，修产品运行时故障。,no
+P-038,pilot,rater_1,0,强调attrs不剥夺控制权的理念说明，属文档表述调整,no
+P-039,pilot,rater_1,0,改进 evolve 文档的修复方式，属文档调整，非产品代码修复,no
+P-040,pilot,rater_1,0,改善 doctest 意外异常的回溯展示。,no
+P-041,pilot,rater_1,0,仅处理 test_make.py 内的 Hypothesis 警告。,no
+P-042,pilot,rater_1,1,修正 monkeypatch 对类级描述符的恢复。,no
+P-043,pilot,rater_1,0,调整文档生成中 future.txt 位置与路径处理，修复链接/构建问题，非产品运行时。,no
+P-044,pilot,rater_1,0,让JSON错误信息更具体，属提示信息增强而非纠错,no
+P-045,pilot,rater_1,0,仅修改测试以避免 pyc 缓存并跳过不支持 python -m 的旧版本，属测试维护,no
+D-001,dev,rater_1,1,修正生成的 __init__ 的全局命名空间，使 get_type_hints 能解析类型。,no
+D-006,dev,rater_1,0,仅为 trunk 重新生成 setup 与 readme，属构建及说明文档维护。,no
+D-011,dev,rater_1,0,明确为文档修改，仅调整安装说明中关于pip的假设,no
+D-016,dev,rater_1,0,更新变更日志中的许可证元数据说明。,no
+D-021,dev,rater_1,0,修正版本管理或版本号，属打包发布维护，非运行时行为修复,no
+D-026,dev,rater_1,0,将pre-commit自动更新改为每月执行，属开发工具配置调整,no
+D-031,dev,rater_1,0,仅称 postbin 测试损坏，指向修复测试自身或外部测试服务，非产品行为修复。,no
+D-036,dev,rater_1,0,更换测试用无效 URI，避免外部 httpbin 返回 500，属测试数据适配。,no
+D-041,dev,rater_1,0,简化链接头拆分正则中的空格转义，匹配含义相同。,no
+D-046,dev,rater_1,1,修正多个模块级参数组合下的参数化行为。,no
+D-051,dev,rater_1,0,仅添加变更日志条目，属文档维护,no
+D-056,dev,rater_1,1,纠正init_poolmanagers调用，使适配器能够正确反序列化,no
+T1-001,test1,rater_1,1,修复 is_fully_escaped 漏判竖线为需转义字符，导致 rawmatch 误设、失败差异输出失真。,no
+T1-006,test1,rater_1,1,修复 __init__ 实参未始终传入 __attrs_pre_init__ 的行为错误，不依赖默认配置。,no
+T1-011,test1,rater_1,0,仅将自己加入AUTHORS名单，属贡献者文档维护,no
+T1-016,test1,rater_1,0,仅调整行长以满足格式要求，属代码格式维护。,no
+T1-021,test1,rater_1,0,将 gzip 解码抽到 utils 复用。,no
+T1-026,test1,rater_1,0,仅修正文档中assertraises锚点的目标，属文档维护,no
+T1-031,test1,rater_1,0,为 make_class 新增 bases 参数，属功能扩展；Fixes #152 只表示关闭 issue。,no
+T1-036,test1,rater_1,0,仅涉及 CalVer 的写法或说明，属版本命名或文档表述，不是运行时修错。,no
+T1-041,test1,rater_1,0,消除文档示例中的弃用警告。,no
+T1-046,test1,rater_1,0,记录缺少git标签时的失败模式，属开发文档补充。,no
+T1-051,test1,rater_1,1,修复认证模块的语法错误，恢复模块加载。,no
+T1-056,test1,rater_1,0,消除GitHub Actions警告，属CI配置维护而非产品运行修复,no
+T2-001,test2,rater_1,0,删除空的 async.py 文件。,no
+T2-006,test2,rater_1,1,修正 slots 类中 super() 和 __class__ 失效的问题。,no
+T2-011,test2,rater_1,0,调整行为准则文件位置。,no
+T2-016,test2,rater_1,0,修改 Makefile 及作者名单，属于依赖维护流程。,no
+T2-021,test2,rater_1,0,修正文字时态或措辞，属文档编辑，非产品运行行为,no
+T2-026,test2,rater_1,0,仅把Parser.parse移到相近位置并补docstring，属整理和注释,no
+T2-031,test2,rater_1,1,将 Basic 认证头转为原生字符串，修正字节串与文本拼接问题。,no
+T2-036,test2,rater_1,1,修复 pytest 错误加载同级 conftest.py 的行为，测试整理仅为次要事项。,no
+T2-041,test2,rater_1,0,新增xfail测试展示非传播logger的日志捕获缺陷，非产品修复,no
+T2-046,test2,rater_1,1,修正 Python 2 下异常回溯及崩溃位置的生成。,no
+T2-051,test2,rater_1,1,明确修复存在多个同名父节点时 a::b::c 收集解析错误，属产品缺陷,no
+T2-056,test2,rater_1,0,修复并简化文档CI配置，属文档CI维护,no
+T3-001,test3,rater_1,0,新增测试函数返回非 None 时的警告，属诊断功能增强而非纠正错误。,no
+T3-006,test3,rater_1,1,修复重写字节码写入遇 EPERM 时未处理的产品运行时错误。,no
+T3-011,test3,rater_1,0,将变更日志改为rst并新增rst-lint检查，属文档与检查维护,no
+T3-016,test3,rater_1,0,pre-commit自动更新pyupgrade等钩子版本，属工具依赖升级。,no
+T3-021,test3,rater_1,1,明确修复 Python 3.10.0 下 NodeId 缓存缺失引发 AttributeError 和启动崩溃,no
+T3-026,test3,rater_1,0,只为RecordedWarning补changelog和文档说明，属文档维护,no
+T3-031,test3,rater_1,1,将重定向历史恢复为约定的元组类型。,no
+T3-036,test3,rater_1,0,升级插件集成测试环境中的 twisted 依赖，属依赖维护而非产品修复。,no
+T3-041,test3,rater_1,0,统一空格格式并替换部分&nbsp;，属格式整理,no
+T3-046,test3,rater_1,0,为详细解释新增“not in”提示并调整摘要宽度，属输出增强。,no
+T3-051,test3,rater_1,0,新增 FAQ 文档，非产品代码或运行时行为修改,no
+T3-056,test3,rater_1,0,修正关闭过期issue工作流的标签配置，属GitHub自动化CI维护,no
+T3-061,test3,rater_1,0,在 Coverage 下运行 Python 3.14，属 CI/测试配置扩展。,no
+T3-066,test3,rater_1,0,完善 match_args 功能说明与实现细节。,no
+T3-071,test3,rater_1,0,过滤显示为 0.00 秒的耗时项，属于展示优化。,no
+T3-076,test3,rater_1,0,为新CLI选项补变更日志，属文档维护。,no
+T3-081,test3,rater_1,0,仅修正测试名称，属测试自身维护,no
+T3-086,test3,rater_1,0,将SVG移入.github并改用原始URL引用，属文档资源与仓库维护,no
+T3-091,test3,rater_1,0,将 Session 和 Package 的公共代码迁至 FSCollector，属去重重构。,no
+T3-096,test3,rater_1,0,新增通过 -p 重新启用已禁用插件的功能。,no
+T3-101,test3,rater_1,0,将贡献者加入作者名单，属致谢文档维护,no
+T3-106,test3,rater_1,0,扩展对 trial 的 skip、xfail 和 pdb 支持。,no
+T3-111,test3,rater_1,0,仅删除 fixture.rst 中的冗余词，属文档措辞维护,no
+T3-116,test3,rater_1,0,补充 SECURITY.md 中的警示说明。,no
+T3-121,test3,rater_1,0,在集成测试中升级 pytest-rerunfailures 16.5→16.6，属依赖维护。,no
+T3-126,test3,rater_1,0,准备 3.6.3 版本发布，属发布流程维护，不是产品缺陷修复。,no
+T3-131,test3,rater_1,0,补上test_mod(e)调用中缺失的字母e，属测试拼写维护,no
+T3-136,test3,rater_1,0,新增Session.startpath并为startdir弃用改属性，属API重构新增。,no
+T3-141,test3,rater_1,0,采用改进的版本管理或版本号方式，属打包发布维护,no
+T3-146,test3,rater_1,1,避免 doctest 收集错误执行有效的 setup.py。,no
+T3-151,test3,rater_1,0,仅为设置 __getattr__ 的类新增测试，属测试补充。,no
+T3-156,test3,rater_1,0,移除 terminalwriter 未使用的属性，属死代码清理，非修错。,no
+T3-161,test3,rater_1,0,Dependabot升级测试集成插件的anyio依赖，属依赖维护,no
+T3-166,test3,rater_1,0,新增doctest_encoding和junit_suite_name两个配置项，属功能新增。,no
+T3-171,test3,rater_1,0,添加项目源码与文档链接，属项目元数据与文档维护,no
+T3-176,test3,rater_1,1,缺失编码头时直接返回原始数据，避免无效解码。,no
+T3-181,test3,rater_1,0,修正 CHANGELOG 顶部版本号，属发布记录/文档维护。,no
+T3-186,test3,rater_1,0,将允许但不符合 RFC 的 cookie 键字符移入独立字符串，属重构整理。,no
+T3-191,test3,rater_1,0,重命名pdb模块并同步调整单元测试，属重构与测试维护,no
+T3-196,test3,rater_1,1,修复.json()随编码设置抛出不同异常类型的不一致运行时行为。,no
+T3-201,test3,rater_1,0,修改文档构建配置。,no
+T3-206,test3,rater_1,1,修复比较dataclass/attrs类时断言解释访问字段导致AttributeError或误判相同,no
+T3-211,test3,rater_1,0,仅标注版本号 v2.2.1，属发布/版本标记，未体现缺陷修复。,no
+T3-216,test3,rater_1,0,仅在作者名单补充署名，属项目元数据维护，与产品缺陷无关。,no
+T3-221,test3,rater_1,0,新增absolutepath()作为Path.resolve()替代接口，属功能新增,no
+T3-226,test3,rater_1,0,修正文档网站链接至readthedocs，属文档维护。,no
+T3-231,test3,rater_1,0,恢复对 Gevent 和 Eventlet 的支持。,no
+T3-236,test3,rater_1,1,修复monkeypatch.setenv使用字符串且raising=False时的错误，引用#746,no
+T3-241,test3,rater_1,0,将部分 fill fixture 验收测试内容移到示例脚本目录，属测试/示例整理。,no
+T3-246,test3,rater_1,0,仅在 API 文档补充 Timeout 异常以使引用可链接，属文档维护。,no
+T3-251,test3,rater_1,0,为#4698补充CHANGELOG条目，属文档维护,no
+T3-256,test3,rater_1,0,把解释简化移入format_explanation让各方受益，属重构或通用增强。,no
+T3-261,test3,rater_1,1,按夹具作用域缓存异常，避免反复执行失败的初始化。,no
+T3-266,test3,rater_1,0,明确属于增强：重构stepwise注册、新增--sw-skip及相关性能优化,no
+T3-271,test3,rater_1,0,澄清未注解属性同样会被忽略，属文档说明完善。,no
+T3-276,test3,rater_1,0,仅向变更日志补充条目，属文档维护，不是产品运行时行为修复。,no
+T3-281,test3,rater_1,0,为#675新增新闻或变更日志片段，属文档维护,no
+T3-286,test3,rater_1,0,为_pytest.debugging补充类型注解，属静态类型维护。,no
+T3-291,test3,rater_1,0,升级版本号并补充变更日志，属发布与文档维护,no
+T3-296,test3,rater_1,1,针对_reparse从当前目录误加载conftest.py的错误行为进行修正,no
